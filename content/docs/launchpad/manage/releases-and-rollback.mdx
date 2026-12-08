@@ -44,6 +44,22 @@ The earlier image is deployed again **as a new release**, and traffic moves to i
 
 You can roll back to a release whose image is still stored. Launchpad keeps images for your **10 most recent releases**; older ones show **Expired**. You can't roll back to a release that failed.
 
+## Vulnerability scans of Launchpad images
+
+**Launchpad scans every image pushed to a deployment's registry for known vulnerabilities**, automatically, for Container and GitHub repo deployments. The scan checks the image's operating system packages and language dependencies against public vulnerability databases (CVEs).
+
+Where to see the results:
+
+- **Deploy an image** dialog: each pushed image shows **Vulnerability scan: N critical, N high**.
+- **Releases** tab: open a release to see **Vulnerability scan**: the counts, **Nothing critical or high**, or **Not scanned**.
+
+What scans don't do:
+
+- **They don't block a deploy.** A pushed image deploys right away; the scan runs alongside and its result appears when it finishes.
+- **They show counts only**, for critical and high findings.
+
+To reduce findings, rebuild on a current base image (for example the latest `node:22-alpine` or `python:3.12-slim`) and keep your dependencies up to date, then push again.
+
 ## Next steps
 
 <Cards>

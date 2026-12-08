@@ -14,6 +14,10 @@ Agents Hub runs on your own OpenAI account, so you pay OpenAI directly for your 
 
 Yes, if you build them for `linux/amd64`: `docker build --platform linux/amd64 …`. Launchpad doesn't run ARM images.
 
+## Does Launchpad scan my images for vulnerabilities?
+
+Yes. Every image pushed to a deployment's registry is scanned automatically, and the counts of critical and high findings show in the **Deploy an image** dialog and on each release. Scans never block a deploy. See [Vulnerability scans](/docs/launchpad/manage/releases-and-rollback#vulnerability-scans-of-launchpad-images).
+
 ## Can I change a deployment's size later?
 
 No. The size is fixed when you create the deployment. To use another size, create a new deployment and move your app to it.

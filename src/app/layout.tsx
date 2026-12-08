@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: `%s | ${appName}`,
   },
   description:
-    "Documentation for XO — deploy apps, connect AI agents, and scale with XO Launchpad, XO MCP Server, and XO Spaces.",
+    "Documentation for XO — deploy apps, connect AI agents, and run them on Launchpad, and work with XO Spaces.",
   openGraph: {
     siteName: appName,
     type: "website",

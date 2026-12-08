@@ -1,0 +1,4 @@
+{
+  "title": "Deploy",
+  "pages": ["docker-image", "sample-dockerfiles", "github-repo"]
+}

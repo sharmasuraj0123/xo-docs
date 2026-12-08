@@ -1,0 +1,63 @@
+---
+title: Chats and sandboxes
+description: How Agents Hub gives each chat its own sandbox deployment on Launchpad, how many can run at once, what each chat status means, and how to tear a chat down to free a slot.
+icon: Workflow
+---
+
+import { Cards, Card } from "@/components/card";
+
+**In Agents Hub, every chat runs in its own sandbox: a private deployment on Launchpad that the hub creates for you.** The sandbox stays until you tear the chat down, so the number of chats with a sandbox is limited by your Launchpad deployments.
+
+## How many Agents Hub chats can run at once
+
+Your account can have **5 deployments** in total. The hub is one of them, and **every chat's sandbox is another**, whether it's working or idle. So:
+
+- With no other deployments, you can have **up to 4 chats** with a sandbox.
+- Each other deployment you run (a website, an API) takes one of those slots.
+
+When all slots are used, a new chat can't start and the hub says: **You have reached your Launchpad app limit; tear down an agent or delete an app.**
+
+## Agents Hub chat statuses
+
+| Status in the chat list | Meaning |
+|---|---|
+| **Starting…** | The hub is creating the agent session. |
+| **Starting the sandbox…** | The sandbox deployment is starting on Launchpad. |
+| **Working…** | The agent is working on your message. |
+| **Ready** | The agent finished; you can send a follow-up. |
+| **Failed** | The chat couldn't start or its agent stopped. Start a new chat. |
+| **Ended (sandbox expired)** | The sandbox is gone. Start a new chat. |
+| **Tearing down…** | The chat and its sandbox are being deleted. |
+
+You'll also see the sandboxes on your Launchpad deployments list. **Manage them from the hub, not from Launchpad.**
+
+## Tear down an Agents Hub chat to free a slot
+
+1. In the hub's chat list, find the chat.
+2. Click its **Tear down agent** button and confirm.
+
+Tearing down deletes the chat's **sandbox on Launchpad, its agent session and its history**. Copy anything you need first: pull requests the agent opened on GitHub stay on GitHub.
+
+If the teardown can't finish at once, the hub says **Teardown is still in progress; it will finish in the background** and retries on its own. The sandbox is always deleted, which frees the slot.
+
+## Send follow-ups and stop the agent
+
+- While the agent works, the **Send** button becomes **Stop**. Stop ends the current turn; the chat and sandbox stay.
+- You can send one message at a time. Wait for **Ready** before the next.
+- A single message can be up to 20,000 characters.
+
+## Common Agents Hub chat messages
+
+| Message | What to do |
+|---|---|
+| **You have reached your Launchpad app limit; tear down an agent or delete an app.** | Tear down a chat you no longer need, or delete another deployment. |
+| **The sandbox has not connected yet…** | The sandbox is slow to start. Send a message in a minute to continue. |
+| **This agent's sandbox expired; start a new chat.** | The hub tears the chat down for you. Start a new one. |
+| **The hub restarted while this request was running. Send a message to continue.** | Send any message in the chat. |
+
+## Next steps
+
+<Cards>
+  <Card title="Connect your agents" description="Start hub tasks from your own coding agent." href="/docs/launchpad/agents-hub/connect-agents" />
+  <Card title="Limits and sizes" description="All Launchpad limits in one place." href="/docs/launchpad/reference/limits" />
+</Cards>

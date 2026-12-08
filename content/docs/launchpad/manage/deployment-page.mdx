@@ -1,0 +1,61 @@
+---
+title: The deployment page
+description: A tour of a Launchpad deployment's page, from the header actions to the Overview, Releases, Logs, Environment, Domains, Settings and Activity tabs, and what each deployment status means.
+icon: LayoutDashboard
+---
+
+import { Cards, Card } from "@/components/card";
+
+Click any deployment in **Your deployments** to open its page. Everything about one deployment is here: its status, URL, releases, logs, settings and history.
+
+![Launchpad deployment page on the Overview tab, with status Live, the Deployment panel and the Production checklist](/images/launchpad/lp-overview.png)
+
+## The Launchpad deployment header
+
+The header shows the deployment's name, its **status**, and its URL with a **Copy URL** button. Its buttons:
+
+| Button | What it does |
+|---|---|
+| **Visit** | Opens the deployment's URL. |
+| **Deploy** / **Redeploy** | Deploys the current image again as a new release. |
+| **More actions** | **Deploy an image…**, **Roll back to …**, **Restart**, **Stop** or **Start**, and **Delete deployment**. |
+
+## Launchpad deployment statuses
+
+| Status | Meaning |
+|---|---|
+| **Live** | Running and passing its health check. |
+| **Deploying** | A new release is starting. Traffic moves to it once it passes its health check. |
+| **Failed** | The last release didn't come up. The page shows why, with **View logs** and **Roll back** buttons. |
+| **Stopped** | Stopped by you. The URL is offline; everything else is kept. |
+| **Not deployed** | Created, but nothing deployed yet. Push an image, or wait for the first GitHub build. |
+| **Deleting** | Being deleted. If it stays here, use **Retry delete**. |
+
+## The tabs of a Launchpad deployment
+
+| Tab | What you find there | Guide |
+|---|---|---|
+| **Overview** | Health, current release, resource use, push commands, a short production checklist and recent activity. | This page |
+| **Releases** | Every release, with its image, status and a **Roll back** button. | [Releases and rollback](/docs/launchpad/manage/releases-and-rollback) |
+| **Logs** | Live and earlier logs, with filters and download. | [Logs and activity](/docs/launchpad/manage/logs-and-activity) |
+| **Environment** | Environment variables and secrets. | [Environment variables](/docs/launchpad/manage/environment-variables) |
+| **Domains** | The default URL and your custom domains. | [Custom domains](/docs/launchpad/manage/custom-domains) |
+| **Settings** | Size, port, disk, health check, stop, start and delete. | [Port and health check](/docs/launchpad/manage/port-and-health-check) |
+| **Activity** | A dated history of deploys, restarts and changes. | [Logs and activity](/docs/launchpad/manage/logs-and-activity) |
+
+## The Overview tab
+
+- **Deployment** panel: health (**Healthy**, **Degraded**, **Down**, **Starting** or **No data**), the domain, the current release and where it came from.
+- **Resources**: CPU and memory use, instances ready, uptime, restarts, port and disk.
+- **Push commands** and **Rotate credentials**, for Container and GitHub repo deployments.
+- **Production checklist**, until done: deploy a first image, pass the health check, connect a custom domain.
+- **Recent activity**: the last five events.
+
+The page refreshes on its own, every few seconds while a release is rolling out.
+
+## Next steps
+
+<Cards>
+  <Card title="Releases and rollback" description="Deploy, redeploy and roll back." href="/docs/launchpad/manage/releases-and-rollback" />
+  <Card title="Troubleshooting" description="What to do when a deployment is Failed." href="/docs/launchpad/reference/troubleshooting" />
+</Cards>

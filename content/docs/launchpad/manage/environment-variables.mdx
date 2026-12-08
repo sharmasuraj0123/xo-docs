@@ -1,0 +1,61 @@
+---
+title: Environment variables
+description: Add, import and change environment variables and write-only secrets for a Launchpad deployment, and apply them with Save & restart. Includes limits and naming rules.
+icon: Key
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+import { Cards, Card } from "@/components/card";
+
+**Environment variables give your app its settings and secrets at runtime**, without baking them into the image. Set them in the deployment's **Environment** tab, or when you create the deployment.
+
+## Add environment variables to a Launchpad deployment
+
+1. Open the deployment and go to **Environment**.
+2. Click **Add variable** and enter a name (**KEY**) and a **value**.
+3. To hide the value, click the lock to **Mark as secret**.
+4. Click **Save & restart**. The app restarts to pick up the change.
+
+If nothing is deployed yet, the button is **Save**, and the variables apply to the first release.
+
+![Launchpad Environment tab with five variables, including PAYMENTS_API_KEY shown as a stored secret](/images/launchpad/lp-tab-environment.png)
+
+## Import a .env file
+
+1. Click **Paste .env**.
+2. Paste your file's contents and click **Import … variables**.
+3. Click **Save & restart**.
+
+When importing:
+- **Existing keys are overwritten.**
+- Lines starting with `#`, blank lines and `export ` prefixes are handled, and quotes around values are removed.
+- **Keys containing `KEY`, `SECRET`, `TOKEN` or `PASSWORD` are marked secret automatically.** Check the others before saving.
+
+## How Launchpad secrets work
+
+<Callout type="info">
+**Secret values are write-only.** Once saved, nobody can read them back in Launchpad, including you. A stored secret shows **Stored · type to replace**.
+</Callout>
+
+- To change a secret, type a new value over it and save.
+- To rename a secret, remove it and add a new one.
+
+## Launchpad environment variable rules and limits
+
+| Rule | Value |
+|---|---|
+| Name | Letters, digits and `_`, not starting with a digit; up to 128 characters |
+| Variables per deployment | At most 200 |
+| Total size | At most 256 KB |
+| Duplicate names | Not allowed |
+
+## Build-time variables
+
+Variables in the **Environment** tab exist only while the app runs, not while an image is built. For a GitHub repo deployment, see [build-time variables](/docs/launchpad/deploy/github-repo#pass-build-time-variables-to-a-github-repo-deployment).
+
+## Next steps
+
+<Cards>
+  <Card title="Port and health check" description="Make sure traffic reaches your app." href="/docs/launchpad/manage/port-and-health-check" />
+  <Card title="Custom domains" description="Serve the app from your own domain." href="/docs/launchpad/manage/custom-domains" />
+</Cards>

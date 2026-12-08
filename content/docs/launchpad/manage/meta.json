@@ -1,0 +1,13 @@
+{
+  "title": "Manage a deployment",
+  "pages": [
+    "deployment-page",
+    "releases-and-rollback",
+    "environment-variables",
+    "custom-domains",
+    "logs-and-activity",
+    "storage",
+    "port-and-health-check",
+    "stop-restart-delete"
+  ]
+}

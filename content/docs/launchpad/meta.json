@@ -1,0 +1,22 @@
+{
+  "title": "Launchpad",
+  "description": "Deploy and run your apps and your Agents Hub",
+  "icon": "Rocket",
+  "root": true,
+  "pages": [
+    "---Get started---",
+    "index",
+    "quickstart",
+    "choose-how-to-deploy",
+    "---Deploy---",
+    "...deploy",
+    "---Agents Hub---",
+    "...agents-hub",
+    "---Manage a deployment---",
+    "...manage",
+    "---Use with AI agents---",
+    "...ai",
+    "---Reference---",
+    "...reference"
+  ]
+}

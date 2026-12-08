@@ -16,6 +16,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <HomeLayout {...baseOptions()}>
       <DocsLayout
         tree={source.getPageTree()}
+        // Launchpad is a root folder with its own top tab; no sidebar switcher
+        tabs={false}
         nav={{ enabled: false }}
         searchToggle={{ enabled: false }}
         themeSwitch={{ enabled: false }}

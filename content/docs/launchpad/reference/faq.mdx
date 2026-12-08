@@ -1,0 +1,51 @@
+---
+title: FAQ
+description: Answers to common questions about Launchpad, including pricing, ARM images, changing a deployment's size, keeping data, multiple instances, and what happens when you delete a deployment.
+icon: Info
+---
+
+## How much does Launchpad cost?
+
+{/* OPEN: pricing at launch, to be confirmed by the user. */}
+
+Agents Hub runs on your own OpenAI account, so you pay OpenAI directly for your agents' usage.
+
+## Can I run images built on an Apple Silicon Mac?
+
+Yes, if you build them for `linux/amd64`: `docker build --platform linux/amd64 …`. Launchpad doesn't run ARM images.
+
+## Can I change a deployment's size later?
+
+No. The size is fixed when you create the deployment. To use another size, create a new deployment and move your app to it.
+
+## Can I add a disk to an existing deployment?
+
+No. A disk can only be added when you create the deployment. You can grow an existing disk, up to 20 GB.
+
+## Can a deployment run more than one instance?
+
+No. Each Launchpad deployment runs one instance.
+
+## Does my deployment stop when my XO space is off?
+
+No. Launchpad deployments keep running on their own.
+
+## Who can see my deployments?
+
+Only you. Your deployments are private to your account; the app itself is public at its URL.
+
+## Does a stopped deployment count toward my limit?
+
+Yes. Each account can have 5 deployments, stopped or not. Delete one to free a slot.
+
+## What happens when I delete a deployment?
+
+The app stops and its disk, releases, pushed images and domains are deleted. It can't be undone. Deleting your Agents Hub also deletes every chat's sandbox.
+
+## Can my AI agent delete deployments or read my secrets?
+
+No. Through the Launchpad MCP server an agent can't delete deployments, or read or set environment variables. You do those in the Launchpad web app.
+
+## Where do I set build-time variables?
+
+For a GitHub repo deployment, in a repository secret named `ENV_VARS`. See [Deploy from a GitHub repo](/docs/launchpad/deploy/github-repo#pass-build-time-variables-to-a-github-repo-deployment).

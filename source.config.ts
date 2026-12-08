@@ -32,19 +32,6 @@ export const apiDocs = defineDocs({
   },
 });
 
-export const templatesDocs = defineDocs({
-  dir: "content/templates",
-  docs: {
-    schema: pageSchema,
-    postprocess: {
-      includeProcessedMarkdown: true,
-    },
-  },
-  meta: {
-    schema: metaSchema,
-  },
-});
-
 const researchPageSchema = pageSchema.extend({
   tags: z.array(z.string()).optional(),
   date: z.string().optional(),

@@ -1,6 +1,7 @@
 import type { BaseLayoutProps, LinkItemType } from "fumadocs-ui/layouts/shared";
 import Image from "next/image";
-import { appName, gitConfig } from "./shared";
+import { GuidesNavLink } from "@/components/guides-nav-link";
+import { appName, gitConfig, launchpadRoute } from "./shared";
 
 const logo = (
   <>
@@ -22,9 +23,10 @@ const logo = (
 );
 
 const tabLinks: LinkItemType[] = [
-  { text: "Guides", url: "/docs", active: "nested-url" },
+  // Custom so it stays unlit on Launchpad pages, which live under /docs too
+  { type: "custom", children: <GuidesNavLink /> },
+  { text: "Launchpad", url: launchpadRoute, active: "nested-url" },
   { text: "Space API Reference", url: "/api-reference", active: "nested-url" },
-  // { text: "Templates", url: "/templates", active: "nested-url" },
   { text: "Research", url: "/research", active: "nested-url" },
 ];
 

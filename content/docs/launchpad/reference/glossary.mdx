@@ -1,0 +1,29 @@
+---
+title: Glossary
+description: Definitions of Launchpad terms, including deployment (called app on some buttons and in MCP tools), template, release, rollback, registry secret, health check, persistent disk, Agents Hub, sandbox and hub token.
+icon: BookOpen
+---
+
+| Term | Meaning |
+|---|---|
+| **Deployment** | One app you run on Launchpad, with its URL, releases, settings and history. Some buttons (**Create app**, **Start app**) and the MCP tools (`list_apps`, `app_id`) call it an **app**: it's the same thing. |
+| **Template** | What a deployment is created from: **Blank (your own image)** (a Container deployment), **GitHub repository**, or **Agents Hub**. |
+| **Container deployment** | A deployment that runs a Docker image you push. |
+| **GitHub repo deployment** | A deployment built from a GitHub repository by a workflow, on every push to a branch. |
+| **Release** | One deploy of one image. Every deploy, rollback and restart creates a release. |
+| **Rollback** | Deploying an earlier release's image again, as a new release. Settings stay as they are. |
+| **Auto-deploy** | Pushing the `latest` or a `sha-…` tag deploys automatically. |
+| **Registry** | The private image store each Container and GitHub repo deployment gets. |
+| **Registry secret** | The password for pushing to the registry. Shown once; renew it with **Rotate credentials**. |
+| **Size** | The CPU and memory of a deployment: Mini, Small, Medium or Large. Fixed at create. |
+| **Persistent disk** | Storage that survives restarts and deploys. Added only at create. |
+| **Port** | The port your app listens on; Launchpad sends traffic there. |
+| **Health check** | The check a release must pass before it gets traffic: an HTTP path, or a port check. |
+| **Default URL** | The HTTPS address every deployment gets, made from its name. |
+| **Custom domain** | A domain you own, pointed at a deployment, with automatic HTTPS. |
+| **Agents Hub** | Your own AI coding agent hub, deployed on Launchpad from the Agents Hub template. |
+| **Sandbox** | The private deployment Agents Hub creates for each chat. It counts toward your deployments. |
+| **Tear down** | Ending an Agents Hub chat: deletes its sandbox, agent session and history. |
+| **Hub token** | A token that lets your own coding agent use your Agents Hub. Starts with `hub_`. |
+| **Launchpad MCP server** | The server that gives AI agents tools to manage your deployments, signed in as you. |
+| **Launchpad plugin** | The MCP server plus skills, packaged for coding agents such as Claude Code. |

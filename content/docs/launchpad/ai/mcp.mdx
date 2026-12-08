@@ -1,0 +1,52 @@
+---
+title: Connect over MCP
+description: Connect any MCP client (Cursor, Claude Desktop, VS Code and others) to the Launchpad MCP server without the plugin. Server URL, sign-in with your XO account, and example configuration.
+icon: Mcp
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+import { Cards, Card } from "@/components/card";
+
+**The Launchpad MCP server works with any MCP client that supports remote servers with OAuth sign-in.** Use this page if your agent isn't covered by the [plugin](/docs/launchpad/ai/install-plugin), or you only want the tools.
+
+## Launchpad MCP server details
+
+| | |
+|---|---|
+| URL | `<LAUNCHPAD_MCP_URL>` |
+| Transport | Streamable HTTP |
+| Sign-in | OAuth, with your XO account |
+
+{/* OPEN: the production MCP URL is set when it's deployed to prod. Replace <LAUNCHPAD_MCP_URL> everywhere on this page. */}
+
+## Add the Launchpad MCP server to your client
+
+Most clients take a JSON entry like this. Check your client's docs for where its MCP configuration lives.
+
+```json
+{
+  "mcpServers": {
+    "launchpad": {
+      "type": "http",
+      "url": "<LAUNCHPAD_MCP_URL>"
+    }
+  }
+}
+```
+
+The first time the client connects, it opens a browser window. **Sign in with your XO account** and approve. No API key is needed.
+
+<Callout type="info">
+Clients without the plugin don't get the `launchpad` skill's safety rules. Give your agent the [rules for AI agents](/docs/launchpad/ai#rules-for-ai-agents-using-launchpad), for example in its project instructions.
+</Callout>
+
+## Check the Launchpad MCP connection
+
+Ask your agent to call `whoami`, or *"List my Launchpad deployments."*
+
+## Next steps
+
+<Cards>
+  <Card title="MCP tools" description="Every tool and its inputs." href="/docs/launchpad/ai/mcp-tools" />
+  <Card title="Tutorial: ship an app with an agent" description="Try it end to end." href="/docs/launchpad/ai/ship-an-app" />
+</Cards>

@@ -1,0 +1,48 @@
+---
+title: Limits and sizes
+description: All Launchpad limits in one place, including deployments per account, instance sizes (CPU and memory), disk, registry storage, environment variables, domains, releases kept and push credential expiry.
+icon: Ruler
+---
+
+## Launchpad instance sizes
+
+You choose the size when you create a deployment. **It can't be changed later.** Each deployment runs one instance.
+
+| Size | CPU | Memory |
+|---|---|---|
+| **Mini** | 0.5 CPU | 1 GB |
+| **Small** | 1 CPU | 2 GB |
+| **Medium** (default) | 1 CPU | 4 GB |
+| **Large** | 2 CPU | 8 GB |
+
+Agents Hub runs on **Small** only.
+
+## Launchpad account limits
+
+| Limit | Value | Notes |
+|---|---|---|
+| Deployments per account | 5 | Stopped deployments and Agents Hub chat sandboxes count. Delete one to free a slot. |
+| Agents Hub per account | 1 | |
+
+## Launchpad deployment limits
+
+| Limit | Value | Notes |
+|---|---|---|
+| Name | 1–25 characters | Lowercase letters, digits and hyphens; no hyphen at either end. |
+| Persistent disk | 1–20 GB | Added only at create. Grows, never shrinks. |
+| Image registry storage | 10 GB | Per deployment. Old images are cleaned up. |
+| Releases you can roll back to | The 10 most recent | Older releases show **Expired**. |
+| Environment variables | 200, and 256 KB in total | Names: letters, digits and `_`, up to 128 characters. |
+| Custom domains | 3 | |
+| Push credentials | Expire after 90 days | Renew with **Rotate credentials** on **Overview**. |
+| Image platform | `linux/amd64` | ARM images don't start. |
+| Health check path | Up to 200 characters | Starts with `/`. |
+
+## Agents Hub limits
+
+| Limit | Value |
+|---|---|
+| Chats with a sandbox at once | Up to 4, if the hub is your only other deployment |
+| Message length | 20,000 characters |
+| Hub tokens for your agents | 10 |
+| Hub password | 12–128 characters |

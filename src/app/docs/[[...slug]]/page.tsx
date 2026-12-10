@@ -42,7 +42,16 @@ export default async function Page({ params }: Props) {
   }
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full} lastUpdate={lastUpdate}>
+    <DocsPage
+      toc={page.data.toc}
+      full={page.data.full}
+      // Full-bleed layout: on xl, sit the article beside the sidebar and let it
+      // grow wider than the 900px default instead of centering in a wide column
+      className={
+        page.data.full ? undefined : "xl:mx-0 xl:max-w-[1100px] xl:px-12"
+      }
+      lastUpdate={lastUpdate}
+    >
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">
         {page.data.description}

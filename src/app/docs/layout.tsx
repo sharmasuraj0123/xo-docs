@@ -13,7 +13,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }));
 
   return (
-    <HomeLayout {...baseOptions()}>
+    // Full-bleed: drop the 1400px cap so the sidebar sits on the left edge
+    // and the nav bar spans the viewport (no empty gutters on wide screens)
+    <HomeLayout {...baseOptions()} className="[--fd-layout-width:100%]">
       <DocsLayout
         tree={source.getPageTree()}
         // Launchpad is a root folder with its own top tab; no sidebar switcher

@@ -39,6 +39,14 @@ The full list is in [MCP tools](/docs/launchpad/ai/mcp-tools).
 
 This is on purpose: secrets never pass through the agent, and nothing it does can't be undone. When a task needs one of these, the agent tells you what to do and gives you a link.
 
+## See which agents use your Launchpad
+
+Click **Agents** at the top right of Launchpad. **Your agents** lists every agent that has used the Launchpad tools for you, such as Codex or Claude Code, and when each was last active. A green dot means the agent made a call in the last 10 minutes. **Tool calls this week** counts every call your agents made.
+
+![The Agents menu in Launchpad: Your agents lists Codex, active 4 minutes ago, and Claude Code, active 4 hours ago, with 97 tool calls this week](/images/launchpad/lp-agents-menu.png)
+
+To connect another agent, click **+ Add** and pick it: Claude Code, Codex, Cursor, VS Code, Antigravity or another MCP client. Copy the command shown, and the agent appears in the list after its first tool call. The same commands are in [Install the plugin](/docs/launchpad/ai/install-plugin).
+
 ## Rules for AI agents using Launchpad
 
 If you are an AI agent using the Launchpad tools of the XO MCP server, follow these rules:

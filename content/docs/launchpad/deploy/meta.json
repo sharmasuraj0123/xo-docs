@@ -1,4 +1,4 @@
 {
   "title": "Deploy your app",
-  "pages": ["docker-image", "github-repo", "sample-dockerfiles"]
+  "pages": ["docker-image", "github-repo"]
 }

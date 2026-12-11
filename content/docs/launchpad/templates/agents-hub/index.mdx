@@ -16,7 +16,7 @@ import { Cards, Card } from "@/components/card";
 2. You sign in to the hub with that password.
 3. **Each new chat gets its own sandbox**: a separate deployment on Launchpad, created for you by the hub.
 4. The agent works in that sandbox: it can clone repositories, run code and tests, and (with GitHub connected) push branches and open pull requests.
-5. When you're done with a chat, you **tear it down**, which deletes its sandbox and frees the slot.
+5. When you're done with a chat, you **tear it down**, which deletes its sandbox.
 
 ## What Agents Hub can and can't do
 
@@ -36,9 +36,8 @@ import { Cards, Card } from "@/components/card";
 |---|---|
 | Hubs per account | 1 |
 | Hub size | Small (1 CPU, 2 GB), with a 1 GB disk |
-| Chats with a sandbox at once | Up to 4, if the hub is your only other deployment |
 
-Every chat's sandbox is a deployment, and it counts toward your account's limit of 5 deployments, along with the hub itself. **A chat keeps its sandbox until you tear it down**, even when idle. See [Chats and sandboxes](/docs/launchpad/templates/agents-hub/chats-and-sandboxes).
+Every chat's sandbox is its own deployment, and shows in your Launchpad deployments list. **A chat keeps its sandbox until you tear it down**, even when idle. See [Chats and sandboxes](/docs/launchpad/templates/agents-hub/chats-and-sandboxes).
 
 ## Use your hub from your own coding agent
 
@@ -48,6 +47,6 @@ You can hand tasks to your hub from Claude Code, Codex or another agent on your 
 
 <Cards>
   <Card title="Create your hub" description="Keys, password and first sign-in." href="/docs/launchpad/templates/agents-hub/create" />
-  <Card title="Chats and sandboxes" description="How slots work and how to free them." href="/docs/launchpad/templates/agents-hub/chats-and-sandboxes" />
+  <Card title="Chats and sandboxes" description="How each chat gets a sandbox, and how to tear it down." href="/docs/launchpad/templates/agents-hub/chats-and-sandboxes" />
   <Card title="Connect your agents" description="Hand tasks to your hub from your own agent." href="/docs/launchpad/templates/agents-hub/connect-agents" />
 </Cards>

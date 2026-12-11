@@ -1,54 +1,73 @@
 ---
 title: Choose how to deploy
-description: Compare the three ways to deploy on Launchpad (Container, GitHub repo and Agents Hub) and pick the one that fits your app.
+description: Deploy your own app on Launchpad from a Docker image or from a GitHub repo. The difference is how each change goes live, built and pushed by you or your AI agent, or built on GitHub when you push code, and what you need for each.
 icon: Map
 ---
 
 import { Cards, Card } from "@/components/card";
 
-Launchpad offers three ways to create a deployment. **If you already build a Docker image, use Container. If you'd rather push code and let it build, use GitHub repo. If you want your own AI agent hub, use Agents Hub.**
+You can deploy your own app from a **Docker image** or from a **GitHub repo**. Once it's running, both work the same. **The difference is how each change you make goes live.**
 
-## Compare the Launchpad deployment types
+## How a change goes live
 
-| | Container | GitHub repo | Agents Hub |
-|---|---|---|---|
-| Card in **Choose a template** | **Blank (your own image)** | **GitHub repository** | **Agents Hub** |
-| You provide | A Docker image | A GitHub repo with a Dockerfile, and a GitHub token | An OpenAI API key, an OpenAI environment key and a hub password |
-| Who builds the image | You, on your computer or your own CI | A workflow Launchpad adds to your repo, on GitHub Actions | Nobody: the image is included |
-| What deploys a new version | Pushing the `latest` tag | Pushing to the branch | Nothing to do: it runs the included image |
-| First deploy | After your first push | After the first workflow run | Right away |
-| Sizes | Mini, Small, Medium or Large | Mini, Small, Medium or Large | Small only |
-| Persistent disk | Optional | Optional | Included (1 GB) |
-| Can your AI agent create it? | Yes | No: it needs a GitHub token, so create it in the web app | No: it needs your keys, so create it in the web app |
+### With a Docker image: you build and push
 
-## Choose Container when
+Every time you change your app, you, or your AI agent, build a new image and push it:
 
-- You already have a Dockerfile and build images locally or in your own CI.
-- Your app isn't on GitHub, or you want full control of the build.
-- You want to deploy an image someone else built.
+```bash
+docker build --platform linux/amd64 -t <repository>:latest .
+docker push <repository>:latest
+```
+
+Launchpad deploys the new image as soon as it arrives, usually within a minute or two. The build runs on your computer, so you need Docker installed.
+
+### With a GitHub repo: you push your code
+
+Every time you change your app, you push your code to the branch you chose, such as `main`:
+
+```bash
+git push origin main
+```
+
+A GitHub Actions workflow in your repository builds the image, and Launchpad deploys it. Nothing is built on your computer, and merging a pull request into that branch deploys too.
+
+## Compare them side by side
+
+| | Docker image | GitHub repo |
+|---|---|---|
+| Template to pick | **Blank (your own image)** | **GitHub repository** |
+| To ship a change | Build and push the image, or ask your AI agent to | Push your code to the branch |
+| Where the image is built | On your computer, or in your own CI | On GitHub Actions, in your repository |
+| You need | Docker and a `Dockerfile` | A GitHub repo with a `Dockerfile`, and a GitHub token when you create it |
+| Your app first goes live | As soon as you push the first image | After the first build on GitHub, a few minutes after you create it |
+| Your AI agent | Can create it and ship changes for you | Can't create it (it needs your GitHub token), but can push code to the branch |
+
+## Pick Docker image if
+
+- You want your AI agent to deploy for you.
+- You already build images, on your computer or in your own CI.
+- Your code isn't on GitHub.
+- You want to choose exactly which image runs.
 
 Go to [Deploy from a Docker image](/docs/launchpad/deploy/docker-image).
 
-## Choose GitHub repo when
+## Pick GitHub repo if
 
-- Your code is on GitHub and has a Dockerfile.
-- You want every push to a branch to deploy, with no local Docker.
+- Your code is on GitHub, and you want every push to the branch to deploy.
+- You don't want to install Docker or build images yourself.
+- Your team ships by merging pull requests into `main`.
 
 Go to [Deploy from a GitHub repo](/docs/launchpad/deploy/github-repo).
 
-## Choose Agents Hub when
+## Either way
 
-- You want your own place to run AI coding agents, each chat in its own sandbox, using your own OpenAI account.
+Your app gets a live URL, logs, releases and rollback, environment variables and custom domains. You choose a size and, if you need one, a disk. **The size can't be changed later, and a disk can only be added when you create the deployment.** See [Limits and sizes](/docs/launchpad/reference/limits).
 
-Go to [What is Agents Hub](/docs/launchpad/templates/agents-hub).
-
-## What's the same for every type
-
-Every Launchpad deployment has a live HTTPS URL, logs, releases and rollback, environment variables and custom domains. **The size and whether it has a disk are chosen at create and can't be changed later**, so pick them with care.
+Want a ready-made app instead of your own code? See [Templates](/docs/launchpad/templates).
 
 ## Next steps
 
 <Cards>
-  <Card title="Quickstart" description="The fastest path: a Container deployment in about 10 minutes." href="/docs/launchpad/quickstart" />
-  <Card title="Limits and sizes" description="CPU, memory, disk and how many deployments you can have." href="/docs/launchpad/reference/limits" />
+  <Card title="Deploy from a Docker image" description="Build and push, or let your agent do it." href="/docs/launchpad/deploy/docker-image" />
+  <Card title="Deploy from a GitHub repo" description="Push your code, and it deploys." href="/docs/launchpad/deploy/github-repo" />
 </Cards>

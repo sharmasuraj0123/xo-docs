@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Fixes for common Launchpad errors, listed by the exact message you see, including wrong CPU type (exec format error), nothing listening on port, failing health check, app limit reached, another change in progress, and domains stuck waiting for DNS.
+description: Fixes for common Launchpad errors, listed by the exact message you see, including wrong CPU type (exec format error), nothing listening on port, failing health check, another change in progress, and domains stuck waiting for DNS.
 icon: CircleHelp
 ---
 
@@ -34,12 +34,6 @@ docker push <repository>:latest
 **Cause:** the app starts slowly, hangs at start, or runs out of memory.
 
 **Fix:** check **Logs**. If the resources panel shows **Out of memory**, the app needs a larger size: create a new deployment with a bigger size, since the size can't be changed.
-
-## app limit reached (5)
-
-**Cause:** your account already has 5 deployments. Stopped deployments and Agents Hub chat sandboxes count.
-
-**Fix:** delete a deployment you don't need, or tear down an Agents Hub chat.
 
 ## Another change to this app is in progress. Try again in a moment.
 

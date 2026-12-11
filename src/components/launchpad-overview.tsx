@@ -35,6 +35,8 @@ const ICONS: Record<string, string> = {
   check: "icon-[ph--check-bold]",
   robot: "icon-[ph--robot-fill]",
   shield: "icon-[ph--shield-check-fill]",
+  approve: "icon-[ph--check-circle-fill]",
+  chat: "icon-[ph--chat-circle-dots-fill]",
 };
 
 function Icon({ name, className }: { name: string; className?: string }) {
@@ -53,9 +55,11 @@ const secondaryButton =
 
 export function LaunchpadHero({
   title,
+  tagline,
   children,
 }: {
   title: string;
+  tagline?: string;
   children: ReactNode;
 }) {
   return (
@@ -63,11 +67,16 @@ export function LaunchpadHero({
       <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-fd-border bg-fd-muted/50 px-3 py-1 text-xs font-medium text-fd-foreground">
         <Icon name="rocket" className="size-3.5 text-fd-primary" />
         <span>Launchpad</span>
-        <span className="text-fd-muted-foreground">· part of XO</span>
+        <span className="text-fd-muted-foreground">· by XO</span>
       </div>
       <h1 className="text-balance text-3xl font-bold tracking-tight text-fd-foreground sm:text-5xl">
         {title}
       </h1>
+      {tagline ? (
+        <p className="mt-3 text-balance text-xl font-medium text-fd-foreground/80 sm:text-2xl">
+          {tagline}
+        </p>
+      ) : null}
       <div className="mx-auto mt-5 max-w-2xl text-balance text-sm leading-relaxed text-fd-muted-foreground sm:text-base">
         {children}
       </div>
@@ -124,7 +133,11 @@ export function SectionTitle({
 }
 
 export function PathGrid({ children }: { children: ReactNode }) {
-  return <div className="not-prose grid gap-4 md:grid-cols-3">{children}</div>;
+  return (
+    <div className="not-prose grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {children}
+    </div>
+  );
 }
 
 export function Path({
@@ -132,21 +145,34 @@ export function Path({
   title,
   href,
   bring,
+  featured,
   children,
 }: {
   icon: string;
   title: string;
   href: string;
   bring: string;
+  featured?: boolean;
   children: ReactNode;
 }) {
   return (
     <Link
       href={href}
-      className="group flex flex-col rounded-2xl border border-fd-border bg-fd-card p-5 transition-colors hover:border-fd-primary/50 hover:bg-fd-accent/40"
+      className={`group flex flex-col rounded-2xl border p-5 transition-colors hover:border-fd-primary/50 hover:bg-fd-accent/40 ${
+        featured
+          ? "border-fd-primary/40 bg-fd-primary/5"
+          : "border-fd-border bg-fd-card"
+      }`}
     >
-      <span className="mb-4 flex size-11 items-center justify-center rounded-xl bg-fd-primary/10 text-fd-primary">
-        <Icon name={icon} className="size-6" />
+      <span className="mb-4 flex items-center justify-between">
+        <span className="flex size-11 items-center justify-center rounded-xl bg-fd-primary/10 text-fd-primary">
+          <Icon name={icon} className="size-6" />
+        </span>
+        {featured ? (
+          <span className="rounded-full bg-fd-primary px-2 py-0.5 text-[11px] font-semibold text-fd-primary-foreground">
+            Fastest
+          </span>
+        ) : null}
       </span>
       <span className="text-base font-semibold text-fd-foreground">
         {title}

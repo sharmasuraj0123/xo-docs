@@ -13,6 +13,11 @@ const config = {
   async redirects() {
     return [
       {
+        source: "/docs/launchpad/ai/ship-an-app",
+        destination: "/docs/launchpad/ai",
+        permanent: true,
+      },
+      {
         source: "/future-of-work/:path*",
         destination: "/research/:path*",
         permanent: true,

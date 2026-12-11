@@ -19,7 +19,8 @@ There are two ways to connect an agent:
 - Create a **Container** deployment.
 - Deploy an image, roll back, start, stop and restart.
 - Change the port and health check.
-- Add a custom domain and check its DNS.
+- See your custom domains and the DNS records they need.
+- Rotate push credentials.
 
 The full list is in [MCP tools](/docs/launchpad/ai/mcp-tools).
 
@@ -28,7 +29,7 @@ The full list is in [MCP tools](/docs/launchpad/ai/mcp-tools).
 - **Delete a deployment.**
 - **Set or change environment variables and secrets.**
 - **Create a GitHub repo deployment or an Agents Hub**, because they need private keys and tokens.
-- **Add or grow a disk**, and **rotate push credentials**.
+- **Grow a disk**, and **add or verify custom domains**.
 
 This is on purpose: secrets never pass through the agent, and nothing it does can't be undone. When a task needs one of these, the agent tells you what to do and gives you a link.
 

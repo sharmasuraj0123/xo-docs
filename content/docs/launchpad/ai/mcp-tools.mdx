@@ -1,10 +1,10 @@
 ---
 title: MCP tools
-description: Reference of every Launchpad tool on the XO MCP server (18 tools), with what each does, whether it changes a deployment, its main inputs, and the tasks that must be done in the Launchpad web app instead.
+description: Reference of every Launchpad tool on the XO MCP server (17 tools), with what each does, whether it changes a deployment, its main inputs, and the tasks that must be done in the Launchpad web app instead.
 icon: Wrench
 ---
 
-The XO MCP server has **18 Launchpad tools**. In the tools, a deployment is called an **app**, and `app_id` is its ID (from `list_apps`).
+The XO MCP server has **17 Launchpad tools**. In the tools, a deployment is called an **app**, and `app_id` is its ID (from `list_apps`).
 
 ## Read-only Launchpad MCP tools
 
@@ -25,7 +25,7 @@ These never change anything.
 
 | Tool | What it does | Main inputs |
 |---|---|---|
-| `create_app` | Creates a deployment. For a Container deployment, returns the push credentials, shown only once. | `template`, `name`, `size`, `storage`, `params` |
+| `create_app` | Creates a deployment. For a Container deployment, the agent logs in to the registry with the push credentials straight away, and never shows or saves the secret. | `template`, `name`, `size`, `storage`, `params` |
 | `deploy_app` | Deploys a pushed image as a new release. | `app_id`, `tag` or `digest`, `port` |
 | `rollback_app` | Rolls back to an earlier release's image. | `app_id`, `release_id` |
 | `start_app` | Starts a stopped deployment. | `app_id` |
@@ -33,8 +33,7 @@ These never change anything.
 | `restart_app` | Restarts the current release. | `app_id` |
 | `set_port` | Changes the port; the release restarts. | `app_id`, `port` |
 | `set_health_check` | Changes the health check path; empty means a port check. | `app_id`, `path` |
-| `add_domain` | Adds a custom domain and returns the DNS records to create. | `app_id`, `hostname` |
-| `verify_domain` | Checks the domain's DNS and starts HTTPS. | `app_id`, `domain_id` |
+| `rotate_push_credentials` | Replaces the login for pushing images; the old login stops working everywhere. For a GitHub repo deployment, the user rotates it on the deployment's page instead. | `app_id` |
 
 ## What the XO MCP server can't do
 
@@ -45,7 +44,7 @@ Do these in the Launchpad web app:
 | Delete a deployment | Can't be undone, so only you do it. |
 | Set environment variables or secrets | Secrets never pass through the agent. |
 | Create a GitHub repo deployment or an Agents Hub | They need a token or keys. `create_app` refuses and returns a link to the create page. |
-| Add or grow a disk, rotate credentials, see the activity history | Not in the MCP server. |
+| Grow a disk, add or verify a custom domain, see the activity history | Not in the MCP server. |
 
 ## Launchpad MCP error messages
 

@@ -1,10 +1,10 @@
 ---
 title: MCP tools
-description: Reference of every Launchpad MCP server tool (18 tools), with what each does, whether it changes a deployment, its main inputs, and the tasks that must be done in the Launchpad web app instead.
+description: Reference of every Launchpad tool on the XO MCP server (18 tools), with what each does, whether it changes a deployment, its main inputs, and the tasks that must be done in the Launchpad web app instead.
 icon: Wrench
 ---
 
-The Launchpad MCP server has **18 tools**. In the tools, a deployment is called an **app**, and `app_id` is its ID (from `list_apps`).
+The XO MCP server has **18 Launchpad tools**. In the tools, a deployment is called an **app**, and `app_id` is its ID (from `list_apps`).
 
 ## Read-only Launchpad MCP tools
 
@@ -36,7 +36,7 @@ These never change anything.
 | `add_domain` | Adds a custom domain and returns the DNS records to create. | `app_id`, `hostname` |
 | `verify_domain` | Checks the domain's DNS and starts HTTPS. | `app_id`, `domain_id` |
 
-## What the Launchpad MCP server can't do
+## What the XO MCP server can't do
 
 Do these in the Launchpad web app:
 

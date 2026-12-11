@@ -85,6 +85,12 @@ Reload the page and sign in to XO again.
 
 Also: **Launchpad did not answer in time**, **Launchpad could not reach the registry or the cluster**. A temporary problem on Launchpad's side. Wait a minute and try again. If it continues, contact XO support.
 
+## Sign in first. (connecting an agent to Agents Hub)
+
+**Cause:** your Agents Hub was deployed before device login was added, so it can't approve a login from the XO plugin.
+
+**Fix:** redeploy the hub with the current Agents Hub image, then ask your agent to connect again. See [Connect your agents](/docs/launchpad/agents-hub/connect-agents).
+
 ## Too many requests. Try again in a moment.
 
 You made many requests in a short time. Wait a moment.

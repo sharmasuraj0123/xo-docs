@@ -9,7 +9,10 @@ import { z } from "zod";
 export const docs = defineDocs({
   dir: "content/docs",
   docs: {
-    schema: pageSchema,
+    schema: pageSchema.extend({
+      // A landing page that draws its own hero: no title row, no TOC.
+      hero: z.boolean().optional(),
+    }),
     postprocess: {
       includeProcessedMarkdown: true,
     },

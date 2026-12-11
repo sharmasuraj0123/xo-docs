@@ -1,0 +1,43 @@
+---
+title: All templates
+description: Launchpad templates are ready-made apps you deploy in a few clicks, such as Agents Hub. What each template is, what it needs, and how creating from a template works.
+icon: LayoutTemplate
+---
+
+import { Cards, Card } from "@/components/card";
+
+**A template is a ready-made app that Launchpad deploys for you.** You don't build or push anything: pick the template, fill in its settings, and it deploys right away. Each one becomes a normal deployment, with its own URL, logs, releases and settings.
+
+## Available templates
+
+| Template | What it is | You provide | Size |
+|---|---|---|---|
+| [**Agents Hub**](/docs/launchpad/templates/agents-hub) | Your own AI coding agent hub. Each chat gets a private sandbox. | An OpenAI API key, an OpenAI environment key and a hub password | Small, with a 1 GB disk |
+
+More templates are on the way. They appear in Launchpad under **New deployment** as soon as they're published, and get their own section here.
+
+<Cards>
+  <Card title="Agents Hub" description="Your own AI coding agent hub, running on Launchpad." href="/docs/launchpad/templates/agents-hub" />
+</Cards>
+
+## Create a deployment from a template
+
+1. Open [Launchpad](https://app.xo.builders/launchpad) and click **New deployment**.
+2. Pick the template's card and click **Use this template**.
+3. Enter an **App name**, then fill in the template's settings. The form shows which ones are required.
+4. Click **Create app**. The deployment starts right away.
+
+The template decides the image, the port and the allowed sizes, so a template deployment has fewer settings to change than one you build yourself.
+
+## Private values stay in the web app
+
+Many templates need keys or passwords. **You enter them only in the Launchpad web app.** They're stored as write-only secrets and never shown again. That's also why your AI agent can't create a template that needs private values: it gets a link to the create page instead.
+
+## Your own app instead of a template
+
+To deploy your own code, you don't need a template from this list: use **Blank (your own image)** or **GitHub repository**.
+
+<Cards>
+  <Card title="Deploy from a Docker image" description="Build and push your own image." href="/docs/launchpad/deploy/docker-image" />
+  <Card title="Deploy from a GitHub repo" description="Every push to your branch deploys." href="/docs/launchpad/deploy/github-repo" />
+</Cards>

@@ -17,6 +17,12 @@ const config = {
         destination: "/docs/launchpad/ai",
         permanent: true,
       },
+      // Agents Hub moved under Templates
+      {
+        source: "/docs/launchpad/agents-hub/:path*",
+        destination: "/docs/launchpad/templates/agents-hub/:path*",
+        permanent: true,
+      },
       {
         source: "/future-of-work/:path*",
         destination: "/research/:path*",

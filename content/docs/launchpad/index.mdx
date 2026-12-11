@@ -1,51 +1,66 @@
 ---
 title: What is Launchpad
-description: Launchpad runs your app on XO from a Docker image or a GitHub repo and gives it a live HTTPS URL, logs, releases and rollbacks. It also hosts your own Agents Hub.
+description: Launchpad runs your app on XO from a Docker image or a GitHub repo and gives it a live HTTPS URL, logs, releases and rollbacks. It also runs ready-made templates, such as your own Agents Hub.
 icon: Rocket
+hero: true
 ---
 
-import { Cards, Card } from "@/components/card";
+import {
+  LaunchpadHero,
+  SectionTitle,
+  PathGrid,
+  Path,
+  Flow,
+  FlowStep,
+  FeatureGrid,
+  Feature,
+  AgentPanel,
+} from "@/components/launchpad-overview";
 
-**Launchpad runs your app on XO and gives it a live HTTPS URL.** You bring a Docker image or a GitHub repository. Launchpad deploys it, keeps it running, and gives you logs, releases, rollbacks, environment variables and custom domains. Each app you run on Launchpad is a **deployment**.
+<LaunchpadHero title="Your app, live on its own HTTPS URL">Bring a Docker image or a GitHub repo. Launchpad deploys it, keeps it running, and gives you logs, releases, rollbacks, secrets and custom domains. Or start from a ready-made template, like your own Agents Hub.</LaunchpadHero>
 
-Your deployments are private to you, and they keep running when your XO space is off.
+<SectionTitle eyebrow="Pick how to start" title="Three ways to deploy">Each app you run on Launchpad is a **deployment**. Your deployments are private to you, and keep running when your XO space is off.</SectionTitle>
 
-![The Your deployments page in Launchpad with five deployments: orders-api, marketing-site, support-bot and metrics-dashboard are Live, and docs-preview is Stopped](/images/launchpad/lp-list.png)
+<PathGrid>
+  <Path icon="docker" title="From a Docker image" bring="An image built for linux/amd64" href="/docs/launchpad/deploy/docker-image">Build and push your image. Pushing the `latest` tag deploys it. Any language, any runtime.</Path>
+  <Path icon="github" title="From a GitHub repo" bring="A repo with a Dockerfile" href="/docs/launchpad/deploy/github-repo">Every push to your branch builds on GitHub Actions and deploys. No local Docker needed.</Path>
+  <Path icon="template" title="From a template" bring="The template's settings" href="/docs/launchpad/templates">Ready-made apps that deploy right away, such as Agents Hub, your own AI coding agent hub.</Path>
+</PathGrid>
 
-## Three ways to deploy on Launchpad
+<SectionTitle eyebrow="How it works" title="From code to a live URL in three steps" />
 
-| Way | You bring | How a new version goes live | Best for |
-|---|---|---|---|
-| **Container** | A Docker image you build | You push the image; pushing the `latest` tag deploys it | Any language or runtime; apps you already build with Docker |
-| **GitHub repo** | A repository with a Dockerfile | You push to the branch; a GitHub workflow builds and deploys it | Shipping straight from Git |
-| **Agents Hub** | Your OpenAI keys and a password | Ready-made; it deploys right away | Running your own AI agent hub |
+<Flow>
+  <FlowStep n={1} icon="create" title="Create a deployment">In Launchpad, click **New deployment**, pick a template, and choose a name and size.</FlowStep>
+  <FlowStep n={2} icon="push" title="Push your code">Push an image to the deployment's private registry, or push to your GitHub branch.</FlowStep>
+  <FlowStep n={3} icon="globe" title="Open your live URL">Launchpad deploys it as a new release, checks it's healthy, then sends traffic to it.</FlowStep>
+</Flow>
 
-Not sure which one fits? See [Choose how to deploy](/docs/launchpad/choose-how-to-deploy).
+<SectionTitle eyebrow="Included" title="What every deployment gets" />
 
-## What every Launchpad deployment gets
+<FeatureGrid>
+  <Feature icon="globe" title="A live HTTPS URL">Made from the deployment's name, ready on the first deploy.</Feature>
+  <Feature icon="history" title="Releases and rollback">Every deploy is a release. Roll back to an earlier image in one click.</Feature>
+  <Feature icon="logs" title="Logs and activity">Live logs, and a history of every deploy, restart and change.</Feature>
+  <Feature icon="secret" title="Environment variables">With write-only secrets that are never shown again.</Feature>
+  <Feature icon="domain" title="Custom domains">Bring your own domain, with HTTPS set up for you.</Feature>
+  <Feature icon="disk" title="A persistent disk">Optional, for files that must survive restarts.</Feature>
+  <Feature icon="health" title="Health checks">A new release gets traffic only once it's healthy.</Feature>
+  <Feature icon="shield" title="Vulnerability scans">Every pushed image is scanned, and the result shows on its release.</Feature>
+  <Feature icon="robot" title="AI agent access">Your coding agent can deploy, roll back and debug for you.</Feature>
+</FeatureGrid>
 
-- **A live HTTPS URL**, made from the deployment's name.
-- **Releases and rollback.** Every deploy is a release, and you can roll back to an earlier image.
-- **Logs and activity.** Live logs, and a history of every deploy, restart and change.
-- **Environment variables**, with write-only secrets.
-- **Custom domains** with automatic HTTPS.
-- **An optional persistent disk** for files that must survive restarts.
-- **A health check** that must pass before traffic moves to a new release.
+<div className="mt-16" />
+
+<AgentPanel>Install the XO plugin and sign in with your XO account. Then ask your agent to deploy, check logs or roll back, and it confirms each change with you first. See [Use with AI agents](/docs/launchpad/ai).</AgentPanel>
 
 ## What Launchpad doesn't do
 
 - **No scaling out.** Each deployment runs one instance, in one of four sizes. See [Limits and sizes](/docs/launchpad/reference/limits).
-- **No building of Container images.** For a Container deployment you build the image yourself. A GitHub repo deployment builds in your repository's GitHub Actions.
+- **No building of Docker images for you.** You build the image yourself, or a GitHub repo deployment builds it on your repository's GitHub Actions.
 - **No ARM images.** Images must be built for `linux/amd64`.
 
-## Use Launchpad from your AI agent
+## See it in Launchpad
 
-Coding agents such as Claude Code and Codex can list, create and manage your deployments through the XO plugin and MCP server. See [Use with AI agents](/docs/launchpad/ai).
+![The Your deployments page in Launchpad with five deployments: orders-api, marketing-site, support-bot and metrics-dashboard are Live, and docs-preview is Stopped](/images/launchpad/lp-list.png)
 
-## Next steps
-
-<Cards>
-  <Card title="Quickstart" description="Deploy your own app and get a live URL." href="/docs/launchpad/quickstart" />
-  <Card title="Choose how to deploy" description="Container, GitHub repo or Agents Hub." href="/docs/launchpad/choose-how-to-deploy" />
-  <Card title="What is Agents Hub" description="Your own hub for AI agents, running on Launchpad." href="/docs/launchpad/agents-hub" />
-</Cards>
+Not sure which way fits your app? Compare them in [Choose how to deploy](/docs/launchpad/choose-how-to-deploy).

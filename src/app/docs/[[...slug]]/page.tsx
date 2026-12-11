@@ -27,10 +27,10 @@ export default async function Page({ params }: Props) {
 
   const isIndex = !slug || slug.length === 0;
 
-  if (isIndex) {
+  if (isIndex || page.data.hero) {
     return (
       <DocsPage toc={[]} full>
-        <DocsBody>
+        <DocsBody className={slug?.[0] === "launchpad" ? "lp-body" : undefined}>
           <MDX
             components={getMDXComponents({
               a: createRelativeLink(source, page),
@@ -60,7 +60,7 @@ export default async function Page({ params }: Props) {
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover />
       </div>
-      <DocsBody>
+      <DocsBody className={slug?.[0] === "launchpad" ? "lp-body" : undefined}>
         <MDX
           components={getMDXComponents({
             a: createRelativeLink(source, page),

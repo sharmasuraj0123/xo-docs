@@ -1,0 +1,56 @@
+---
+title: Port and health check
+description: Set the port your Launchpad deployment listens on and the health check that must pass before traffic moves to a new release. HTTP path vs port check, and how to fix a failing check.
+icon: Gauge
+---
+
+import { Cards, Card } from "@/components/card";
+
+Launchpad sends traffic to **the port your app listens on**, and only once **the health check passes**. If either is wrong, a release never goes live.
+
+## Change a Launchpad deployment's port
+
+![Launchpad Settings tab with Instance size, Port, Disk and Health check](/images/launchpad/lp-tab-settings.png)
+
+1. Open the deployment and go to **Settings**.
+2. Under **Port**, enter the port your app listens on (1–65535).
+3. Click **Save**. The current release restarts on the new port.
+
+For an **Agents Hub** deployment, the port is set by the template and can't be changed.
+
+## Choose a health check
+
+The health check runs before traffic moves to a new release, and while the app runs.
+
+| Health check | Set it to | It passes when |
+|---|---|---|
+| **Port check** | Leave the field empty | Your app accepts connections on its port. |
+| **HTTP path** | A path, such as `/health` | `GET <path>` answers with a 2xx status. |
+
+An HTTP path is the better check: it proves your app answers, not only that it opened the port. Use a path that answers quickly and doesn't need sign-in.
+
+## Change a Launchpad deployment's health check
+
+1. Open **Settings** and find **Health check**.
+2. Enter a path starting with `/` (no spaces, up to 200 characters), or leave it empty for a port check. **Use default** restores the template's check.
+3. Save. The current release restarts with the new check.
+
+## Fix a failing health check
+
+On **Overview**, a failing check shows as **Failing health check** with a reason. Common causes:
+
+| What you see | Cause | Fix |
+|---|---|---|
+| The check says nothing is listening on the port | The app listens on another port, or only on `localhost` | Set **Port** to the app's port, and make the app listen on `0.0.0.0`. |
+| The check gets HTTP 404 | The health path doesn't exist in your app | Set the path to one your app serves, or empty it. |
+| The check gets HTTP 401 or 302 | The path needs sign-in | Use a path that doesn't need sign-in. |
+| The check times out | The app starts slowly or hangs | Check **Logs**; consider a larger size. |
+
+See [Troubleshooting](/docs/launchpad/reference/troubleshooting) for the exact messages.
+
+## Next steps
+
+<Cards>
+  <Card title="Logs and activity" description="See what your app prints at start." href="/docs/launchpad/manage/logs-and-activity" />
+  <Card title="Sample Dockerfiles" description="Images that listen the right way." href="/docs/launchpad/deploy/sample-dockerfiles" />
+</Cards>

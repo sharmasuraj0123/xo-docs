@@ -1,0 +1,44 @@
+---
+title: Storage
+description: Keep files across restarts with a persistent disk on a Launchpad deployment. A disk can only be added when you create the deployment, holds up to 20 GB, and can grow but never shrink.
+icon: HardDrive
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+import { Cards, Card } from "@/components/card";
+
+**Without a disk, a Launchpad deployment starts clean on every deploy and restart.** Files your app writes are lost. A **persistent disk** keeps the files under its mount path across restarts and deploys.
+
+<Callout type="warn">
+**A disk can only be added when you create the deployment.** You can't add one later. If you might need to keep files (uploads, a SQLite database, caches), turn on the disk at create.
+</Callout>
+
+## Add a persistent disk when you create a Launchpad deployment
+
+On **Configure & deploy**, under **Instance**:
+
+1. Turn on **Persistent disk**.
+2. Set **Mount path**, the folder your app writes to, such as `/app/data`. It must start with `/`.
+3. Set **Size (GB)**, from 1 to 20.
+
+## Grow a Launchpad deployment's disk
+
+1. Open the deployment and go to **Settings**.
+2. Under **Disk**, enter the new size in GB.
+3. Click **Grow disk**.
+
+The disk grows **without a restart**.
+
+- **A disk can only grow, never shrink.**
+- The maximum is **20 GB**.
+
+## What happens to the disk when you delete the deployment
+
+Deleting the deployment **deletes its disk and every file on it**, for good. Copy out anything you need first.
+
+## Next steps
+
+<Cards>
+  <Card title="Stop, restart, delete" description="What each action keeps and removes." href="/docs/launchpad/manage/stop-restart-delete" />
+  <Card title="Limits and sizes" description="All limits in one place." href="/docs/launchpad/reference/limits" />
+</Cards>

@@ -1,0 +1,44 @@
+---
+title: Logs and activity
+description: Read a Launchpad deployment's live logs, logs from before a crash, and its activity history of deploys, restarts and changes. Covers filters, download and what to look for.
+icon: Activity
+---
+
+import { Cards, Card } from "@/components/card";
+
+The **Logs** tab shows what your app prints. The **Activity** tab shows what happened to the deployment: deploys, restarts and changes.
+
+## Read a Launchpad deployment's logs
+
+Open the deployment and go to **Logs**. You see your app's recent output (standard output and standard error).
+
+| Control | What it does |
+|---|---|
+| **Filter logs** | Shows only lines containing your text. |
+| Level | All, info, warn or error. Launchpad guesses the level from words in each line. |
+| Lines | 200, 500 (default) or 2000 recent lines. |
+| **Live** / **Paused** | Live follows new lines as they come. It needs a running app. |
+| **Previous** | Shows the logs of the container that ran **before the last restart or crash**. |
+| **Download** | Saves the lines as a text file. |
+| **Wrap lines**, **Full screen** | Display options. |
+
+![Launchpad Logs tab showing recent log lines with filter, level and line controls](/images/launchpad/lp-tab-logs.png)
+
+## Find out why a Launchpad deployment crashed
+
+1. Open **Logs** and turn on **Previous**. A crash restarts the app, so the error is usually in the previous container's logs.
+2. Look at the last lines before the end.
+3. If **Previous** says **No previous container: it hasn't restarted.**, the app didn't crash; check the **Overview** health status and [Troubleshooting](/docs/launchpad/reference/troubleshooting).
+
+## The Activity tab
+
+**Activity** lists everything that happened to the deployment, grouped by day: deploys and rollouts, starts and stops, environment changes, domain changes and settings changes. Filter by **Deploys**, **Start & stop**, **Environment**, **Domains** or **Settings**. Failed rollouts and warnings are marked in red.
+
+![Launchpad Activity tab listing deploys and changes grouped by day](/images/launchpad/lp-tab-activity.png)
+
+## Next steps
+
+<Cards>
+  <Card title="Troubleshooting" description="Common errors and how to fix them." href="/docs/launchpad/reference/troubleshooting" />
+  <Card title="Releases and rollback" description="Roll back a release that broke." href="/docs/launchpad/manage/releases-and-rollback" />
+</Cards>

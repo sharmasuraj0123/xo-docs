@@ -69,14 +69,44 @@ const config = {
       },
       {
         source: "/more/xo-mcp-server/:path*",
-        destination: "/api-reference/xo-mcp-server/:path*",
+        destination: "/docs/launchpad/ai",
         permanent: true,
       },
       {
         source: "/docs/more/xo-mcp-server/:path*",
-        destination: "/api-reference/xo-mcp-server/:path*",
+        destination: "/docs/launchpad/ai",
         permanent: true,
       },
+      // Old v1 XO MCP Server pages (removed) → the Launchpad MCP docs
+      {
+        source: "/api-reference/xo-mcp-server/integrations/chatgpt",
+        destination: "/api-reference/xo-gpt",
+        permanent: true,
+      },
+      {
+        source: "/api-reference/xo-mcp-server/:path*",
+        destination: "/docs/launchpad/ai",
+        permanent: true,
+      },
+      // Old v1 Launchpad pages (removed) → the new Launchpad docs
+      ...["/templates", "/docs/more/xo-launchpad"].flatMap((base) => [
+        {
+          source: `${base}/quickstart`,
+          destination: "/docs/launchpad/quickstart",
+          permanent: true,
+        },
+        {
+          source: `${base}/sample-docker-files/:path*`,
+          destination: "/docs/launchpad/deploy/sample-dockerfiles",
+          permanent: true,
+        },
+        { source: base, destination: "/docs/launchpad", permanent: true },
+        {
+          source: `${base}/:path*`,
+          destination: "/docs/launchpad",
+          permanent: true,
+        },
+      ]),
     ];
   },
   async rewrites() {

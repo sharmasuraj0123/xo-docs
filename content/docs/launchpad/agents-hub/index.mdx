@@ -1,0 +1,53 @@
+---
+title: What is Agents Hub
+description: Agents Hub is your own AI coding agent hub, deployed on Launchpad. Each chat gets a private sandbox, it can work on GitHub as you, and it runs on your own OpenAI keys.
+icon: Bot
+---
+
+import { Cards, Card } from "@/components/card";
+
+**Agents Hub is your own AI coding agent hub, running as a deployment on Launchpad.** You give an agent a task in a chat; it works in its own private sandbox, and on GitHub as you if you connect a token, then reports back in the chat.
+
+{/* SCREENSHOT: Agents Hub with a chat open, showing the agent's steps and a Pull request card. */}
+
+## How Agents Hub works
+
+1. You create your hub once from the **Agents Hub** template on Launchpad, with your OpenAI keys and a password.
+2. You sign in to the hub with that password.
+3. **Each new chat gets its own sandbox**: a separate deployment on Launchpad, created for you by the hub.
+4. The agent works in that sandbox: it can clone repositories, run code and tests, and (with GitHub connected) push branches and open pull requests.
+5. When you're done with a chat, you **tear it down**, which deletes its sandbox and frees the slot.
+
+## What Agents Hub can and can't do
+
+- **Can** read, change and test code in its sandbox.
+- **Can**, with a GitHub token connected, create branches, push and open pull requests, comment on issues and create private repositories.
+- **Never commits to a default branch.** It works on its own branch and opens a pull request.
+- **Can't delete repositories.** It has no tool for it.
+- **Without GitHub**, it can only read public repositories.
+
+## What Agents Hub costs
+
+**Agents Hub runs on your own OpenAI account, so you pay OpenAI for your agents' usage.** The hub shows the tokens each turn used (for example **Done · 12,000 tokens**), but it doesn't set a spending cap: set limits in your OpenAI account.
+
+## Agents Hub limits
+
+| Limit | Value |
+|---|---|
+| Hubs per account | 1 |
+| Hub size | Small (1 CPU, 2 GB), with a 1 GB disk |
+| Chats with a sandbox at once | Up to 4, if the hub is your only other deployment |
+
+Every chat's sandbox is a deployment, and it counts toward your account's limit of 5 deployments, along with the hub itself. **A chat keeps its sandbox until you tear it down**, even when idle. See [Chats and sandboxes](/docs/launchpad/agents-hub/chats-and-sandboxes).
+
+## Use your hub from your own coding agent
+
+You can hand tasks to your hub from Claude Code, Codex or another agent on your computer, and check on them later. See [Connect your agents](/docs/launchpad/agents-hub/connect-agents).
+
+## Next steps
+
+<Cards>
+  <Card title="Create your hub" description="Keys, password and first sign-in." href="/docs/launchpad/agents-hub/create" />
+  <Card title="Chats and sandboxes" description="How slots work and how to free them." href="/docs/launchpad/agents-hub/chats-and-sandboxes" />
+  <Card title="Connect your agents" description="Hand tasks to your hub from your own agent." href="/docs/launchpad/agents-hub/connect-agents" />
+</Cards>

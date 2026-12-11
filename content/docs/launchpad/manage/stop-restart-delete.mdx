@@ -1,0 +1,56 @@
+---
+title: Stop, restart, delete
+description: What stopping, starting, restarting and deleting a Launchpad deployment do, what each keeps or removes, and what happens to images pushed while a deployment is stopped.
+icon: Settings
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+import { Cards, Card } from "@/components/card";
+
+## Compare stop, restart and delete
+
+| Action | Where | URL | Keeps | Removes |
+|---|---|---|---|---|
+| **Restart** | **More actions** | Briefly restarts | Everything | Nothing |
+| **Stop** | **Settings** or **More actions** | Offline | Everything: releases, variables, domains, disk | Nothing |
+| **Start** | **Settings** or **More actions** | Back online | Everything | Nothing |
+| **Delete deployment** | **Settings** or **More actions** | Gone | Nothing | The app, disk, releases, pushed images and domains |
+
+## Restart a Launchpad deployment
+
+Open **More actions** and click **Restart**. The current release restarts. Use it when the app is stuck.
+
+## Stop and start a Launchpad deployment
+
+1. Open **Settings** and find the danger zone.
+2. Click **Stop**. The URL goes offline; everything else is kept.
+3. To bring it back, click **Start**. It starts with its current release.
+
+**A stopped deployment still counts toward your 5 deployments.** Delete it to free the slot.
+
+### Images pushed while a deployment is stopped
+
+A push while the deployment is stopped **doesn't deploy**. The **Overview** tab shows that the tag was pushed while the app was stopped, with a **Deploy it** button.
+
+## Delete a Launchpad deployment
+
+<Callout type="error">
+**Deleting can't be undone.** It stops the app and deletes its disk, releases and pushed images, and frees its domains.
+</Callout>
+
+1. Open **Settings** and click **Delete** under **Delete deployment**.
+2. Type the deployment's name to confirm.
+3. Click **Delete deployment**.
+
+The status shows **Deleting** until it's gone. If it stays there, click **Retry delete**.
+
+**Deleting your Agents Hub also deletes every chat's sandbox.**
+
+Your AI agent can't delete deployments through the Launchpad MCP server; deleting is done only here.
+
+## Next steps
+
+<Cards>
+  <Card title="Storage" description="Copy files off the disk before deleting." href="/docs/launchpad/manage/storage" />
+  <Card title="Limits and sizes" description="How many deployments you can have." href="/docs/launchpad/reference/limits" />
+</Cards>

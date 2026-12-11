@@ -1,0 +1,54 @@
+---
+title: Choose how to deploy
+description: Compare the three ways to deploy on Launchpad (Container, GitHub repo and Agents Hub) and pick the one that fits your app.
+icon: Map
+---
+
+import { Cards, Card } from "@/components/card";
+
+Launchpad offers three ways to create a deployment. **If you already build a Docker image, use Container. If you'd rather push code and let it build, use GitHub repo. If you want your own AI agent hub, use Agents Hub.**
+
+## Compare the Launchpad deployment types
+
+| | Container | GitHub repo | Agents Hub |
+|---|---|---|---|
+| Card in **Choose a template** | **Blank (your own image)** | **GitHub repository** | **Agents Hub** |
+| You provide | A Docker image | A GitHub repo with a Dockerfile, and a GitHub token | An OpenAI API key, an OpenAI environment key and a hub password |
+| Who builds the image | You, on your computer or your own CI | A workflow Launchpad adds to your repo, on GitHub Actions | Nobody: the image is included |
+| What deploys a new version | Pushing the `latest` tag | Pushing to the branch | Nothing to do: it runs the included image |
+| First deploy | After your first push | After the first workflow run | Right away |
+| Sizes | Mini, Small, Medium or Large | Mini, Small, Medium or Large | Small only |
+| Persistent disk | Optional | Optional | Included (1 GB) |
+| Can your AI agent create it? | Yes | No: it needs a GitHub token, so create it in the web app | No: it needs your keys, so create it in the web app |
+
+## Choose Container when
+
+- You already have a Dockerfile and build images locally or in your own CI.
+- Your app isn't on GitHub, or you want full control of the build.
+- You want to deploy an image someone else built.
+
+Go to [Deploy from a Docker image](/docs/launchpad/deploy/docker-image).
+
+## Choose GitHub repo when
+
+- Your code is on GitHub and has a Dockerfile.
+- You want every push to a branch to deploy, with no local Docker.
+
+Go to [Deploy from a GitHub repo](/docs/launchpad/deploy/github-repo).
+
+## Choose Agents Hub when
+
+- You want your own place to run AI coding agents, each chat in its own sandbox, using your own OpenAI account.
+
+Go to [What is Agents Hub](/docs/launchpad/agents-hub).
+
+## What's the same for every type
+
+Every Launchpad deployment has a live HTTPS URL, logs, releases and rollback, environment variables and custom domains. **The size and whether it has a disk are chosen at create and can't be changed later**, so pick them with care.
+
+## Next steps
+
+<Cards>
+  <Card title="Quickstart" description="The fastest path: a Container deployment in about 10 minutes." href="/docs/launchpad/quickstart" />
+  <Card title="Limits and sizes" description="CPU, memory, disk and how many deployments you can have." href="/docs/launchpad/reference/limits" />
+</Cards>

@@ -1,0 +1,117 @@
+---
+title: Quickstart
+description: Deploy your own app on Launchpad in about 10 minutes. Build a Docker image, push it to your deployment's registry, and open it at a live HTTPS URL.
+icon: Zap
+---
+
+import { Step, Steps } from "fumadocs-ui/components/steps";
+import { Callout } from "fumadocs-ui/components/callout";
+import { Cards, Card } from "@/components/card";
+
+By the end of this quickstart you'll have a small web app running on Launchpad at its own HTTPS URL. It takes about 10 minutes.
+
+{/* VIDEO: Quickstart, from an empty list to a live URL (deferred). */}
+
+## Before you start
+
+- An XO account. Sign in at [app.xo.builders](https://app.xo.builders).
+- [Docker](https://docs.docker.com/get-docker/) installed and running on your computer.
+- A free deployment slot. Each account can have 5 deployments; see [Limits and sizes](/docs/launchpad/reference/limits).
+
+<Steps>
+<Step>
+### Create a small app
+
+Make a new folder with two files. The app answers on port `3000`, which is the port Launchpad expects by default.
+
+```js title="server.js"
+const http = require("node:http");
+
+http
+  .createServer((req, res) => res.end("Hello from Launchpad\n"))
+  .listen(3000);
+```
+
+```dockerfile title="Dockerfile"
+FROM node:22-alpine
+WORKDIR /app
+COPY server.js .
+EXPOSE 3000
+CMD ["node", "server.js"]
+```
+
+Already have an app with a Dockerfile? Use it instead, and note the port it listens on.
+</Step>
+
+<Step>
+### Create the deployment on Launchpad
+
+1. Open **Launchpad** at [app.xo.builders/launchpad](https://app.xo.builders/launchpad) and click **New deployment**.
+2. Under **Choose a template**, pick **Blank (your own image)**, the Container option, and click **Use this template**.
+3. Under **Basics**, enter an **App name**, for example `hello`. Use lowercase letters, digits and hyphens, up to 25 characters. Your URL is made from this name.
+4. Under **Instance**, keep the default size. **The size can't be changed later.**
+5. Leave **Persistent disk** off; this app stores no files.
+6. Under **Blank (your own image) settings**, check that **Application port** is `3000`. Leave **Health check path** empty.
+7. Click **Create app**.
+
+![Launchpad Configure & deploy step for Blank (your own image), with an App name and size filled in](/images/launchpad/lp-new-configure-container.png)
+</Step>
+
+<Step>
+### Save the registry secret
+
+A dialog titled **hello is ready for an image** opens. It shows a **Registry secret** and three commands.
+
+<Callout type="warn">
+The registry secret is shown **only once**. Copy it and store it in your password manager before you close the dialog. If you lose it, you can issue new credentials from the deployment's **Overview** tab with **Rotate credentials**.
+</Callout>
+
+![Launchpad dialog showing the registry secret (hidden) and the Log in, Build and Push commands](/images/launchpad/lp-rotate-dialog.png)
+</Step>
+
+<Step>
+### Build and push the image
+
+In the folder with your app, run the three commands from the dialog. Copy them from the dialog: they contain your own registry address and user name.
+
+```bash
+docker login <registry> -u <user>          # paste the registry secret as the password
+docker build --platform linux/amd64 -t <repository>:latest .
+docker push <repository>:latest
+```
+
+Keep `--platform linux/amd64`. Launchpad runs `amd64` images only, and an image built on an Apple Silicon Mac without this flag won't start.
+
+Then click **I saved the secret, open the app**.
+</Step>
+
+<Step>
+### Watch it go live
+
+Pushing the `latest` tag deploys automatically. The deployment's status moves from **Deploying** to **Live**, usually within a minute or two.
+
+Click **Visit** to open your app. You'll see your app's page.
+
+![A deployed app open in the browser at its Launchpad URL](/images/launchpad/lp-app-live.png)
+
+![A Launchpad deployment with status Live and Healthy, its URL, and the Visit and Redeploy buttons](/images/launchpad/lp-overview.png)
+</Step>
+</Steps>
+
+## What you built
+
+- A **Container deployment** with its own private image registry and HTTPS URL.
+- A first **release**. Every new push of `latest` creates a new release and deploys it.
+
+## If it doesn't go live
+
+- **Status is Failed:** open the **Logs** tab. The most common causes are an image built for the wrong CPU type, or an app listening on a different port than **Application port**. See [Troubleshooting](/docs/launchpad/reference/troubleshooting).
+- **`docker login` fails:** check that you pasted the registry secret, not your XO password.
+
+## Next steps
+
+<Cards>
+  <Card title="Deploy from a Docker image" description="All the details: tags, manual deploys and credentials." href="/docs/launchpad/deploy/docker-image" />
+  <Card title="Environment variables" description="Give your app settings and secrets." href="/docs/launchpad/manage/environment-variables" />
+  <Card title="Custom domains" description="Serve your app from your own domain." href="/docs/launchpad/manage/custom-domains" />
+</Cards>

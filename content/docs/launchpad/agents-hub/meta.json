@@ -1,0 +1,4 @@
+{
+  "title": "Agents Hub",
+  "pages": ["index", "create", "chats-and-sandboxes", "connect-agents"]
+}

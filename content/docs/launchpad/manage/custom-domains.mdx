@@ -1,0 +1,78 @@
+---
+title: Custom domains
+description: Serve a Launchpad deployment from your own domain with automatic HTTPS. Add the domain, create the DNS records Launchpad shows (CNAME or A, plus TXT), check DNS, and understand each domain status.
+icon: Network
+---
+
+import { Step, Steps } from "fumadocs-ui/components/steps";
+import { Callout } from "fumadocs-ui/components/callout";
+import { Cards, Card } from "@/components/card";
+
+Every Launchpad deployment has a default HTTPS URL. **You can also serve it from up to 3 domains you own**, such as `app.example.com`, with HTTPS set up for you.
+
+{/* VIDEO: Custom domain, from adding it to Active (deferred). */}
+
+## Before you start
+
+- A domain you own, and access to its DNS settings at your DNS provider.
+
+## Add a custom domain to a Launchpad deployment
+
+<Steps>
+<Step>
+### Add the domain
+
+1. Open the deployment and go to **Domains**.
+2. Under **Add a domain**, enter the domain, such as `app.example.com`.
+3. Click **Add domain**. It appears with the status **Waiting for DNS**, and the DNS records to create.
+</Step>
+
+<Step>
+### Create the DNS records
+
+At your DNS provider, create **every record Launchpad shows** under **Add these at your DNS provider**, copying the **Type**, **Name** and **Value** exactly. Usually:
+
+| Domain | Record to point it at Launchpad | Record to prove you own it |
+|---|---|---|
+| A subdomain, such as `app.example.com` | **CNAME** to your deployment's default host | **TXT** record with the value shown |
+| A root domain, such as `example.com` | **A** record to the IP address shown | **TXT** record with the value shown |
+
+<Callout type="warn">
+**Using Cloudflare?** Set the record to **DNS only** (grey cloud), not proxied, until the domain is **Active**. The proxy hides the record Launchpad checks.
+</Callout>
+
+![Domain api.example.com Waiting for DNS, with its CNAME and TXT records to create](/images/launchpad/lp-domain-pending.png)
+</Step>
+
+<Step>
+### Check DNS
+
+Click **Check DNS**. DNS changes can take from a few minutes to a few hours to spread. If you see **DNS isn't set up yet.**, wait and check again.
+
+Once DNS is right, the status changes to **Issuing certificate**, then **Active**. HTTPS works from then on, and the certificate renews by itself.
+</Step>
+</Steps>
+
+## Launchpad domain statuses
+
+| Status | Meaning | What to do |
+|---|---|---|
+| **Waiting for DNS** | Launchpad can't see the records yet. | Create the records, wait, click **Check DNS**. |
+| **Issuing certificate** | DNS is right; HTTPS is being set up. | Wait. It usually takes a minute or two. |
+| **Active** | The domain serves your deployment over HTTPS. | Nothing. |
+| **Certificate failed** | HTTPS couldn't be set up. | Check the records still point at Launchpad, and that no proxy is in front, then check again. |
+
+## Move a domain from another deployment
+
+If the domain is connected to another of your deployments, Launchpad says so. Verifying it on this deployment moves it here.
+
+## Remove a custom domain
+
+Open the domain's menu and click **Remove**. Remove the DNS records at your provider too.
+
+## Next steps
+
+<Cards>
+  <Card title="Limits and sizes" description="Domains per deployment and other limits." href="/docs/launchpad/reference/limits" />
+  <Card title="Troubleshooting" description="Fix a domain that won't go Active." href="/docs/launchpad/reference/troubleshooting" />
+</Cards>

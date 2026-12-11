@@ -1,0 +1,89 @@
+---
+title: Create your hub
+description: Create your Agents Hub on Launchpad from the Agents Hub template. Lists the OpenAI keys, password and optional GitHub token it needs, then signs you in.
+icon: UserPlus
+---
+
+import { Step, Steps } from "fumadocs-ui/components/steps";
+import { Callout } from "fumadocs-ui/components/callout";
+import { Cards, Card } from "@/components/card";
+import { VideoEmbed } from "@/components/video-embed";
+
+Create your Agents Hub once, from the **Agents Hub** template. It takes a few minutes. Your AI agent can't do this step for you: the hub needs your private keys, which you enter only in the Launchpad web app.
+
+<VideoEmbed
+  src="/videos/launchpad/create-agents-hub.mp4"
+  title="Create your Agents Hub on Launchpad"
+/>
+
+## Before you start
+
+- **An OpenAI API key** for your OpenAI project. It runs the agents.
+- **An OpenAI environment key.** It lets your sandboxes connect to OpenAI, and can only connect environments.
+- **A hub password** of 12 to 128 characters. You'll sign in to the hub with it.
+- Optional: **a GitHub token**, so the agent can work on GitHub as you. You can also add it later in the hub's **Settings**.
+- No other Agents Hub on your account. Each account can have one.
+
+## Create Agents Hub on Launchpad
+
+<Steps>
+<Step>
+### Pick the Agents Hub template
+
+Open [Launchpad](https://app.xo.builders/launchpad), click **New deployment**, pick **Agents Hub** and click **Use this template**.
+</Step>
+
+<Step>
+### Fill in the form
+
+1. Under **Basics**, enter an **App name**, such as `agents`.
+2. **Instance** is fixed to **Small**, with a 1 GB disk.
+3. Under **Agents Hub settings**, fill in:
+
+| Field | What to enter |
+|---|---|
+| **OpenAI API key** | Your OpenAI API key. |
+| **OpenAI environment key** | Your OpenAI environment key. |
+| **Hub password** | 12 to 128 characters. Changing it later signs out every device. |
+| **GitHub token (optional)** | A fine-grained token for selected repositories, without the Administration permission. |
+
+Launchpad fills in the hub's XO key for you; it lets the hub create your sandboxes.
+
+4. Click **Create app**.
+
+{/* SCREENSHOT: Agents Hub settings section, all secret fields masked. */}
+</Step>
+
+<Step>
+### Open your hub and sign in
+
+When the deployment is **Live**, click **Visit**. Enter your **Hub password** and click **Sign in**.
+
+{/* SCREENSHOT: Agents Hub Sign in page. */}
+</Step>
+
+<Step>
+### Start your first chat
+
+Click **New chat**. Optionally enter a repository as `owner/repo`, describe the task, and send. The hub starts a sandbox for the chat, which takes a minute, then the agent starts working.
+</Step>
+</Steps>
+
+## Change your hub's password or keys later
+
+Edit them in the hub deployment's **Environment** tab on Launchpad, then **Save & restart**. A new password signs out every device. Tokens you gave your own agents keep working.
+
+<Callout type="warn">
+**Before switching your OpenAI keys to another OpenAI account, tear down all your chats first.** Chats started with the old account can't be ended from the new one.
+</Callout>
+
+## Delete your hub
+
+Deleting the hub deployment on Launchpad **also deletes every chat's sandbox**. See [Stop, restart, delete](/docs/launchpad/manage/stop-restart-delete).
+
+## Next steps
+
+<Cards>
+  <Card title="Chats and sandboxes" description="How chats use slots, and how to free them." href="/docs/launchpad/agents-hub/chats-and-sandboxes" />
+  <Card title="Connect your agents" description="Use your hub from Claude Code, Codex and others." href="/docs/launchpad/agents-hub/connect-agents" />
+</Cards>

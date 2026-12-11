@@ -1,0 +1,68 @@
+---
+title: Releases and rollback
+description: How Launchpad turns each deploy into a release, which pushes deploy automatically, how to redeploy, and how to roll a deployment back to an earlier release's image and what rollback keeps.
+icon: RotateCcw
+---
+
+import { Cards, Card } from "@/components/card";
+
+**Every deploy on Launchpad creates a release**: a record of which image ran, when, and whether it came up. You can roll back to an earlier release's image in one step.
+
+## How a new release starts on Launchpad
+
+| Deployment type | What starts a release |
+|---|---|
+| Container | Pushing the `latest` tag or a `sha-…` tag. Other tags need **Deploy an image…**. |
+| GitHub repo | A push to the deployment's branch (the workflow pushes the image). |
+| Any | **Redeploy**, **Roll back**, a restart, or saving environment variables, port or health check. |
+
+A new release must **pass its health check before traffic moves to it**. Until then, the previous release keeps serving. If it never passes, the release is marked **Failed** or **Timed out** and the previous one keeps running.
+
+## The Releases tab
+
+Each row shows the release ID (8 characters), the image tag, its status (**Live**, **Deploying**, **Failed**, **Timed out** or **Stopped**), what started it and when. Open a row to see its failure message, full image, how long it took, the ports the image declares and its vulnerability scan.
+
+![Launchpad Releases tab with the Live release and an earlier release that has a Roll back button](/images/launchpad/lp-tab-releases.png)
+
+## Roll back a Launchpad deployment
+
+1. Open **Releases**, or **More actions** in the header.
+2. Click **Roll back** next to the release you want.
+3. Read the dialog and click **Roll back to …**.
+
+The earlier image is deployed again **as a new release**, and traffic moves to it once it passes its health check.
+
+![Roll back dialog comparing the live release with the target release, listing what changes and what stays](/images/launchpad/lp-rollback-dialog.png)
+
+### What a rollback changes, and what it keeps
+
+- **Changes:** only the image. It goes back to the one that release ran.
+- **Keeps:** environment variables, domains, port and disk, as they are now.
+- **Auto-deploy stays on.** The next pushed image deploys as usual.
+
+### Which releases you can roll back to
+
+You can roll back to a release whose image is still stored. Launchpad keeps images for your **10 most recent releases**; older ones show **Expired**. You can't roll back to a release that failed.
+
+## Vulnerability scans of Launchpad images
+
+**Launchpad scans every image pushed to a deployment's registry for known vulnerabilities**, automatically, for Container and GitHub repo deployments. The scan checks the image's operating system packages and language dependencies against public vulnerability databases (CVEs).
+
+Where to see the results:
+
+- **Deploy an image** dialog: each pushed image shows **Vulnerability scan: N critical, N high**.
+- **Releases** tab: open a release to see **Vulnerability scan**: the counts, **Nothing critical or high**, or **Not scanned**.
+
+What scans don't do:
+
+- **They don't block a deploy.** A pushed image deploys right away; the scan runs alongside and its result appears when it finishes.
+- **They show counts only**, for critical and high findings.
+
+To reduce findings, rebuild on a current base image (for example the latest `node:22-alpine` or `python:3.12-slim`) and keep your dependencies up to date, then push again.
+
+## Next steps
+
+<Cards>
+  <Card title="Deploy from a Docker image" description="Tags that deploy, and deploying by hand." href="/docs/launchpad/deploy/docker-image" />
+  <Card title="Logs and activity" description="See why a release failed." href="/docs/launchpad/manage/logs-and-activity" />
+</Cards>

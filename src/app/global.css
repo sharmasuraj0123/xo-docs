@@ -70,6 +70,26 @@ aside [data-sidebar-viewport],
   padding-bottom: calc(var(--docs-bottom-bar-height, 60px) + 3.5rem) !important;
 }
 
+/*
+ * Justify article body text: plain paragraphs, lists, steps and callouts.
+ * Card descriptions and custom components (e.g. the centered Guides hero)
+ * keep their own alignment. Hyphenation keeps word gaps even; below sm the
+ * column is too narrow for justified text, so it stays left-aligned there.
+ * In the base layer so a text-* utility on an element still wins.
+ */
+@layer base {
+  @media (min-width: 640px) {
+    #nd-page .prose > p,
+    #nd-page .prose > :is(ul, ol) li,
+    #nd-page .prose .fd-step > p,
+    #nd-page .prose .fd-step > :is(ul, ol) li,
+    #nd-page .prose .prose-no-margin p {
+      text-align: justify;
+      hyphens: auto;
+    }
+  }
+}
+
 /* Research math: a display equation wider than the column scrolls inside
    its own line rather than pushing the page sideways. */
 .katex-display {

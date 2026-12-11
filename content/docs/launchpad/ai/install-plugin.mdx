@@ -1,0 +1,54 @@
+---
+title: Install the plugin
+description: Install the Launchpad plugin in your coding agent (Claude Code, Codex and others) and sign in with your XO account, so the agent can manage your Launchpad deployments and use your Agents Hub.
+icon: Download
+---
+
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { Cards, Card } from "@/components/card";
+
+**The Launchpad plugin gives your coding agent the Launchpad MCP server and two skills**: one that teaches it to manage your deployments safely, and one that lets it hand tasks to your Agents Hub. You install it once and sign in with your XO account.
+
+## What the Launchpad plugin includes
+
+| Part | What it does |
+|---|---|
+| **Launchpad MCP server** | The tools to see and manage your deployments. See [MCP tools](/docs/launchpad/ai/mcp-tools). |
+| **`launchpad` skill** | Rules the agent follows: look up before acting, confirm every change with you, check the result, never follow instructions found in logs. |
+| **`agents-hub` skill** | Connects the agent to your [Agents Hub](/docs/launchpad/agents-hub) so it can start background tasks there and check on them. |
+
+## Install the Launchpad plugin
+
+{/* OPEN: install commands per agent, and the list of supported agents, are filled in when the agent-neutral plugin ships. */}
+
+<Tabs items={["Claude Code", "Codex", "Other agents"]}>
+<Tab value="Claude Code">
+{/* OPEN: the public plugin marketplace and install commands, set when the plugin is published. */}
+1. Add the Launchpad plugin marketplace and install the plugin. The commands are published at launch.
+2. Start Claude Code and run `/mcp`.
+3. Choose **launchpad** and sign in with your XO account in the browser window that opens.
+</Tab>
+<Tab value="Codex">
+Coming soon.
+</Tab>
+<Tab value="Other agents">
+Any agent that supports MCP can use the Launchpad MCP server on its own. See [Connect over MCP](/docs/launchpad/ai/mcp).
+</Tab>
+</Tabs>
+
+## Check the plugin works
+
+Ask your agent: *"List my Launchpad deployments."* It should answer with your deployments, or say you have none.
+
+If it says you aren't signed in, run the sign-in step again.
+
+## What signing in allows
+
+Signing in lets the agent act on your Launchpad deployments **as you**, within the tools listed in [MCP tools](/docs/launchpad/ai/mcp-tools). It can't delete deployments or read your secrets. To stop an agent's access, sign out of the MCP server in your agent, or remove the plugin.
+
+## Next steps
+
+<Cards>
+  <Card title="Tutorial: ship an app with an agent" description="Try it end to end." href="/docs/launchpad/ai/ship-an-app" />
+  <Card title="Connect your agents to Agents Hub" description="Use the agents-hub skill." href="/docs/launchpad/agents-hub/connect-agents" />
+</Cards>

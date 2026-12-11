@@ -1,0 +1,90 @@
+---
+title: From a GitHub repo
+description: Connect a GitHub repository to Launchpad so every push to a branch builds your Dockerfile on GitHub Actions and deploys it. Covers the token, the added workflow and build-time variables.
+icon: Github
+---
+
+import { Step, Steps } from "fumadocs-ui/components/steps";
+import { Callout } from "fumadocs-ui/components/callout";
+import { Cards, Card } from "@/components/card";
+import { VideoEmbed } from "@/components/video-embed";
+
+A **GitHub repo** deployment builds your repository's Dockerfile on GitHub Actions and deploys it. **Every push to the branch you choose deploys a new release.**
+
+<VideoEmbed
+  src="/videos/launchpad/deploy-from-github.mp4"
+  title="Deploy from a GitHub repo on Launchpad"
+/>
+
+## Before you start
+
+- A GitHub repository with a `Dockerfile` at its root.
+- A branch to deploy from, such as `main`. It must already exist.
+- A GitHub token with **write access to that repository**. A fine-grained token limited to the one repository works. Launchpad uses it once, to add the workflow and the registry secrets, and doesn't store it.
+- A free deployment slot (5 per account). See [Limits and sizes](/docs/launchpad/reference/limits).
+
+## Connect a GitHub repo to Launchpad
+
+<Steps>
+<Step>
+### Pick the template
+
+Open [Launchpad](https://app.xo.builders/launchpad), click **New deployment**, pick **GitHub repository** and click **Use this template**.
+</Step>
+
+<Step>
+### Fill in Configure & deploy
+
+| Section | Field | What to enter |
+|---|---|---|
+| **Basics** | **App name** | 1–25 lowercase letters, digits or hyphens. Your URL is made from it. |
+| **Instance** | **Size** | Fixed once the deployment is created. |
+| **Instance** | **Persistent disk** | Optional. **Can only be added now, not later.** |
+| **GitHub repository settings** | **Repository URL** | Like `https://github.com/owner/repo`. |
+| | **Branch** | Default `main`. Pushes to this branch deploy. |
+| | **GitHub access token** | Your token. Used once, not stored. |
+| | **Application port** | The port your app listens on. Default `3000`. |
+| | **Health check path** | Optional, such as `/health`. |
+
+Click **Create app**. Launchpad checks the token can push to the repository and that the branch exists.
+
+![GitHub repository settings: Repository URL, Branch, GitHub access token, Application port and Health check path](/images/launchpad/lp-new-configure-github.png)
+</Step>
+
+<Step>
+### Wait for the first build
+
+Launchpad adds a workflow file to your repository and starts the first build. The deployment page shows **Waiting for the first build** until GitHub pushes the image, then the release deploys and the status turns **Live**.
+
+Follow the build in your repository's **Actions** tab on GitHub.
+</Step>
+</Steps>
+
+## What Launchpad adds to your repository
+
+- **A workflow file**, `.github/workflows/launchpad-<name>.yml`. On every push to the branch it builds your Dockerfile for `linux/amd64` and pushes the image. You can also run it by hand from the **Actions** tab.
+- **Two repository secrets** holding the registry credentials, used by that workflow.
+
+<Callout type="info">
+Don't edit the workflow file: Launchpad overwrites it when the repository is reconnected.
+</Callout>
+
+## Pass build-time variables to a GitHub repo deployment
+
+Runtime settings belong in the deployment's [Environment](/docs/launchpad/manage/environment-variables) tab. If your **build** needs variables too (for example a public API URL baked into a frontend), add a repository secret named `ENV_VARS` on GitHub with `KEY=value` lines. The workflow hands it to the build as a secret file named `env_file`, which your Dockerfile can read with `RUN --mount=type=secret,id=env_file`.
+
+## Rotate the GitHub deployment's push credentials
+
+Push credentials expire after 90 days. To renew them:
+
+1. Open the deployment's **Overview** tab and click **Rotate credentials**.
+2. In **Rotate push credentials**, paste a GitHub token with access to the repository. It's used for this call only.
+3. Click **Rotate**. The new credentials go straight into the repository's secrets.
+
+## Next steps
+
+<Cards>
+  <Card title="Releases and rollback" description="Every push is a release. Roll back in one step." href="/docs/launchpad/manage/releases-and-rollback" />
+  <Card title="Environment variables" description="Runtime settings and secrets." href="/docs/launchpad/manage/environment-variables" />
+  <Card title="Troubleshooting" description="Fix a build or deploy that fails." href="/docs/launchpad/reference/troubleshooting" />
+</Cards>

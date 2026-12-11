@@ -1,12 +1,31 @@
 "use client";
 
-interface VideoEmbedProps {
-  id: string;
-  title?: string;
-  type?: "loom" | "youtube";
-}
+type VideoEmbedProps =
+  | { id: string; src?: never; title?: string; type?: "loom" | "youtube" }
+  // A video file served by this site, e.g. src="/videos/launchpad/x.mp4"
+  | { src: string; id?: never; title?: string; type?: never };
 
-export function VideoEmbed({ id, title, type }: VideoEmbedProps) {
+const frameClass =
+  "relative my-6 w-full overflow-hidden rounded-xl border border-[hsl(222_14%_18%)] bg-[hsl(222_14%_5%)]";
+
+export function VideoEmbed(props: VideoEmbedProps) {
+  if (props.src !== undefined) {
+    return (
+      <div className={frameClass}>
+        {/* biome-ignore lint/a11y/useMediaCaption: narrated walkthroughs have no caption track yet */}
+        <video
+          src={props.src}
+          aria-label={props.title ?? "Video walkthrough"}
+          controls
+          playsInline
+          preload="metadata"
+          className="block aspect-video w-full object-contain"
+        />
+      </div>
+    );
+  }
+
+  const { id, title, type } = props;
   const isYouTube =
     type === "youtube" ||
     id.includes("youtube.com") ||
@@ -28,10 +47,7 @@ export function VideoEmbed({ id, title, type }: VideoEmbedProps) {
   }
 
   return (
-    <div
-      className="relative my-6 w-full overflow-hidden rounded-xl border border-[hsl(222_14%_18%)] bg-[hsl(222_14%_5%)]"
-      style={{ paddingBottom: "56.25%" }}
-    >
+    <div className={frameClass} style={{ paddingBottom: "56.25%" }}>
       <iframe
         src={embedUrl}
         title={title ?? (isYouTube ? "YouTube video player" : "Video walkthrough")}

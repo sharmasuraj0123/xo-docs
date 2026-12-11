@@ -1,4 +1,4 @@
-import { apiDocs, docs, researchDocs, templatesDocs } from "collections/server";
+import { apiDocs, docs, researchDocs } from "collections/server";
 import { loader } from "fumadocs-core/source";
 import { createElement } from "react";
 import { BrandIcon } from "@/components/brand-icon";
@@ -138,12 +138,6 @@ export const source = loader({
 export const apiSource = loader({
   baseUrl: "/api-reference",
   source: apiDocs.toFumadocsSource(),
-  plugins: [iconifyIconsPlugin()],
-});
-
-export const templatesSource = loader({
-  baseUrl: "/templates",
-  source: templatesDocs.toFumadocsSource(),
   plugins: [iconifyIconsPlugin()],
 });
 

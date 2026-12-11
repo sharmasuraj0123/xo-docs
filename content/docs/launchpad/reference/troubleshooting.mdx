@@ -1,0 +1,90 @@
+---
+title: Troubleshooting
+description: Fixes for common Launchpad errors, listed by the exact message you see, including wrong CPU type (exec format error), nothing listening on port, failing health check, app limit reached, another change in progress, and domains stuck waiting for DNS.
+icon: CircleHelp
+---
+
+Find the message you see, then follow the fix. For a deployment that won't go live, first open its **Overview** tab (the reason is shown there) and its **Logs** tab with **Previous** turned on.
+
+## This image was built for another CPU type (arm64, e.g. on an Apple Silicon Mac) and cannot run here
+
+**Cause:** the image was built for ARM, usually on an Apple Silicon Mac. You may also see `exec format error` or `no match for platform in manifest`. Launchpad runs `linux/amd64` only.
+
+**Fix:** rebuild with the platform flag, then push again:
+
+```bash
+docker build --platform linux/amd64 -t <repository>:latest .
+docker push <repository>:latest
+```
+
+## Nothing is listening on port N
+
+**Cause:** the deployment sends traffic to port N, but your app listens on another port, or only on `localhost`.
+
+**Fix:** either set the deployment's **Port** in **Settings** to the port your app uses, or change your app to listen on port N. Make the app listen on `0.0.0.0`. See [Port and health check](/docs/launchpad/manage/port-and-health-check).
+
+## The health check /path answers HTTP 404
+
+**Cause:** the health check path doesn't exist in your app (or answers another non-2xx code, such as 401 or 500).
+
+**Fix:** in **Settings → Health check**, enter a path your app answers with 2xx, or leave it empty for a port check.
+
+## The app does not answer the health check in time
+
+**Cause:** the app starts slowly, hangs at start, or runs out of memory.
+
+**Fix:** check **Logs**. If the resources panel shows **Out of memory**, the app needs a larger size: create a new deployment with a bigger size, since the size can't be changed.
+
+## app limit reached (5)
+
+**Cause:** your account already has 5 deployments. Stopped deployments and Agents Hub chat sandboxes count.
+
+**Fix:** delete a deployment you don't need, or tear down an Agents Hub chat.
+
+## Another change to this app is in progress. Try again in a moment.
+
+**Cause:** a deploy, restart or other change is still running on this deployment.
+
+**Fix:** wait until the status leaves **Deploying**, then try again.
+
+## nothing deployed yet
+
+**Cause:** you tried to restart, redeploy or roll back a deployment that has no release.
+
+**Fix:** push an image first (Container), or wait for the first GitHub build.
+
+## Waiting for the first build (GitHub repo deployment)
+
+**Cause:** the GitHub workflow hasn't pushed an image yet, or it failed.
+
+**Fix:** open your repository's **Actions** tab on GitHub and check the **Launchpad** workflow run. A failed Docker build shows there, not on Launchpad.
+
+## docker push is denied, or docker login fails
+
+**Cause:** wrong or expired push credentials. They expire after 90 days, and the secret is shown only once.
+
+**Fix:** on **Overview**, click **Rotate credentials**, store the new secret, and run `docker login` again.
+
+## DNS isn't set up yet.
+
+**Cause:** Launchpad can't see your domain's DNS records yet.
+
+**Fix:** check each record matches **Type**, **Name** and **Value** exactly, wait a few minutes for DNS to spread, then **Check DNS** again. On Cloudflare, set the records to **DNS only** until the domain is **Active**.
+
+## Certificate failed
+
+**Cause:** HTTPS couldn't be set up, usually because a proxy (such as Cloudflare's) is in front, or the record changed.
+
+**Fix:** set the record to **DNS only**, make sure it still points at Launchpad, then **Check DNS** again.
+
+## Your session has expired. Reload the page and sign in again.
+
+Reload the page and sign in to XO again.
+
+## Launchpad is unavailable right now. Try again.
+
+Also: **Launchpad did not answer in time**, **Launchpad could not reach the registry or the cluster**. A temporary problem on Launchpad's side. Wait a minute and try again. If it continues, contact XO support.
+
+## Too many requests. Try again in a moment.
+
+You made many requests in a short time. Wait a moment.

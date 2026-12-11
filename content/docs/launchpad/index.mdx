@@ -1,0 +1,51 @@
+---
+title: What is Launchpad
+description: Launchpad runs your app on XO from a Docker image or a GitHub repo and gives it a live HTTPS URL, logs, releases and rollbacks. It also hosts your own Agents Hub.
+icon: Rocket
+---
+
+import { Cards, Card } from "@/components/card";
+
+**Launchpad runs your app on XO and gives it a live HTTPS URL.** You bring a Docker image or a GitHub repository. Launchpad deploys it, keeps it running, and gives you logs, releases, rollbacks, environment variables and custom domains. Each app you run on Launchpad is a **deployment**.
+
+Your deployments are private to you, and they keep running when your XO space is off.
+
+![The Your deployments page in Launchpad with five deployments: orders-api, marketing-site, support-bot and metrics-dashboard are Live, and docs-preview is Stopped](/images/launchpad/lp-list.png)
+
+## Three ways to deploy on Launchpad
+
+| Way | You bring | How a new version goes live | Best for |
+|---|---|---|---|
+| **Container** | A Docker image you build | You push the image; pushing the `latest` tag deploys it | Any language or runtime; apps you already build with Docker |
+| **GitHub repo** | A repository with a Dockerfile | You push to the branch; a GitHub workflow builds and deploys it | Shipping straight from Git |
+| **Agents Hub** | Your OpenAI keys and a password | Ready-made; it deploys right away | Running your own AI agent hub |
+
+Not sure which one fits? See [Choose how to deploy](/docs/launchpad/choose-how-to-deploy).
+
+## What every Launchpad deployment gets
+
+- **A live HTTPS URL**, made from the deployment's name.
+- **Releases and rollback.** Every deploy is a release, and you can roll back to an earlier image.
+- **Logs and activity.** Live logs, and a history of every deploy, restart and change.
+- **Environment variables**, with write-only secrets.
+- **Custom domains** with automatic HTTPS.
+- **An optional persistent disk** for files that must survive restarts.
+- **A health check** that must pass before traffic moves to a new release.
+
+## What Launchpad doesn't do
+
+- **No scaling out.** Each deployment runs one instance, in one of four sizes. See [Limits and sizes](/docs/launchpad/reference/limits).
+- **No building of Container images.** For a Container deployment you build the image yourself. A GitHub repo deployment builds in your repository's GitHub Actions.
+- **No ARM images.** Images must be built for `linux/amd64`.
+
+## Use Launchpad from your AI agent
+
+Coding agents such as Claude Code and Codex can list, create and manage your deployments through the Launchpad plugin and MCP server. See [Use with AI agents](/docs/launchpad/ai).
+
+## Next steps
+
+<Cards>
+  <Card title="Quickstart" description="Deploy your own app and get a live URL." href="/docs/launchpad/quickstart" />
+  <Card title="Choose how to deploy" description="Container, GitHub repo or Agents Hub." href="/docs/launchpad/choose-how-to-deploy" />
+  <Card title="What is Agents Hub" description="Your own hub for AI agents, running on Launchpad." href="/docs/launchpad/agents-hub" />
+</Cards>

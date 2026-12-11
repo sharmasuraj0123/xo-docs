@@ -1,6 +1,6 @@
 ---
 title: Connect over MCP
-description: Connect any MCP client (Codex, Cursor, Claude Desktop, VS Code and others) to the XO MCP server at https://app.xo.builders/mcp without the plugin. Server URL, sign-in with your XO account, and example configuration.
+description: Connect Claude (claude.ai, Claude Desktop, mobile) or any other MCP client (Codex, Cursor, VS Code and others) to the XO MCP server at https://app.xo.builders/mcp without the plugin. Server URL, sign-in with your XO account, and example configuration.
 icon: Mcp
 ---
 
@@ -8,6 +8,18 @@ import { Callout } from "fumadocs-ui/components/callout";
 import { Cards, Card } from "@/components/card";
 
 **The XO MCP server, which has the Launchpad tools, works with any MCP client that supports remote servers with OAuth sign-in.** Use this page if your agent isn't covered by the [plugin](/docs/launchpad/ai/install-plugin), or you only want the tools.
+
+## Connect XO in Claude
+
+**claude.ai, Claude Desktop and mobile:**
+
+1. In Claude, open **Settings → Connectors** and click **Add custom connector**.
+2. Name it `XO` and enter the URL `https://app.xo.builders/mcp`.
+3. Click **Connect** and sign in with your XO account.
+
+Add the connector on claude.ai or in Claude Desktop; it's then available in Claude on mobile too.
+
+**Claude Code:** [install the plugin](/docs/launchpad/ai/install-plugin). It adds the XO MCP server and the `launchpad` and `agents-hub` skills.
 
 ## XO MCP server details
 

@@ -6,6 +6,7 @@ icon: Github
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Callout } from "fumadocs-ui/components/callout";
+import { File, Files, Folder } from "fumadocs-ui/components/files";
 import { Cards, Card } from "@/components/card";
 import { VideoEmbed } from "@/components/video-embed";
 
@@ -60,6 +61,17 @@ Follow the build in your repository's **Actions** tab on GitHub.
 </Steps>
 
 ## What Launchpad adds to your repository
+
+<Files>
+  <Folder name="your-repo" defaultOpen>
+    <Folder name=".github" defaultOpen>
+      <Folder name="workflows" defaultOpen>
+        <File name="launchpad-<name>.yml" />
+      </Folder>
+    </Folder>
+    <File name="Dockerfile" />
+  </Folder>
+</Files>
 
 - **A workflow file**, `.github/workflows/launchpad-<name>.yml`. On every push to the branch it builds your Dockerfile for `linux/amd64` and pushes the image. You can also run it by hand from the **Actions** tab.
 - **Two repository secrets** holding the registry credentials, used by that workflow.

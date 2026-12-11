@@ -17,6 +17,17 @@ const config = {
         destination: "/docs/launchpad/ai",
         permanent: true,
       },
+      // Install the plugin and Connect over MCP merged into Connect your agent
+      {
+        source: "/docs/launchpad/ai/install-plugin",
+        destination: "/docs/launchpad/ai/connect",
+        permanent: true,
+      },
+      {
+        source: "/docs/launchpad/ai/mcp",
+        destination: "/docs/launchpad/ai/connect",
+        permanent: true,
+      },
       // Sample Dockerfiles was removed: agents write Dockerfiles now
       {
         source: "/docs/launchpad/deploy/sample-dockerfiles",

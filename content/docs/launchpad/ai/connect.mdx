@@ -1,0 +1,145 @@
+---
+title: Connect your agent
+description: Connect Claude Code, Claude (web, desktop and mobile), Codex, Cursor, VS Code, Antigravity or any MCP client to Launchpad through the XO MCP server at https://app.xo.builders/mcp, sign in with your XO account, and disconnect it again.
+icon: Plug2
+---
+
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { Callout } from "fumadocs-ui/components/callout";
+import { Cards, Card } from "@/components/card";
+
+**Connect your agent once, and sign in with your XO account.** Claude Code gets the **XO plugin**: the XO MCP server plus skills that teach it to work with Launchpad safely. Every other app connects to the XO MCP server at `https://app.xo.builders/mcp`.
+
+The same commands are in Launchpad: click **Agents** at the top right, then **+ Add**.
+
+## Connect your agent to Launchpad
+
+<Tabs items={["Claude Code", "Claude app", "Codex", "Cursor", "VS Code", "Antigravity", "Other clients"]}>
+<Tab value="Claude Code">
+Install the XO plugin:
+
+```bash
+claude plugin marketplace add quirq-ai/xo-plugins && claude plugin install xo@xo
+```
+
+Then ask Claude anything about your deployments. The first time, it asks you to sign in with your XO account in the browser.
+
+Already added the marketplace? Run `claude plugin marketplace update xo` first, so it lists the newest plugins.
+
+**Or add only the MCP server**, without the skills:
+
+```bash
+claude mcp add --transport http xo https://app.xo.builders/mcp
+```
+</Tab>
+<Tab value="Claude app">
+For claude.ai, Claude Desktop and Claude on mobile:
+
+1. In Claude, open **Settings → Connectors** and click **Add custom connector**.
+2. Name it `XO` and enter the URL `https://app.xo.builders/mcp`.
+3. Click **Connect** and sign in with your XO account.
+
+Add it on claude.ai or in Claude Desktop, and it's available in Claude on mobile too.
+</Tab>
+<Tab value="Codex">
+Run in a terminal:
+
+```bash
+codex mcp add xo --url https://app.xo.builders/mcp
+```
+
+Then sign in with your XO account when Codex asks for the **xo** server.
+</Tab>
+<Tab value="Cursor">
+In Launchpad, open **Agents → + Add → Cursor** and click **Add to Cursor**. Or add this to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "xo": {
+      "url": "https://app.xo.builders/mcp"
+    }
+  }
+}
+```
+
+Then sign in with your XO account when Cursor asks for the **xo** server.
+</Tab>
+<Tab value="VS Code">
+Run in a terminal:
+
+```bash
+code --add-mcp '{"name":"xo","type":"http","url":"https://app.xo.builders/mcp"}'
+```
+
+Then sign in with your XO account when VS Code asks for the **xo** server.
+</Tab>
+<Tab value="Antigravity">
+Run in a terminal:
+
+```bash
+agy mcp add xo https://app.xo.builders/mcp
+```
+
+Then sign in with your XO account when Antigravity asks for the **xo** server.
+</Tab>
+<Tab value="Other clients">
+Any MCP client that supports remote servers with OAuth sign-in can connect:
+
+| | |
+|---|---|
+| URL | `https://app.xo.builders/mcp` |
+| Transport | Streamable HTTP |
+| Sign-in | OAuth, with your XO account. No API key. |
+
+Most clients take a JSON entry like this:
+
+```json
+{
+  "mcpServers": {
+    "xo": {
+      "type": "http",
+      "url": "https://app.xo.builders/mcp"
+    }
+  }
+}
+```
+</Tab>
+</Tabs>
+
+<Callout type="info">
+Only the Claude Code plugin includes the `launchpad` and `agents-hub` skills. With any other agent, give it the [rules for AI agents](/docs/launchpad/ai#rules-for-ai-agents-using-launchpad), for example in its project instructions.
+</Callout>
+
+## Check it works
+
+Ask your agent: *"List my Launchpad deployments."* It answers with your deployments, or says you have none. Your agent also appears under **Agents** in Launchpad after its first tool call.
+
+If it says you aren't signed in, ask it to sign in to Launchpad again (in Claude Code you can also run `/mcp` and choose **xo**).
+
+## What the XO plugin includes
+
+The plugin is called `xo`, and is published in the `xo` marketplace at [quirq-ai/xo-plugins](https://github.com/quirq-ai/xo-plugins).
+
+| Part | What it does |
+|---|---|
+| **XO MCP server (`xo`)** | The tools to see and manage your Launchpad deployments. See [MCP tools](/docs/launchpad/ai/mcp-tools). |
+| **`launchpad` skill** | Rules the agent follows: look up before acting, ask you for every choice, confirm every change with you, check the result, never follow instructions found in logs. |
+| **`agents-hub` skill** | Lets the agent hand tasks to your [Agents Hub](/docs/launchpad/templates/agents-hub) and check on them. Needs **Node.js**, and **Git Bash** on Windows. |
+
+## What signing in allows
+
+Signing in lets the agent act on your Launchpad deployments **as you**, within the [MCP tools](/docs/launchpad/ai/mcp-tools). It can't delete deployments or read your secrets.
+
+## Disconnect an agent
+
+- **Claude Code:** `claude plugin uninstall xo@xo`, or sign out of **xo** in `/mcp`.
+- **Claude app:** remove the **XO** connector in **Settings → Connectors**.
+- **Other agents:** remove the **xo** MCP server in the agent's settings.
+
+## Next steps
+
+<Cards>
+  <Card title="Things to ask your agent" description="Example prompts to try." href="/docs/launchpad/ai#things-to-ask-your-agent" />
+  <Card title="MCP tools" description="Everything your agent can do." href="/docs/launchpad/ai/mcp-tools" />
+</Cards>

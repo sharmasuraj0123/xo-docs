@@ -86,7 +86,7 @@ export function LaunchpadHero({
           Deploy your first app
         </Link>
         <Link
-          href="/docs/launchpad/ai/install-plugin"
+          href="/docs/launchpad/ai/connect"
           className={secondaryButton}
         >
           <Icon name="robot" className="size-4" />
@@ -319,7 +319,7 @@ export function AgentPanel({ children }: { children: ReactNode }) {
             </button>
           </div>
           <Link
-            href="/docs/launchpad/ai/install-plugin"
+            href="/docs/launchpad/ai/connect"
             className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-fd-primary"
           >
             Other agents and the MCP server

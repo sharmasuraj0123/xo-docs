@@ -85,10 +85,7 @@ export function LaunchpadHero({
           <Icon name="rocket" className="size-4" />
           Deploy your first app
         </Link>
-        <Link
-          href="/docs/launchpad/ai/connect"
-          className={secondaryButton}
-        >
+        <Link href="/docs/launchpad/ai/connect" className={secondaryButton}>
           <Icon name="robot" className="size-4" />
           Connect your AI agent
         </Link>

@@ -1,6 +1,6 @@
 ---
 title: "Tutorial: ship an app with an agent"
-description: Use your coding agent and the Launchpad plugin to build a small app, create a Container deployment, push the image and get a live URL, confirming each step yourself.
+description: Use your coding agent and the XO plugin to build a small app, create a Container deployment, push the image and get a live URL, confirming each step yourself.
 icon: Terminal
 ---
 
@@ -8,13 +8,13 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Callout } from "fumadocs-ui/components/callout";
 import { Cards, Card } from "@/components/card";
 
-In this tutorial your coding agent ships a small web app to Launchpad, and you approve each step. It takes about 15 minutes. The prompts work in any agent with the Launchpad plugin.
+In this tutorial your coding agent ships a small web app to Launchpad, and you approve each step. It takes about 15 minutes. The prompts work in any agent with the XO plugin.
 
 {/* VIDEO: Ship an app with an agent, in the agent's terminal (deferred). */}
 
 ## Before you start
 
-- The [Launchpad plugin installed](/docs/launchpad/ai/install-plugin) and signed in.
+- The [XO plugin installed](/docs/launchpad/ai/install-plugin) and signed in.
 - Docker installed and running, on the machine where your agent runs.
 - A free deployment slot (5 per account).
 
@@ -40,19 +40,19 @@ The agent looks up your deployments and the template first, then tells you what 
 </Step>
 
 <Step>
-### Save the registry secret
+### The agent logs in to the registry
 
-The new deployment's **registry secret is shown only once**, and the agent shows it to you. Store it in your password manager.
+Right after creating the deployment, **the agent logs in to its registry itself**. The secret is never shown to you or saved in your project.
 
 <Callout type="warn">
-Don't let the agent write the secret into files in your project. If you lose it, rotate the credentials in the deployment's **Overview** tab on Launchpad.
+If the login is lost or leaked, ask the agent to rotate the push credentials, or rotate them in the deployment's **Overview** tab on Launchpad.
 </Callout>
 </Step>
 
 <Step>
 ### Build and push
 
-Ask the agent to log in, build for `linux/amd64` and push, using the commands Launchpad returned. Pushing `latest` deploys automatically.
+Ask the agent to build for `linux/amd64` and push, using the commands Launchpad returned. Pushing `latest` deploys automatically.
 </Step>
 
 <Step>
@@ -66,14 +66,14 @@ The agent checks the status and logs. When it's **Live**, open the URL.
 
 ## What you did
 
-- Created a Container deployment through the Launchpad MCP server, confirming each change.
+- Created a Container deployment through the XO MCP server, confirming each change.
 - Pushed an image that deployed automatically.
 
 ## Try next
 
 - *"Show me the last 50 log lines of hello-agent."*
 - *"Roll hello-agent back to the previous release."*
-- *"Add the domain hello.example.com to hello-agent and tell me which DNS records to create."*
+- *"Rotate the push credentials for hello-agent."*
 
 When you're done, delete the deployment from **Settings** in the Launchpad web app; agents can't delete.
 

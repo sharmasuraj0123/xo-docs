@@ -12,6 +12,10 @@ export const docs = defineDocs({
     schema: pageSchema.extend({
       // A landing page that draws its own hero: no title row, no TOC.
       hero: z.boolean().optional(),
+      // Link previews (WhatsApp, Slack, X…) only: a shorter title and line
+      // than the page's own, which stays long for search and AI tools.
+      ogTitle: z.string().optional(),
+      ogDescription: z.string().optional(),
     }),
     postprocess: {
       includeProcessedMarkdown: true,

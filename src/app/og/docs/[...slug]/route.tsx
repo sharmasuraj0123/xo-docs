@@ -4,6 +4,7 @@ import { generate as DefaultImage } from "fumadocs-ui/og";
 import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 import { getPageImage, source } from "@/lib/source";
+import { LaunchpadImage } from "../launchpad-image";
 
 export const revalidate = false;
 
@@ -19,6 +20,21 @@ export async function GET(
   const { slug } = await params;
   const page = source.getPage(slug.slice(0, -1));
   if (!page) notFound();
+
+  // Launchpad pages get their own preview: a short title and one line, kept in
+  // the centre so the square crop in chat apps still reads well.
+  if (page.slugs[0] === "launchpad") {
+    return new ImageResponse(
+      <LaunchpadImage
+        title={page.data.ogTitle ?? page.data.title}
+        line={
+          page.data.ogDescription ?? "Hosting that works with your coding agent"
+        }
+        iconSrc={iconSrc}
+      />,
+      { width: 1200, height: 630 },
+    );
+  }
 
   return new ImageResponse(
     <DefaultImage

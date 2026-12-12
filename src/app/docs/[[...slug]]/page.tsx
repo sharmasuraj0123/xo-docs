@@ -86,19 +86,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     height: 630,
   };
 
+  // Link previews use the short title and line when a page sets them.
+  const previewTitle = page.data.ogTitle ?? page.data.title;
+  const previewDescription = page.data.ogDescription ?? page.data.description;
+
   return {
     title: page.data.title,
     description: page.data.description,
     openGraph: {
-      title: page.data.title,
-      description: page.data.description,
+      title: previewTitle,
+      description: previewDescription,
       type: "article",
       url: `${siteUrl}${page.url}`,
       images: image,
     },
     twitter: {
-      title: page.data.title,
-      description: page.data.description,
+      title: previewTitle,
+      description: previewDescription,
       images: image,
     },
   };

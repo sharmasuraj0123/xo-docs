@@ -6,6 +6,7 @@ icon: Github
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Callout } from "fumadocs-ui/components/callout";
+import { File, Files, Folder } from "fumadocs-ui/components/files";
 import { Cards, Card } from "@/components/card";
 import { VideoEmbed } from "@/components/video-embed";
 
@@ -18,10 +19,9 @@ A **GitHub repo** deployment builds your repository's Dockerfile on GitHub Actio
 
 ## Before you start
 
-- A GitHub repository with a `Dockerfile` at its root.
+- A GitHub repository with a `Dockerfile` at its root. Write one, or ask your coding agent to create it.
 - A branch to deploy from, such as `main`. It must already exist.
 - A GitHub token with **write access to that repository**. A fine-grained token limited to the one repository works. Launchpad uses it once, to add the workflow and the registry secrets, and doesn't store it.
-- A free deployment slot (5 per account). See [Limits and sizes](/docs/launchpad/reference/limits).
 
 ## Connect a GitHub repo to Launchpad
 
@@ -61,6 +61,17 @@ Follow the build in your repository's **Actions** tab on GitHub.
 </Steps>
 
 ## What Launchpad adds to your repository
+
+<Files>
+  <Folder name="your-repo" defaultOpen>
+    <Folder name=".github" defaultOpen>
+      <Folder name="workflows" defaultOpen>
+        <File name="launchpad-<name>.yml" />
+      </Folder>
+    </Folder>
+    <File name="Dockerfile" />
+  </Folder>
+</Files>
 
 - **A workflow file**, `.github/workflows/launchpad-<name>.yml`. On every push to the branch it builds your Dockerfile for `linux/amd64` and pushes the image. You can also run it by hand from the **Actions** tab.
 - **Two repository secrets** holding the registry credentials, used by that workflow.

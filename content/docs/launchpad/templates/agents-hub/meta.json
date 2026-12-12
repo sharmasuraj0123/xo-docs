@@ -1,4 +1,5 @@
 {
   "title": "Agents Hub",
+  "icon": "Bot",
   "pages": ["index", "create", "chats-and-sandboxes", "connect-agents"]
 }

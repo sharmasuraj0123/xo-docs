@@ -1,5 +1,6 @@
 {
   "title": "Manage a deployment",
+  "icon": "Manage",
   "pages": [
     "deployment-page",
     "releases-and-rollback",

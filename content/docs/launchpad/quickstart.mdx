@@ -1,58 +1,102 @@
 ---
 title: Quickstart
-description: Deploy your own app on Launchpad in about 10 minutes. Build a Docker image, push it to your deployment's registry, and open it at a live HTTPS URL.
+description: Get your app live on Launchpad in about 5 minutes. Ask your AI agent to deploy it, connect a GitHub repo, or push a Docker image yourself.
 icon: Zap
 ---
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Callout } from "fumadocs-ui/components/callout";
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import { Cards, Card } from "@/components/card";
 
-By the end of this quickstart you'll have a small web app running on Launchpad at its own HTTPS URL. It takes about 10 minutes.
+**Get your app live in about 5 minutes.** Pick the way you work. Asking your AI agent is the fastest: it does the steps for you and checks with you before each change.
 
-{/* VIDEO: Quickstart, from an empty list to a live URL (deferred). */}
+{/* VIDEO: Quickstart, from a project folder to a live URL with an AI agent (deferred). */}
 
-## Before you start
+You need an XO account for every path. Sign in at [app.xo.builders](https://app.xo.builders).
 
-- An XO account. Sign in at [app.xo.builders](https://app.xo.builders).
-- [Docker](https://docs.docker.com/get-docker/) installed and running on your computer.
-- A free deployment slot. Each account can have 5 deployments; see [Limits and sizes](/docs/launchpad/reference/limits).
+<Tabs items={["With your AI agent", "From a GitHub repo", "From a Docker image"]}>
+<Tab value="With your AI agent">
+
+**You need:** a coding agent such as Claude Code, Codex or Cursor, and [Docker](https://docs.docker.com/get-docker/) running on the machine where the agent runs, because the agent builds and pushes your image there.
 
 <Steps>
 <Step>
-### Create a small app
+### Install the plugin
 
-Make a new folder with two files. The app answers on port `3000`, which is the port Launchpad expects by default.
+In Claude Code, run:
 
-```js title="server.js"
-const http = require("node:http");
-
-http
-  .createServer((req, res) => res.end("Hello from Launchpad\n"))
-  .listen(3000);
+```bash
+claude plugin marketplace add quirq-ai/xo-plugins && claude plugin install xo@xo
 ```
 
-```dockerfile title="Dockerfile"
-FROM node:22-alpine
-WORKDIR /app
-COPY server.js .
-EXPOSE 3000
-CMD ["node", "server.js"]
-```
-
-Already have an app with a Dockerfile? Use it instead, and note the port it listens on.
+The first time Claude needs Launchpad, it asks you to sign in with your XO account. Using another agent? See [Connect your agent](/docs/launchpad/ai/connect).
 </Step>
 
 <Step>
-### Create the deployment on Launchpad
+### Ask it to deploy
 
-1. Open **Launchpad** at [app.xo.builders/launchpad](https://app.xo.builders/launchpad) and click **New deployment**.
-2. Under **Choose a template**, pick **Blank (your own image)**, the Container option, and click **Use this template**.
-3. Under **Basics**, enter an **App name**, for example `hello`. Use lowercase letters, digits and hyphens, up to 25 characters. Your URL is made from this name.
-4. Under **Instance**, keep the default size. **The size can't be changed later.**
-5. Leave **Persistent disk** off; this app stores no files.
-6. Under **Blank (your own image) settings**, check that **Application port** is `3000`. Leave **Health check path** empty.
-7. Click **Create app**.
+In your project's folder, ask:
+
+> Deploy this app to Launchpad.
+
+It tells you the name, size and port it will use, and **waits for your yes**. No `Dockerfile` yet? It writes one first.
+</Step>
+
+<Step>
+### Open your URL
+
+It builds and pushes your app, then gives you the URL once it's **Live**.
+</Step>
+</Steps>
+
+Need environment variables or secrets? Add them in the deployment's **Environment** tab on Launchpad.
+
+</Tab>
+<Tab value="From a GitHub repo">
+
+**You need:** a GitHub repository with a `Dockerfile` at its root (write one, or ask your coding agent to create it), and a GitHub token with write access to that repository. No local Docker needed: every push to your branch builds on GitHub Actions and deploys.
+
+<Steps>
+<Step>
+### Pick the GitHub repository template
+
+Open [Launchpad](https://app.xo.builders/launchpad), click **New deployment**, pick **GitHub repository** and click **Use this template**.
+</Step>
+
+<Step>
+### Fill in the form
+
+1. Under **Basics**, enter an **App name**: 1–25 lowercase letters, digits or hyphens. Your URL is made from it.
+2. Choose the [size](/docs/launchpad/reference/limits#launchpad-instance-sizes) that fits your app. **It can't be changed later.**
+3. Under **GitHub repository settings**, enter the **Repository URL**, the **Branch** to deploy, your **GitHub access token** (used once, not stored) and the **Application port** your app listens on.
+4. Click **Create app**.
+
+![GitHub repository settings: Repository URL, Branch, GitHub access token, Application port and Health check path](/images/launchpad/lp-new-configure-github.png)
+</Step>
+
+<Step>
+### Wait for the first build
+
+Launchpad adds a workflow to your repository and starts the first build. Follow it in your repository's **Actions** tab. When the image is pushed, the release deploys and the status turns **Live**. Click **Visit** to open your app.
+</Step>
+</Steps>
+
+From now on, every push to the branch deploys a new release. All the details are in [Deploy from a GitHub repo](/docs/launchpad/deploy/github-repo).
+
+</Tab>
+<Tab value="From a Docker image">
+
+**You need:** [Docker](https://docs.docker.com/get-docker/) running on your computer, and a `Dockerfile` for your app. Write one, or ask your coding agent to create it.
+
+<Steps>
+<Step>
+### Create the deployment
+
+1. Open [Launchpad](https://app.xo.builders/launchpad), click **New deployment**, pick **Blank (your own image)** and click **Use this template**.
+2. Enter an **App name**, and choose the [size](/docs/launchpad/reference/limits#launchpad-instance-sizes) that fits your app. **It can't be changed later.**
+3. Under **Blank (your own image) settings**, set **Application port** to the port your app listens on (default `3000`).
+4. Click **Create app**.
 
 ![Launchpad Configure & deploy step for Blank (your own image), with an App name and size filled in](/images/launchpad/lp-new-configure-container.png)
 </Step>
@@ -60,19 +104,17 @@ Already have an app with a Dockerfile? Use it instead, and note the port it list
 <Step>
 ### Save the registry secret
 
-A dialog titled **hello is ready for an image** opens. It shows a **Registry secret** and three commands.
+A dialog shows a **Registry secret** and three commands.
 
 <Callout type="warn">
-The registry secret is shown **only once**. Copy it and store it in your password manager before you close the dialog. If you lose it, you can issue new credentials from the deployment's **Overview** tab with **Rotate credentials**.
+The registry secret is shown **only once**. Store it in your password manager before you close the dialog. If you lose it, click **Rotate credentials** in the deployment's **Overview** tab.
 </Callout>
-
-![Launchpad dialog showing the registry secret (hidden) and the Log in, Build and Push commands](/images/launchpad/lp-rotate-dialog.png)
 </Step>
 
 <Step>
-### Build and push the image
+### Build and push
 
-In the folder with your app, run the three commands from the dialog. Copy them from the dialog: they contain your own registry address and user name.
+In your app's folder, run the three commands from the dialog. They contain your own registry address and user name:
 
 ```bash
 docker login <registry> -u <user>          # paste the registry secret as the password
@@ -80,38 +122,39 @@ docker build --platform linux/amd64 -t <repository>:latest .
 docker push <repository>:latest
 ```
 
-Keep `--platform linux/amd64`. Launchpad runs `amd64` images only, and an image built on an Apple Silicon Mac without this flag won't start.
-
-Then click **I saved the secret, open the app**.
+Keep `--platform linux/amd64`: Launchpad runs `amd64` images only, and an image built on an Apple Silicon Mac without it won't start.
 </Step>
 
 <Step>
-### Watch it go live
+### Open your live URL
 
-Pushing the `latest` tag deploys automatically. The deployment's status moves from **Deploying** to **Live**, usually within a minute or two.
-
-Click **Visit** to open your app. You'll see your app's page.
-
-![A deployed app open in the browser at its Launchpad URL](/images/launchpad/lp-app-live.png)
+Pushing the `latest` tag deploys automatically. When the status turns **Live**, usually within a minute or two, click **Visit**.
 
 ![A Launchpad deployment with status Live and Healthy, its URL, and the Visit and Redeploy buttons](/images/launchpad/lp-overview.png)
 </Step>
 </Steps>
 
-## What you built
+All the details are in [Deploy from a Docker image](/docs/launchpad/deploy/docker-image).
 
-- A **Container deployment** with its own private image registry and HTTPS URL.
-- A first **release**. Every new push of `latest` creates a new release and deploys it.
+</Tab>
+</Tabs>
+
+## What you have now
+
+- A **deployment** with its own live URL.
+- A first **release**. Every new image or push creates a new release, and you can roll back to any earlier one.
+- Live **logs** and an **activity** history on the deployment's page.
 
 ## If it doesn't go live
 
-- **Status is Failed:** open the **Logs** tab. The most common causes are an image built for the wrong CPU type, or an app listening on a different port than **Application port**. See [Troubleshooting](/docs/launchpad/reference/troubleshooting).
-- **`docker login` fails:** check that you pasted the registry secret, not your XO password.
+- **Status is Failed:** open the **Logs** tab, or ask your agent why. The usual causes are an image built for the wrong CPU type, or an app listening on a different port than **Application port**. See [Troubleshooting](/docs/launchpad/reference/troubleshooting).
+- **`docker login` fails:** paste the registry secret from the dialog as the password. Lost it? Click **Rotate credentials** in the deployment's **Overview** tab.
 
 ## Next steps
 
 <Cards>
-  <Card title="Deploy from a Docker image" description="All the details: tags, manual deploys and credentials." href="/docs/launchpad/deploy/docker-image" />
   <Card title="Environment variables" description="Give your app settings and secrets." href="/docs/launchpad/manage/environment-variables" />
   <Card title="Custom domains" description="Serve your app from your own domain." href="/docs/launchpad/manage/custom-domains" />
+  <Card title="Use with AI agents" description="Everything your agent can do on Launchpad." href="/docs/launchpad/ai" />
+  <Card title="Templates" description="Ready-made apps, such as your own Agents Hub." href="/docs/launchpad/templates" />
 </Cards>

@@ -17,6 +17,29 @@ const config = {
         destination: "/docs/launchpad/ai",
         permanent: true,
       },
+      // Install the plugin and Connect over MCP merged into Connect your agent
+      {
+        source: "/docs/launchpad/ai/install-plugin",
+        destination: "/docs/launchpad/ai/connect",
+        permanent: true,
+      },
+      {
+        source: "/docs/launchpad/ai/mcp",
+        destination: "/docs/launchpad/ai/connect",
+        permanent: true,
+      },
+      // Sample Dockerfiles was removed: agents write Dockerfiles now
+      {
+        source: "/docs/launchpad/deploy/sample-dockerfiles",
+        destination: "/docs/launchpad/deploy/docker-image",
+        permanent: true,
+      },
+      // Agents Hub moved under Templates
+      {
+        source: "/docs/launchpad/agents-hub/:path*",
+        destination: "/docs/launchpad/templates/agents-hub/:path*",
+        permanent: true,
+      },
       {
         source: "/future-of-work/:path*",
         destination: "/research/:path*",
@@ -102,7 +125,7 @@ const config = {
         },
         {
           source: `${base}/sample-docker-files/:path*`,
-          destination: "/docs/launchpad/deploy/sample-dockerfiles",
+          destination: "/docs/launchpad/deploy/docker-image",
           permanent: true,
         },
         { source: base, destination: "/docs/launchpad", permanent: true },

@@ -1,6 +1,6 @@
 ---
 title: From a Docker image
-description: Create a Container deployment on Launchpad, push your Docker image to its private registry, and control which tags deploy automatically. Covers push credentials and manual deploys.
+description: Create a Docker image deployment on Launchpad, push your Docker image to its private registry, and control which tags deploy automatically. Covers push credentials and manual deploys.
 icon: Docker
 ---
 
@@ -9,7 +9,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 import { Cards, Card } from "@/components/card";
 import { VideoEmbed } from "@/components/video-embed";
 
-A **Container** deployment runs a Docker image you build and push. Each deployment has its own private image registry, and pushing the `latest` tag deploys it.
+A **Docker image** deployment runs a Docker image you build and push. Each deployment has its own private image registry, and pushing the `latest` tag deploys it.
 
 <VideoEmbed
   src="/videos/launchpad/deploy-docker-image.mp4"
@@ -19,12 +19,10 @@ A **Container** deployment runs a Docker image you build and push. Each deployme
 ## Before you start
 
 - Docker installed, and an image that builds for **`linux/amd64`**. Images built for ARM (for example on an Apple Silicon Mac without `--platform`) don't start on Launchpad.
+- A `Dockerfile` for your app. Write one, or ask your coding agent to create it.
 - The port your app listens on.
-- A free deployment slot (5 per account). See [Limits and sizes](/docs/launchpad/reference/limits).
 
-Need a Dockerfile? See [Sample Dockerfiles](/docs/launchpad/deploy/sample-dockerfiles).
-
-## Create a Container deployment on Launchpad
+## Create a Docker image deployment on Launchpad
 
 <Steps>
 <Step>
@@ -47,7 +45,7 @@ Open [Launchpad](https://app.xo.builders/launchpad), click **New deployment**, p
 
 Click **Create app**.
 
-![Launchpad Configure & deploy step for a Container deployment](/images/launchpad/lp-new-configure-container.png)
+![Launchpad Configure & deploy step for a Docker image deployment](/images/launchpad/lp-new-configure-container.png)
 </Step>
 
 <Step>

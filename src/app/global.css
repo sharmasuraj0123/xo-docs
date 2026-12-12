@@ -117,3 +117,14 @@ aside [data-sidebar-viewport],
   margin-left: auto;
   padding-left: 1.5em;
 }
+
+/* Launchpad pages: left-aligned text, no hyphenation (unlayered, so it wins
+   over the justified text in the base layer above). */
+#nd-page .prose.lp-body > p,
+#nd-page .prose.lp-body > :is(ul, ol) li,
+#nd-page .prose.lp-body .fd-step > p,
+#nd-page .prose.lp-body .fd-step > :is(ul, ol) li,
+#nd-page .prose.lp-body .prose-no-margin p {
+  text-align: left;
+  hyphens: manual;
+}

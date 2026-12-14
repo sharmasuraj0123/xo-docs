@@ -18,7 +18,7 @@ import { Cards, Card } from "@/components/card";
   title="Connect any agent to Launchpad with the XO MCP server"
 />
 
-<ConnectAgent videos />
+<ConnectAgent id="connect-your-agent" videos />
 
 To check it works, ask your agent to list your Launchpad deployments. If it says you aren't signed in, ask it to sign in to Launchpad again (in Claude Code you can also run `/mcp` and choose **xo**).
 
@@ -43,7 +43,7 @@ Click **Agents** at the top right of Launchpad. It lists every agent that has us
 ## Disconnect an agent
 
 - **Claude Code:** `claude plugin uninstall xo@xo`, or sign out of **xo** in `/mcp`.
-- **Claude app:** remove the **XO** connector in **Settings → Connectors**.
+- **Claude app:** remove **XO** in **Plugins** (in the sidebar, or **Settings → Plugins**).
 - **ChatGPT:** remove the **XO** app in **Settings → Apps**.
 - **Codex and other agents:** remove the **xo** plugin or MCP server in the agent's settings.
 

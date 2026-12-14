@@ -2,6 +2,7 @@ import { apiDocs, docs, researchDocs } from "collections/server";
 import { loader } from "fumadocs-core/source";
 import { createElement } from "react";
 import { BrandIcon } from "@/components/brand-icon";
+import { connectAgentsMarkdown } from "@/lib/connect-agents";
 import {
   docsContentRoute,
   docsImageRoute,
@@ -176,5 +177,19 @@ export async function getLLMText(page: (typeof source)["$inferPage"]) {
 
   return `# ${page.data.title} (${page.url})
 
-${processed}`;
+${forAI(processed)}`;
+}
+
+/**
+ * Components draw some content from data, so their tags alone tell an AI
+ * nothing. Write that content out: the agent setup as Markdown, and videos
+ * as a line.
+ */
+function forAI(markdown: string) {
+  return markdown
+    .replace(/<ConnectAgent\b[^>]*\/>/g, connectAgentsMarkdown())
+    .replace(
+      /<VideoEmbed\b[^>]*?title="([^"]*)"[^>]*\/>/g,
+      (_, title: string) => `(Video: ${title})`,
+    );
 }

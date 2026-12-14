@@ -1,3 +1,4 @@
+import { ImageZoom } from "fumadocs-ui/components/image-zoom";
 import {
   DocsDescription,
   DocsTitle,
@@ -26,14 +27,16 @@ export default async function Page({ params }: Props) {
   const lastUpdate = slug?.join("/") === "changelog" ? new Date() : undefined;
 
   const isIndex = !slug || slug.length === 0;
+  const isLaunchpad = slug?.[0] === "launchpad";
 
   if (isIndex || page.data.hero) {
     return (
       <DocsPage toc={[]} full>
-        <DocsBody className={slug?.[0] === "launchpad" ? "lp-body" : undefined}>
+        <DocsBody className={isLaunchpad ? "lp-body" : undefined}>
           <MDX
             components={getMDXComponents({
               a: createRelativeLink(source, page),
+              ...(isLaunchpad && { img: ImageZoom }),
             })}
           />
         </DocsBody>
@@ -60,10 +63,12 @@ export default async function Page({ params }: Props) {
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover />
       </div>
-      <DocsBody className={slug?.[0] === "launchpad" ? "lp-body" : undefined}>
+      <DocsBody className={isLaunchpad ? "lp-body" : undefined}>
         <MDX
           components={getMDXComponents({
             a: createRelativeLink(source, page),
+            // Launchpad screenshots open full size on click.
+            ...(isLaunchpad && { img: ImageZoom }),
           })}
         />
       </DocsBody>

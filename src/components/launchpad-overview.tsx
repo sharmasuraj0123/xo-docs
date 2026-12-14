@@ -2,6 +2,8 @@
 
 import Link from "fumadocs-core/link";
 import type { ReactNode } from "react";
+import { useCallback, useState } from "react";
+import { ConnectAgentModal } from "./connect-agent";
 
 // Building blocks for the Launchpad overview page. The text lives in the MDX
 // (as props and children), so it stays in the page's Markdown and llms.txt.
@@ -55,6 +57,9 @@ export function LaunchpadHero({
   tagline?: string;
   children: ReactNode;
 }) {
+  const [connectOpen, setConnectOpen] = useState(false);
+  const closeConnect = useCallback(() => setConnectOpen(false), []);
+
   return (
     <section className="not-prose mx-auto mb-14 max-w-3xl pt-6 text-center">
       <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-fd-border bg-fd-muted/50 px-3 py-1 text-xs font-medium text-fd-foreground">
@@ -74,11 +79,14 @@ export function LaunchpadHero({
         {children}
       </div>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        {/* Scrolls to the Connect your agent panel on this page. */}
-        <a href="#connect-your-agent" className={primaryButton}>
+        <button
+          type="button"
+          onClick={() => setConnectOpen(true)}
+          className={primaryButton}
+        >
           <Icon name="robot" className="size-4" />
           Connect your AI agent
-        </a>
+        </button>
         <Link href="/docs/launchpad/quickstart" className={secondaryButton}>
           <Icon name="rocket" className="size-4" />
           Deploy your first app
@@ -93,6 +101,7 @@ export function LaunchpadHero({
           <Icon name="arrow" className="size-3.5" />
         </a>
       </div>
+      <ConnectAgentModal open={connectOpen} onClose={closeConnect} />
     </section>
   );
 }

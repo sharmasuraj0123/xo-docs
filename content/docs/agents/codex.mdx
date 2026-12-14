@@ -1,0 +1,60 @@
+---
+title: Codex
+description: Run OpenAI's coding agent in its own Space, or see its sessions on your own machine.
+icon: Codex
+---
+
+import { Step, Steps } from "fumadocs-ui/components/steps";
+
+<Facts>
+  <Fact label="Runs on">XO Cloud or your machine</Fact>
+  <Fact label="You work in">Codex, VS Code, Cursor or a terminal</Fact>
+  <Fact label="Sign in with">ChatGPT account or OpenAI key</Fact>
+</Facts>
+
+## Set it up
+
+<Choice label="Where to run it" options={{ cloud: "On XO Cloud", local: "On your machine" }}>
+<Option value="cloud">
+<Steps>
+<Step>
+
+### Create the Space
+
+In [XO](https://app.xo.builders), choose **New Space**, then **Codex**. Name it and keep 20 GB of storage.
+
+</Step>
+<Step>
+
+### Sign in
+
+When the Space is ready, open **Codex** on the home screen and connect your ChatGPT account. To use an OpenAI key instead, add it in **Setup**, then **Models**.
+
+</Step>
+<Step>
+
+### Start working
+
+Use Codex there, or open VS Code, Cursor or a terminal from the home screen.
+
+</Step>
+</Steps>
+</Option>
+<Option value="local">
+
+1. Install Codex and sign in to it.
+2. [Install Space](/docs/space/install-space) in the folder that holds your projects. You can also let Codex do it: see [Install from Codex](/docs/space/install-space-as-a-skill/codex).
+3. Keep using Codex as usual. In Space, open **Agents** to see its sessions. Codex does not report cost, so Space shows cost as unavailable.
+
+</Option>
+</Choice>
+
+## Let Codex manage your apps
+
+Connect Codex to Launchpad, and it can deploy, check and roll back your apps. See [Connect your agent](/docs/launchpad/ai/connect).
+
+## What to do next
+
+- [Connect GitHub](/docs/setup/data/github): let your agent read your repositories
+- [Sessions and cost](/docs/space/space-walk/sessions): see what it did and what it used
+- [Share a Space](/docs/cloud/share-project): give someone else access

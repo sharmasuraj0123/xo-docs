@@ -128,17 +128,34 @@ function iconifyIconsPlugin() {
   };
 }
 
+// The sidebars are text-only (no leading icons). Drops the `icon` names set
+// in meta.json / frontmatter so the page tree renders plain labels.
+function noSidebarIconsPlugin() {
+  function dropIcon<T extends { icon?: unknown }>(node: T): T {
+    node.icon = undefined;
+    return node;
+  }
+  return {
+    name: "xo:no-sidebar-icons",
+    transformPageTree: {
+      file: dropIcon,
+      folder: dropIcon,
+      separator: dropIcon,
+    },
+  };
+}
+
 // See https://fumadocs.dev/docs/headless/source-api for more info
 export const source = loader({
   baseUrl: docsRoute,
   source: docs.toFumadocsSource(),
-  plugins: [iconifyIconsPlugin()],
+  plugins: [noSidebarIconsPlugin()],
 });
 
 export const apiSource = loader({
   baseUrl: "/api-reference",
   source: apiDocs.toFumadocsSource(),
-  plugins: [iconifyIconsPlugin()],
+  plugins: [noSidebarIconsPlugin()],
 });
 
 export const researchSource = loader({

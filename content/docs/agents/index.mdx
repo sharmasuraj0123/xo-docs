@@ -1,51 +1,28 @@
 ---
-title: Agents
-description: Compare the documented AI agent templates available on XO Spaces.
+title: Compare agents
+description: Every agent runs in the same kind of Space. They differ in what they are good at and where you talk to them.
 icon: Bot
 ---
 
-import { Cards, Card } from "@/components/card";
-
-Each agent runs in an isolated XO space, but the interface, setup requirements, and best-fit work differ. Use the comparison below before creating a project.
-
-## Compare Agent Options
-
-| Agent | Best fit | Primary interface | Initial setup |
+| Agent | Choose it for | You work in | Sign in with |
 |---|---|---|---|
-| **OpenClaw** | A long-running messaging agent with skills and external integrations | OpenClaw dashboard and connected messaging apps | At least one model provider and one channel |
-| **Claude Code** | Software development in a remote coding environment | Browser IDE and the `claude` terminal interface | Anthropic API key or Claude OAuth |
-| **Hermes** | A messaging-first assistant with a dedicated monitoring dashboard | Hermes dashboard and connected messaging apps | Provider and channel recommended; both can be added later |
-| **Antigravity** | Google's agent-first coding platform — multi-step reasoning and multi-file edits | Browser IDE and the `antigravity` terminal interface | Google account sign-in on first launch |
+| [Claude Code](/docs/agents/claude-code) | Writing software | Web VS Code or a terminal | Claude account or Anthropic key |
+| [Codex](/docs/agents/codex) | Writing software | Codex, VS Code, Cursor or a terminal | ChatGPT account or OpenAI key |
+| [Antigravity](/docs/agents/antigravity) | Writing software with Google's models | Antigravity, VS Code, Cursor or a terminal | Google account |
+| [OpenClaw](/docs/agents/openclaw) | An assistant that is always on, with skills | Telegram, WhatsApp or Slack | A model key, or ChatGPT account |
+| [Hermes](/docs/agents/hermes) | Tasks and notifications in chat | Telegram or Slack, and a dashboard | A model key |
+| [XO Cowork](/docs/agents/xo-cowork) | Using several agents together | Cowork | The account of each agent |
 
-If you still are not sure, follow the short [Choose an Agent](/docs/cloud/choose-an-agent) decision guide.
+## On XO Cloud
 
-## Explore the Agents
+XO installs the agent for you. Pick the agent from the list when you create the Space.
 
-<Cards>
-	<Card
-		icon={<BrandIcon name="openclaw" size={20} />}
-		title="OpenClaw"
-		description="Deploy a messaging agent, then add channels, models, skills, and integrations."
-		href="/docs/agents/openclaw"
-	/>
-	<Card
-		icon={<BrandIcon name="claude-code" size={20} />}
-		title="Claude Code"
-		description="Run Claude Code from a browser-based editor inside an XO space."
-		href="/docs/agents/claude-code"
-	/>
-	<Card
-		icon={<BrandIcon name="hermes" size={20} />}
-		title="Hermes"
-		description="Run a messaging-first agent and monitor it from the Hermes dashboard."
-		href="/docs/agents/hermes"
-	/>
-	<Card
-		icon={<BrandIcon name="antigravity" size={20} />}
-		title="Antigravity"
-		description="Run Google's agent-first coding platform with multi-step reasoning in a sandbox."
-		href="/docs/agents/antigravity"
-	/>
-</Cards>
+## On your own machine
 
-Ready to begin? Continue to [Launch Your First Agent](/docs/cloud/launch-first-agent).
+Install the agent and sign in to it, then [install Space](/docs/space/install-space). Space finds Claude Code, Codex, Antigravity, OpenClaw and Hermes by itself. It also reads your Cursor sessions, but it can't run Cursor. See [How Space finds your agents](/docs/space/auto-detection) for where it looks.
+
+## What to do next
+
+- [Launch a Space](/docs/cloud/launch-first-agent): run one on XO Cloud
+- [Install Space on your machine](/docs/space/install-space): see the agents on your own machine
+- [What works with your agent](/docs/setup/compatibility): check accounts, keys and channels

@@ -1,5 +1,5 @@
 ---
-title: GitHub
+title: Connect GitHub
 description: Connect GitHub so your agent can read repositories, issues, and pull requests.
 icon: Github
 ---
@@ -7,72 +7,74 @@ icon: Github
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Connect a GitHub account to your XO project so your agent can read repositories, issues, and pull requests. GitHub uses a **device code** flow — no callback URL needed.
+Let your agent read your repositories, issues and pull requests. Your sign-in stays in your Space, not on the XO platform.
 
-## What You'll Need
+## Before you start
 
-- An XO project that has finished provisioning
+- A Space on [XO Cloud](/docs/cloud/launch-first-agent), showing **Ready**
 - A GitHub account with access to the repositories you want your agent to read
+
+
+Some pictures show an earlier version of XO, so names and colours can differ.
 
 ## Connect GitHub
 
 <Steps>
   <Step>
     ### Open Setup → Data
-    From your project page, open the **Setup** tab and select **Data**.
+    Open your Space. Choose **Setup**, then **Data**.
 
     ![Setup → Data](/images/github-01-data.jpeg)
   </Step>
   <Step>
-    ### Click Connect GitHub
-    On the GitHub row, click **Connect GitHub**.
+    ### Choose Connect
+    Next to GitHub, choose **Connect**.
 
     ![Click Connect GitHub](/images/github-02-connect.jpeg)
   </Step>
   <Step>
-    ### Select an Authentication Method
-    Pick how you want to authenticate:
+    ### Choose how to sign in
 
-    - **Device code** *(used in this guide)* — XO generates a one-time code that you paste into GitHub. No long-lived secret stored, simplest flow.
-    - **Personal Access Token (PAT)** — paste a token you create from your [GitHub developer settings](https://github.com/settings/tokens). Use this if you want fine-grained scopes or if your org disallows OAuth device flows.
+    - **Device code**, used in this guide. XO gives you a code, and you enter it at GitHub.
+    - **Token.** Paste a personal access token from your [GitHub settings](https://github.com/settings/tokens). Choose this to limit what your agent can reach.
 
     ![Select an authentication method](/images/github-03-method.jpeg)
 
     <Callout type="info">
-      The remaining steps follow the **Device code** flow. If you picked PAT, paste the token, click Continue, and skip to the **Connection Confirmed** step.
+      With a token, paste it, choose **Connect**, and you are done. The next steps are for a device code.
     </Callout>
   </Step>
   <Step>
-    ### Generate an Activation Code
-    Click **Start** to generate a one-time activation code.
+    ### Get the code
+    Choose **Start**.
 
     ![Click Start](/images/github-04-start.jpeg)
   </Step>
   <Step>
-    ### Copy the Code
-    Copy the activation code, then click the link to open the GitHub activation page in a new tab.
+    ### Copy it
+    Copy the code, then choose the link to open GitHub.
 
     ![Copy the activation code](/images/github-05-copy.webp)
   </Step>
   <Step>
     ### Continue on GitHub
-    On GitHub's activation page, confirm your account by clicking **Continue**.
+    Check that it is the right account, then choose **Continue**.
 
     ![Click Continue](/images/github-06-continue.jpeg)
   </Step>
   <Step>
-    ### Paste and Authorize
-    Paste the activation code into the field and click **Continue**.
+    ### Enter the code and allow access
+    Paste the code and choose **Continue**.
 
     ![Paste the activation code](/images/github-07-paste.webp)
 
-    Then click **Authorize github** to grant XO access.
+    Then choose **Authorize github**.
 
     ![Click Authorize github](/images/github-08-authorize.jpeg)
   </Step>
   <Step>
-    ### Connection Confirmed
-    GitHub is now connected. You'll see a confirmation in the activation tab and the new remote in your project's Data list.
+    ### Go back to XO
+    **You should see:** your GitHub username in **Data**.
 
     ![GitHub connected](/images/github-09-connected.jpeg)
 
@@ -80,4 +82,9 @@ Connect a GitHub account to your XO project so your agent can read repositories,
   </Step>
 </Steps>
 
-Your GitHub account is now connected. Your agent can read from it on subsequent runs.
+On your own machine, connect it in Space instead: open **Setup**, then **Connectors**. See [Connectors](/docs/space/space-walk/connectors).
+
+## What to do next
+
+- [Connect Vercel](/docs/setup/data/vercel): let your agent read your deployments
+- [From a GitHub repo](/docs/launchpad/deploy/github-repo): put an app from a repo online

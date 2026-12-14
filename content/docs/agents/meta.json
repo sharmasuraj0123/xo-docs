@@ -1,5 +1,13 @@
 {
-  "title": "AI Agent Guides",
+  "title": "Agents",
   "icon": "Bot",
-  "pages": ["openclaw", "claude-code", "hermes", "antigravity"]
+  "pages": [
+    "index",
+    "claude-code",
+    "codex",
+    "openclaw",
+    "hermes",
+    "antigravity",
+    "xo-cowork"
+  ]
 }

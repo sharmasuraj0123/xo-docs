@@ -12,35 +12,42 @@
 @source not "../../.claude/**";
 
 /*
- * Brand: #83d63a — hsl(92, 66%, 53%)
+ * Colours and type follow the XO app (xo-swarm app/globals.css): the same
+ * green at hue 142.5, neutral surfaces, and Geist. The logo keeps its lime.
  *
- * Color theory note: #83d63a has relative luminance ~0.53 (very bright),
- * so it fails contrast on white backgrounds. Light mode uses a darkened
- * variant (hsl 92, 60%, 28%) which achieves ~7:1 on white. Dark mode
- * uses the full brand color which achieves ~10:1 on dark backgrounds.
+ * One token, fd-primary, colours both links and filled buttons here, so each
+ * theme uses a step that passes 4.5:1 both as text on the page and behind the
+ * button label: darker than the app's in light mode, lighter in dark mode.
  */
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
 @theme {
-  /* Light mode: darkened brand for text/button contrast on white */
-  --color-fd-primary: hsl(92, 60%, 28%);
-  --color-fd-primary-foreground: hsl(0, 0%, 98%);
-  --color-fd-accent: hsl(92, 45%, 93%);
-  --color-fd-accent-foreground: hsl(92, 50%, 20%);
-  --color-fd-border: hsla(92, 35%, 40%, 22%);
-  --color-fd-ring: hsl(92, 60%, 28%);
-  --color-fd-muted: hsl(92, 18%, 96%);
-  --color-fd-muted-foreground: hsl(92, 8%, 44%);
+  --color-fd-primary: oklch(0.5 0.14 142.5);
+  --color-fd-primary-foreground: oklch(0.985 0 0);
+  --color-fd-accent: oklch(0.96 0.02 142.5);
+  --color-fd-accent-foreground: oklch(0.23 0.084 142.5);
+  --color-fd-border: oklch(0.91 0.006 142.5);
+  --color-fd-ring: oklch(0.58 0.148 142.5);
+  --color-fd-muted: oklch(0.93 0 0);
+  --color-fd-muted-foreground: oklch(0.48 0 0);
 }
 
 .dark {
-  /* Dark mode: full brand color — high contrast on dark backgrounds */
-  --color-fd-primary: hsl(92, 66%, 53%);
-  --color-fd-primary-foreground: hsl(92, 8%, 7%);
-  --color-fd-accent: hsla(92, 40%, 30%, 28%);
-  --color-fd-accent-foreground: hsl(92, 10%, 90%);
-  --color-fd-border: hsla(92, 35%, 55%, 12%);
-  --color-fd-ring: hsl(92, 66%, 53%);
-  --color-fd-muted: hsl(92, 8%, 13%);
-  --color-fd-muted-foreground: hsla(92, 10%, 70%, 80%);
+  --color-fd-background: oklch(0.145 0 0);
+  --color-fd-card: oklch(0.185 0 0);
+  --color-fd-popover: oklch(0.205 0 0);
+  --color-fd-secondary: oklch(0.205 0 0);
+  --color-fd-primary: oklch(0.72 0.165 142.5);
+  --color-fd-primary-foreground: oklch(0.145 0 0);
+  --color-fd-accent: oklch(0.27 0.04 142.5);
+  --color-fd-accent-foreground: oklch(0.985 0 0);
+  --color-fd-border: oklch(1 0.005 142.5 / 12%);
+  --color-fd-ring: oklch(0.7 0.176 142.5);
+  --color-fd-muted: oklch(0.235 0 0);
+  --color-fd-muted-foreground: oklch(0.74 0 0);
 }
 
 html {
@@ -58,36 +65,168 @@ html {
 }
 
 /*
- * Ensure sidebar viewport has ample bottom padding so that when items in the
- * sidebar page tree are expanded, bottom items (Changelog, Troubleshooting,
- * Glossary, social links) scroll completely clear of the floating bottom bar.
+ * Sidebar page tree (Docs and API Reference; desktop and mobile drawer).
+ * Layout: dimmed section headings over a faint rule, 13px rows with a 6px
+ * radius, the current page in bold brand green on a fading gradient, and
+ * folder children on an indented rail. Folder chevrons point down when
+ * closed, up when open. Colours come from the XO theme tokens, so light
+ * and dark mode follow the rest of the site.
+ *
+ * Unlayered, so these beat fumadocs' Tailwind utilities. !important only
+ * where fumadocs sets inline padding or an important (`!`) utility.
  */
-aside [data-radix-scroll-area-viewport],
-aside [data-sidebar-viewport],
-#nd-sidebar [data-radix-scroll-area-viewport],
-#nd-sidebar-mobile [data-radix-scroll-area-viewport],
-[data-sidebar] [data-radix-scroll-area-viewport] {
-  padding-bottom: calc(var(--docs-bottom-bar-height, 60px) + 3.5rem) !important;
+:is(#nd-sidebar, #nd-sidebar-mobile) {
+  --sb-text: var(--color-fd-muted-foreground);
+  --sb-heading: color-mix(
+    in oklab,
+    var(--color-fd-muted-foreground) 70%,
+    transparent
+  );
+  --sb-rule: var(--color-fd-border);
+  --sb-hover-bg: color-mix(in oklab, var(--color-fd-accent) 60%, transparent);
+  --sb-hover-text: var(--color-fd-accent-foreground);
+  --sb-active: var(--color-fd-primary);
+  --sb-active-bg: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--color-fd-primary) 16%, transparent),
+    transparent
+  );
+  --sb-rail: var(--color-fd-border);
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) [data-radix-scroll-area-viewport] {
+  padding-top: 4px !important;
+  padding-inline: 12px !important;
+}
+
+/* Rows sit flush; spacing comes from row padding, as in the reference */
+:is(#nd-sidebar, #nd-sidebar-mobile) [data-radix-scroll-area-viewport] > div,
+:is(#nd-sidebar, #nd-sidebar-mobile) div[data-state][id] > div {
+  gap: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Section headings ("---Deployment---" separators in meta.json) */
+:is(#nd-sidebar, #nd-sidebar-mobile) [data-radix-scroll-area-viewport] p {
+  display: block;
+  margin: 28px 12px 16px;
+  padding: 0 0 8px !important;
+  border-bottom: 1px solid var(--sb-rule);
+  color: var(--sb-heading);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile)
+  [data-radix-scroll-area-viewport]
+  > div
+  > p:first-child {
+  margin-top: 12px;
+}
+
+/* Page links, folder links and folder buttons */
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active],
+:is(#nd-sidebar, #nd-sidebar-mobile) div[data-state] > button {
+  gap: 8px;
+  min-height: 28px;
+  padding: 4px 12px !important;
+  border-radius: 6px;
+  color: var(--sb-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 19.5px;
+  transition:
+    color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active]:hover,
+:is(#nd-sidebar, #nd-sidebar-mobile) div[data-state] > button:hover {
+  background-color: var(--sb-hover-bg);
+  color: var(--sb-hover-text);
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active="true"],
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active="true"]:hover {
+  background-color: transparent;
+  background-image: var(--sb-active-bg);
+  color: var(--sb-active);
+  font-weight: 700;
+}
+
+/* fumadocs draws a 1px accent bar on nested active rows; the gradient replaces it */
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active]::before {
+  display: none;
+}
+
+/* Folder chevron: down when closed, up when open */
+:is(#nd-sidebar, #nd-sidebar-mobile) svg[data-icon] {
+  width: 14px;
+  height: 14px;
+  color: var(--sb-text);
+  rotate: 180deg;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) svg[data-icon][class*="-rotate-90"] {
+  rotate: 0deg;
+}
+
+/* Folder children: indented rail with a left border */
+:is(#nd-sidebar, #nd-sidebar-mobile) div[data-state][id] {
+  margin: 8px 0 8px 12px;
+  border-left: 1px solid var(--sb-rail);
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) div[data-state][id]::before {
+  display: none;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) div[data-state][id] a[data-active],
+:is(#nd-sidebar, #nd-sidebar-mobile)
+  div[data-state][id]
+  div[data-state]
+  > button {
+  margin-left: 1px;
+  padding: 4px 12px 4px 10px !important;
 }
 
 /*
- * Justify article body text: plain paragraphs, lists, steps and callouts.
- * Card descriptions and custom components (e.g. the centered Guides hero)
- * keep their own alignment. Hyphenation keeps word gaps even; below sm the
- * column is too narrow for justified text, so it stays left-aligned there.
- * In the base layer so a text-* utility on an element still wins.
+ * Tables: rounded like the cards, lines between rows and columns, a shaded
+ * header. The wrapper scrolls on narrow screens; the table keeps its corners.
  */
-@layer base {
-  @media (min-width: 640px) {
-    #nd-page .prose > p,
-    #nd-page .prose > :is(ul, ol) li,
-    #nd-page .prose .fd-step > p,
-    #nd-page .prose .fd-step > :is(ul, ol) li,
-    #nd-page .prose .prose-no-margin p {
-      text-align: justify;
-      hyphens: auto;
-    }
-  }
+#nd-page .prose table:not(.not-prose table) {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: clip;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 12px;
+  background: var(--color-fd-card);
+  font-size: 0.9375rem;
+}
+
+#nd-page .prose table:not(.not-prose table) :is(th, td) {
+  padding: 10px 14px;
+  border: 0 solid var(--color-fd-border);
+  border-bottom-width: 1px;
+  border-inline-end-width: 1px;
+  line-height: 1.5;
+  text-align: start;
+  vertical-align: top;
+}
+
+#nd-page .prose table:not(.not-prose table) th {
+  background: var(--color-fd-muted);
+  color: var(--color-fd-foreground);
+  font-weight: 600;
+}
+
+#nd-page .prose table:not(.not-prose table) tr > :last-child {
+  border-inline-end-width: 0;
+}
+
+#nd-page .prose table:not(.not-prose table) tbody tr:last-child > * {
+  border-bottom-width: 0;
 }
 
 /* Research math: a display equation wider than the column scrolls inside
@@ -116,15 +255,4 @@ aside [data-sidebar-viewport],
   position: static;
   margin-left: auto;
   padding-left: 1.5em;
-}
-
-/* Launchpad pages: left-aligned text, no hyphenation (unlayered, so it wins
-   over the justified text in the base layer above). */
-#nd-page .prose.lp-body > p,
-#nd-page .prose.lp-body > :is(ul, ol) li,
-#nd-page .prose.lp-body .fd-step > p,
-#nd-page .prose.lp-body .fd-step > :is(ul, ol) li,
-#nd-page .prose.lp-body .prose-no-margin p {
-  text-align: left;
-  hyphens: manual;
 }

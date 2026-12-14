@@ -1,6 +1,7 @@
 import type { BaseLayoutProps, LinkItemType } from "fumadocs-ui/layouts/shared";
 import Image from "next/image";
 import { GuidesNavLink } from "@/components/guides-nav-link";
+import { AskAIButton, OpenXOLink } from "@/components/nav-actions";
 import { appName, gitConfig, launchpadRoute } from "./shared";
 
 const logo = (
@@ -81,10 +82,25 @@ export const socialLinks: LinkItemType[] = [
   },
 ];
 
-export function baseOptions(): BaseLayoutProps {
+/** `askAI` needs an AISearch provider around the layout. */
+export function baseOptions({
+  askAI = false,
+}: {
+  askAI?: boolean;
+} = {}): BaseLayoutProps {
+  const actions: LinkItemType[] = [
+    { type: "custom", secondary: true, children: <OpenXOLink /> },
+  ];
+  if (askAI) {
+    actions.unshift({
+      type: "custom",
+      secondary: true,
+      children: <AskAIButton />,
+    });
+  }
   return {
     nav: { title: logo },
-    links: tabLinks,
+    links: [...tabLinks, ...actions],
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
   };
 }

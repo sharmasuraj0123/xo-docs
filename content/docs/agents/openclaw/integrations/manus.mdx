@@ -1,5 +1,5 @@
 ---
-title: Manus Integration for OpenClaw
+title: Add Manus
 description: Control the Manus AI agent platform from OpenClaw — cloud tasks, local commands, desktop control, and hybrid mode.
 icon: Manus
 ---
@@ -59,7 +59,7 @@ Full control of the Manus AI agent platform from OpenClaw. Send cloud tasks, run
     Navigate to your OpenClaw skills directory and clone the repository:
 
     ```bash
-    cd ~/.openclaw/space/skills/
+    cd ~/.openclaw/workspace/skills/
     git clone https://github.com/SAGARRAMBADE21/manus-skill.git manus
     ```
 
@@ -77,11 +77,11 @@ Full control of the Manus AI agent platform from OpenClaw. Send cloud tasks, run
   <Step>
     ### Configure Credentials
 
-    Add your API key and safety level to the space environment:
+    Add your API key and safety level to OpenClaw's workspace:
 
     ```bash
-    echo 'MANUS_API_KEY=your-key-here' >> ~/.openclaw/space/.env
-    echo 'MANUS_SAFETY_LEVEL=allowlist' >> ~/.openclaw/space/.env
+    echo 'MANUS_API_KEY=your-key-here' >> ~/.openclaw/workspace/.env
+    echo 'MANUS_SAFETY_LEVEL=allowlist' >> ~/.openclaw/workspace/.env
     ```
 
     | Field | Required | Description |
@@ -101,3 +101,8 @@ Full control of the Manus AI agent platform from OpenClaw. Send cloud tasks, run
 
   </Step>
 </Steps>
+
+## What to do next
+
+- [Add v0 by Vercel](/docs/agents/openclaw/integrations/v0-vercel): create and deploy interfaces
+- [Back up and restore](/docs/agents/openclaw/skills/backup-restore): keep a copy of your agent and its tools

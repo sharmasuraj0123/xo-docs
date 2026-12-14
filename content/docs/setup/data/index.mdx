@@ -1,42 +1,100 @@
 ---
-title: Data Sources
-description: Connect external accounts so your agent can read from them.
+title: Connect your data
+description: Give your agent access to GitHub, Google Drive, OneDrive and Vercel, and bring new mail, events and messages into your Inbox.
 icon: HardDrive
 ---
 
-import { Cards, Card } from "@/components/card";
+import { Callout } from "fumadocs-ui/components/callout";
 
-Data sources let your agent read from external accounts. Credentials live in your project's space, not on the XO platform.
+## Connect an app
 
-Open the **Setup** tab on your project page and select **Data** to manage connections.
+These steps are for a Space on XO Cloud. On your own machine, see [below](#on-your-own-machine).
 
----
+<Choice label="App" options={{ github: "GitHub", "google-drive": "Google Drive", onedrive: "OneDrive", vercel: "Vercel" }}>
+<Option value="github">
 
-## Available Connectors
+Let your agent read repositories, issues and pull requests.
 
-<Cards>
-	<Card
-		icon={<BrandIcon name="google-drive" size={20} />}
-		title="Google Drive"
-		description="Read documents, sheets, and folders from Google Drive."
-		href="/docs/setup/data/google-drive"
-	/>
-	<Card
-		icon={<BrandIcon name="onedrive" size={20} />}
-		title="OneDrive"
-		description="Read files from Microsoft OneDrive."
-		href="/docs/setup/data/onedrive"
-	/>
-	<Card
-		icon={<BrandIcon name="github" size={20} />}
-		title="GitHub"
-		description="Read repositories, issues, and pull requests from GitHub."
-		href="/docs/setup/data/github"
-	/>
-	<Card
-		icon={<BrandIcon name="vercel" size={20} />}
-		title="Vercel"
-		description="Read deployments and project metadata from Vercel."
-		href="/docs/setup/data/vercel"
-	/>
-</Cards>
+1. In **Setup**, then **Data**, choose **Connect** next to GitHub.
+2. Choose how to sign in:
+   - **Token:** paste a personal access token from [GitHub](https://github.com/settings/tokens). Choose this to limit what your agent can reach.
+   - **Device code:** copy the code, open GitHub, enter the code there and allow access.
+
+**You should see:** your GitHub username.
+
+See each step with pictures in [GitHub](/docs/setup/data/github).
+
+</Option>
+<Option value="google-drive">
+
+Let your agent read files, documents and sheets.
+
+1. In **Setup**, then **Data**, choose **Connect** next to Google Drive, and give the connection a name.
+2. Choose the Google account that has your files, and allow access.
+3. Your browser then says the site can't be reached. **That is expected.** Copy the full address from the address bar.
+4. Go back to XO, paste the address and finish. The address holds your sign-in code.
+
+**You should see:** your connection, marked as ready.
+
+See each step with pictures in [Google Drive](/docs/setup/data/google-drive).
+
+</Option>
+<Option value="onedrive">
+
+Let your agent read files in OneDrive.
+
+1. In **Setup**, then **Data**, choose **Connect** next to OneDrive, and give the connection a name.
+2. Sign in with the Microsoft account that has your files, and accept.
+3. Your browser then says the site can't be reached. **That is expected.** Copy the full address from the address bar.
+4. Go back to XO, paste the address and finish. The address holds your sign-in code.
+
+**You should see:** your connection, marked as ready.
+
+See each step with pictures in [OneDrive](/docs/setup/data/onedrive).
+
+</Option>
+<Option value="vercel">
+
+Let your agent read deployments and project details.
+
+1. In **Setup**, then **Data**, choose **Connect** next to Vercel.
+2. Paste an access token from [Vercel](https://vercel.com/account/tokens) and stop here, or sign in and choose the account or team to use.
+3. If you signed in, your browser then says the site can't be reached. **That is expected.** Copy the full address from the address bar.
+4. Go back to XO, paste the address and finish.
+
+**You should see:** your Vercel account.
+
+See each step with pictures in [Vercel](/docs/setup/data/vercel).
+
+</Option>
+</Choice>
+
+<Callout type="info" title="Where sign-ins are kept">
+They stay in your Space, not on the XO platform.
+</Callout>
+
+## On your own machine
+
+In Space, open **Setup**, then **Connectors**. You get the same four, plus MagicPath and the apps in your XO account. See [Connectors](/docs/space/space-walk/connectors) for each one.
+
+## Bring new items into your Inbox
+
+Connect one of these in **Connectors**, choose **Turn on here**, then set **Collect into Inbox**.
+
+| App | What it brings |
+|---|---|
+| Gmail | Unread mail, and new mail from the last day |
+| Google Calendar | Events in the next 7 days |
+| Notion | Pages edited lately |
+| Slack | Messages from the last day |
+| Telegram | New messages your bot can see |
+
+## Disconnect
+
+- **Turn off here** stops this Space from using the app.
+- **Delete connection** removes it from every Space in your XO account. To end the app's permission completely, also remove it at the provider.
+
+## What to do next
+
+- [Connectors](/docs/space/space-walk/connectors): connect apps on your own machine
+- [Inbox](/docs/space/space-walk/inbox): handle the items your apps bring in

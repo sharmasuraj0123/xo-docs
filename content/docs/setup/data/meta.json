@@ -1,5 +1,10 @@
 {
-  "title": "Data Sources",
+  "title": "Connect your data",
   "icon": "Database",
-  "pages": ["google-drive", "onedrive", "github", "vercel"]
+  "pages": [
+    "google-drive",
+    "onedrive",
+    "github",
+    "vercel"
+  ]
 }

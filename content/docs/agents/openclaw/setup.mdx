@@ -1,126 +1,77 @@
 ---
-title: OpenClaw Quickstart
-description: Deploy your OpenClaw AI agent on XO in under 10 minutes.
+title: Set up OpenClaw
+description: Create a Space with OpenClaw on XO Cloud, connect a model and a chat channel, and send your first message.
 icon: Rocket
 ---
 
-import { VideoEmbed } from '@/components/video-embed';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
 
-OpenClaw is an AI agent gateway you deploy on XO. Connect it to Telegram, give it your Anthropic API key, and your agent is live — no infrastructure to manage.
+## Before you start
 
-## Setup Walkthrough
+- An [XO account](/docs/cloud/create-account)
+- A model key from Anthropic, OpenAI or OpenRouter
+- A chat channel: a Telegram bot token from [@BotFather](https://t.me/botfather), WhatsApp on your phone, or [Slack tokens](/docs/agents/openclaw/channels/connect-slack)
 
-<VideoEmbed id="f1b132df7f084b6084b794e2b3ce6a96" title="OpenClaw Setup on XO Builders" />
-
-## What You'll Need
-
-- An [XO account](https://app.xo.builders)
-- **At least one model provider** — an Anthropic API key, an OpenAI API key, or both
-- **At least one channel** — a Telegram bot token (from [@BotFather](https://t.me/botfather)), a WhatsApp QR scan, or a Slack app token + bot token
-
-Any combination of providers and channels works.
-
-## Deploy OpenClaw
+## Create the Space
 
 <Steps>
   <Step>
-    ### Create a New Project
-    Go to [app.xo.builders](https://app.xo.builders).
+    ### Choose OpenClaw
 
-    ![XO Builders dashboard](/images/openclaw-setup-01-dashboard.jpeg)
-
-    Click **New Project** in the left sidebar.
-
-    ![Click New Project](/images/openclaw-setup-02-new-project.jpeg)
-
-    Select **OpenClaw** and click **Create Agent**.
-
-    ![Select OpenClaw and click Create Agent](/images/openclaw-setup-03-create-agent.jpeg)
+    Go to [app.xo.builders](https://app.xo.builders) and choose **New Space**, then **AI Executive Team**. That is the name XO gives OpenClaw.
   </Step>
   <Step>
-    ### Configure Project Details
-    Fill in the project creation form:
+    ### Answer the questions
 
-    | Field | Value |
+    | Question | Answer |
     |---|---|
-    | **Project Name** | A unique name — e.g. `xo-openclaw` (note this down, you'll need it later) |
-    | **Anthropic API Key** | Your Anthropic API key |
-    | **OpenAI API Key** | Your OpenAI API key |
-    | **Telegram Bot Token** | Your token from @BotFather |
-    | **WhatsApp** | Scan the QR code shown in the form |
-    | **Slack** | Your Slack app token and bot token |
-    | **Volume Size** | Default 2 GB is fine for most setups |
-
-    **At least one provider (Anthropic or OpenAI) and at least one channel (Telegram, WhatsApp, or Slack) are required.**
-
-    Click **Create Project**.
-
-    ![Click Create Project](/images/openclaw-setup-04-create-project.jpeg)
-  </Step>
-  <Step>
-    ### Wait for Startup
-    Your space takes about **5–6 minutes** to provision.
+    | Name | Letters, numbers and hyphens, up to 32 characters, such as `my-openclaw`. You need it again in a later step |
+    | Model key | At least one, from Anthropic, OpenAI or OpenRouter |
+    | Channel | At least one. For Telegram, paste the bot token. For WhatsApp, scan the code with your phone. For Slack, paste both tokens |
+    | Storage | 20 GB is enough to start. You can choose up to 100 GB |
 
     <Callout type="info">
-      The agent is ready when the **OpenClaw Gateway** status shows **Up** in the Space Details sidebar.
+      You can add WhatsApp only now. Telegram and Slack can also be added later.
     </Callout>
   </Step>
   <Step>
-    ### Verify Setup
-    Open the **Overview** tab and review the setup checklist. Confirm **Model connected** and save your Anthropic API key from the project page if it isn't already filled in.
+    ### Wait until it is ready
 
-    ![Overview setup checklist](/images/openclaw-setup-05-overview-checklist.jpeg)
-
-    You can also adjust your agent's **Data** sources, **Channels**, and **Secrets** from the same top-nav. These are optional — the defaults from project creation will work.
+    At the top of your Space, wait for **Ready** and **API: Up**.
   </Step>
   <Step>
-    ### Set Up a Project Directory
-    Open the **Projects** tab and create a new project directory for your agent's work — e.g. `marketing`.
+    ### Use your ChatGPT account instead (optional)
 
-    ![Create a project directory](/images/openclaw-setup-06-project-dir.webp)
+    To use a ChatGPT subscription in place of a key, open **Setup**, then **Models**, and choose **Connect ChatGPT**. Follow [Connect ChatGPT](/docs/setup/models/oauth/codex), then choose **OpenClaw Restart** on the home screen.
   </Step>
   <Step>
-    ### Connect Codex (Optional)
-    Prefer to use Codex via your ChatGPT subscription instead of an Anthropic API key? Open **Setup → Models** and click **Connect ChatGPT** to link your account via OAuth.
+    ### Open OpenClaw
 
-    <Callout type="warn">
-      OAuth is only available **after provisioning is complete**. Wait for the space to finish starting up before clicking Connect ChatGPT.
-    </Callout>
-
-    See [Connect Codex](/docs/setup/models/oauth/codex) for the full OAuth walkthrough.
+    On the home screen, choose **OpenClaw Gateway**. It opens in a new tab.
   </Step>
   <Step>
-    ### Open the OpenClaw Gateway
-    Open the **Launch** tab and select **OpenClaw Gateway**. This opens the OpenClaw Dashboard in a new tab.
+    ### Enter the token, if it asks
 
-    ![Click OpenClaw Gateway in the Launch tab](/images/openclaw-setup-07-gateway.jpeg)
+    In **Gateway Token**, enter the name of your Space exactly as you wrote it. Then choose **Connect**.
+
+    ![Enter the gateway token and choose Connect](/images/openclaw-setup-08-token-connect.webp)
   </Step>
   <Step>
-    ### Connect to the Gateway
-    In the **Gateway Token** field, enter the exact project name you used in Step 2 (e.g. `xo-openclaw`), then click **Connect**. The status indicator turns **green (OK)** when connected.
+    ### Send a message
 
-    ![Enter Gateway Token and click Connect](/images/openclaw-setup-08-token-connect.webp)
-  </Step>
-  <Step>
-    ### Test Your Agent
-    Navigate to the **Chat** tab in the sidebar. Send a message — try `hello`.
+    Open **Chat** and send `hello`. Then try it from Telegram, WhatsApp or Slack.
 
-    ![Test your agent in chat](/images/openclaw-setup-09-chat.jpeg)
-
-    Your agent responds. OpenClaw is live.
+    ![Send a message in Chat](/images/openclaw-setup-09-chat.jpeg)
   </Step>
 </Steps>
 
-<Callout type="warn">
-  The Gateway Token must exactly match your project name from Step 2. A mismatch will prevent the dashboard from connecting.
-</Callout>
+## If something goes wrong
 
-## Troubleshooting
+See [OpenClaw problems](/docs/troubleshooting/agents/openclaw).
 
-Running into issues? Check the [Troubleshooting](/docs/troubleshooting/agents/openclaw) page for common fixes.
+## What to do next
 
-## Next Steps
-
-Your agent is live — now protect its state. Set up [Backup & Restore](/docs/agents/openclaw/skills/backup-restore) to encrypt and version your agent folder with a single conversation.
+- [Add skills](/docs/agents/openclaw/skills): teach it to do more
+- [Connect your data](/docs/setup/data): let it read your files and repositories
+- [Back up and restore](/docs/agents/openclaw/skills/backup-restore): keep a copy of your agent

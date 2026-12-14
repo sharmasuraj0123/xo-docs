@@ -1,5 +1,5 @@
 ---
-title: Switch to OpenAI Codex
+title: Switch to Codex
 description: Change your OpenClaw agent's model to OpenAI Codex with ChatGPT OAuth.
 icon: Codex
 ---
@@ -15,24 +15,22 @@ import { VideoEmbed } from "@/components/video-embed";
 
 ## What You'll Need
 
-- A [deployed OpenClaw agent](/docs/agents/openclaw)
+- A Space with [OpenClaw](/docs/agents/openclaw)
 - An OpenAI account (email, Google, or Apple login)
 
 ## Change the Model
 
 <Steps>
   <Step>
-    ### Open Your Project
+    ### Open Your Space
 
-    Go to [app.xo.builders](https://app.xo.builders) and select your OpenClaw project from the sidebar.
-
-    ![Select your OpenClaw project on the dashboard](/images/codex-select-project-1.jpeg)
+    Go to [app.xo.builders](https://app.xo.builders) and open your OpenClaw Space.
 
   </Step>
   <Step>
-    ### Open Your Space
+    ### Open the Terminal
 
-    [Open your space IDE](/docs/getting-started/manage-space#opening-your-ide) (Launch → Agent Connections → code-server), then [open a terminal](/docs/getting-started/vs-code-server#open-a-terminal) and run:
+    On the home screen of your Space, choose **Terminal** and run:
 
     ```bash
     openclaw config
@@ -113,7 +111,9 @@ import { VideoEmbed } from "@/components/video-embed";
   </Step>
 </Steps>
 
-## Verify the Config
+## Restart and Check
+
+On the home screen of your Space, choose **OpenClaw Restart** so the change takes effect.
 
 Run `openclaw models list` in your terminal to confirm the available models, or open `openclaw.json` in your space. The `agents.defaults` section reflects the new model:
 
@@ -125,7 +125,7 @@ Run `openclaw models list` in your terminal to confirm the available models, or 
     },
     "models": {
       "openai-codex/gpt-5.3-codex": {},
-      "openai-codex/gpt-5-2-codex": {},
+      "openai-codex/gpt-5.2-codex": {},
       "anthropic/claude-opus-4-5": {}
     },
     "maxConcurrent": 4,
@@ -135,3 +135,8 @@ Run `openclaw models list` in your terminal to confirm the available models, or 
   }
 }
 ```
+
+## What to do next
+
+- [Restart OpenClaw](/docs/agents/openclaw/restart-gateway): if it does not answer
+- [OpenClaw problems](/docs/troubleshooting/agents/openclaw): fix an error it shows

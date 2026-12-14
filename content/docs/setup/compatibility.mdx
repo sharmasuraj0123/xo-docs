@@ -1,42 +1,45 @@
 ---
-title: Agent Compatibility Guide
-description: Choose model authentication, interfaces, and messaging channels that match your XO agent.
+title: What works with your agent
+description: The accounts, keys and chat channels each agent can use.
 icon: ClipboardCheck
 ---
 
-import { Callout } from "fumadocs-ui/components/callout";
+## Models
 
-XO agents share the same space platform, but they do not all use the same
-model authentication or communication channels. Choose the agent first, then
-follow only the setup paths listed for it.
+| Agent | Subscription | API key |
+|---|---|---|
+| [Claude Code](/docs/agents/claude-code) | [Claude](/docs/setup/models/oauth/claude) | Anthropic |
+| [Codex](/docs/agents/codex) | [ChatGPT](/docs/setup/models/oauth/codex) | OpenAI |
+| [Antigravity](/docs/agents/antigravity) | Google | No |
+| [OpenClaw](/docs/agents/openclaw) | [ChatGPT](/docs/setup/models/oauth/codex) | Anthropic, OpenAI or OpenRouter |
+| [Hermes](/docs/agents/hermes) | No | Anthropic, OpenAI or OpenRouter |
 
-| Agent | Documented model connections | Primary interface or channels | Start here |
+If a provider says **Not supported** in **Setup**, then **Models**, your agent can't use that account.
+
+## Chat channels
+
+| Agent | Telegram | Slack | WhatsApp |
 |---|---|---|---|
-| **OpenClaw** | Anthropic or OpenAI API key; optional ChatGPT/Codex OAuth | Telegram, WhatsApp, or Slack; OpenClaw dashboard | [OpenClaw quickstart](/docs/agents/openclaw/setup) |
-| **Claude Code** | Anthropic API key or Claude OAuth | Browser or desktop IDE and terminal | [Claude Code quickstart](/docs/agents/claude-code/setup) |
-| **Hermes** | Anthropic or OpenAI API key | Telegram, WhatsApp, or Slack; Hermes dashboard | [Hermes quickstart](/docs/agents/hermes/setup) |
-| **Antigravity** | Google account sign-in | Browser IDE and `antigravity` terminal | [Antigravity quickstart](/docs/agents/antigravity/setup) |
+| [OpenClaw](/docs/agents/openclaw) | Yes | Yes | Yes, when you create the Space |
+| [Hermes](/docs/agents/hermes) | Yes | Yes | No |
 
-<Callout type="info">
-	The project-creation form and in-space Setup screen are the source of truth
-	for currently available options. Third-party provider and channel support can
-	change independently of these docs.
-</Callout>
+Claude Code, Codex and Antigravity don't use chat channels. See [Channels](/docs/setup/channels) to add one.
 
-## Choose a model connection
+## Where you work
 
-- Use [Claude OAuth](/docs/setup/models/oauth/claude) when a supported Claude Code
-  space should authenticate with a Claude subscription.
-- Use [ChatGPT/Codex OAuth](/docs/setup/models/oauth/codex) when a supported agent
-  should authenticate with a ChatGPT subscription.
-- Use an [API key](/docs/setup/models/api-key) when you want provider-based billing
-  through Anthropic, OpenAI, or OpenRouter.
+| Agent | You work in |
+|---|---|
+| Claude Code | Web VS Code or a terminal |
+| Codex | Codex, VS Code, Cursor or a terminal |
+| Antigravity | Antigravity, VS Code, Cursor or a terminal |
+| OpenClaw | Your chat channel, and OpenClaw Gateway |
+| Hermes | Your chat channel, and Hermes Dashboard |
 
-## Add data and channels
+## Data
 
-[Data sources](/docs/setup/data) connect external accounts such as Google Drive,
-OneDrive, GitHub, and Vercel. Availability and permissions still depend on the
-space and account.
+Every Space can connect [GitHub, Google Drive, OneDrive and Vercel](/docs/setup/data), whichever agent it has.
 
-The current [Setup channels guide](/docs/setup/channels) documents the
-OpenClaw-style Telegram and Slack flow.
+## What to do next
+
+- [Connect a model](/docs/setup/models): connect an account or key
+- [Channels](/docs/setup/channels): add Telegram, Slack or WhatsApp

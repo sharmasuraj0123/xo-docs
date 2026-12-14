@@ -1,22 +1,109 @@
 ---
-title: Claude Code on XO
-description: Run Claude Code agents in XO Spaces.
+title: Claude Code
+description: Run Anthropic's coding agent in a Space, on XO Cloud or on your own machine.
 icon: ClaudeCode
 ---
 
-import { Cards, Card } from "@/components/card";
+import { Step, Steps } from "fumadocs-ui/components/steps";
 
-Claude Code runs in your XO Space as a fully-authenticated agent. Spin up a project, connect your Claude credentials via OAuth, and start coding from a browser-based editor — no local setup required.
+<Facts>
+  <Fact label="Runs on">XO Cloud or your machine</Fact>
+  <Fact label="You work in">Browser editor or terminal</Fact>
+  <Fact label="Sign in with">Claude account or Anthropic key</Fact>
+</Facts>
 
----
+## Set it up
 
-## Get Claude Code Running
+<Choice label="Where to run it" options={{ cloud: "On XO Cloud", local: "On your machine" }}>
+<Option value="cloud">
+<Steps>
+<Step>
 
-<Cards>
-	<Card
-		icon={<span className="icon-[ph--rocket] size-4.5 text-green-400" />}
-		title="Setup"
-		description="Create a project, authenticate Claude, and open your editor."
-		href="/docs/agents/claude-code/setup"
-	/>
-</Cards>
+### Create the Space
+
+In [XO](https://app.xo.builders), choose **New Space**, then **AI Research Team**. That is the name XO gives Claude Code.
+
+</Step>
+<Step>
+
+### Answer the questions
+
+Name the Space. Add an Anthropic key if you want to use your own. Keep 20 GB of storage.
+
+</Step>
+<Step>
+
+### Connect your Claude account
+
+Skip this if you added a key. Once the Space is running, open **Setup**, then **Models**. Next to Claude, choose **Connect**.
+
+**You should see:** Connected, next to Claude.
+
+</Step>
+<Step>
+
+### Start a session
+
+Open **Web VS Code**. Open a terminal in it and run:
+
+```bash
+claude
+```
+
+</Step>
+</Steps>
+
+For each step in detail, see [Set up Claude Code](/docs/agents/claude-code/setup).
+
+The video shows the same steps in an earlier version of XO, so some names and screens differ.
+
+<VideoEmbed id="749ccdf580b543209237b5cdd12f42a3" title="Set up Claude Code on XO" />
+
+</Option>
+<Option value="local">
+<Steps>
+<Step>
+
+### Install Claude Code
+
+```bash
+npm install -g @anthropic-ai/claude-code
+```
+
+Run `claude` once and sign in.
+
+</Step>
+<Step>
+
+### Install Space
+
+Follow [Install Space](/docs/space/install-space) in the folder that holds your projects.
+
+</Step>
+<Step>
+
+### See your sessions
+
+Keep using Claude Code as usual. In Space, open **Agents** to see its sessions and cost.
+
+</Step>
+</Steps>
+</Option>
+</Choice>
+
+## Let Claude Code manage your apps
+
+Add the XO plugin, and Claude Code can deploy, check and roll back your Launchpad apps. See [Connect your agent](/docs/launchpad/ai/connect).
+
+## If something goes wrong
+
+- **You can't connect Claude yet.** Wait for the Space to finish starting, then try again.
+- **Claude Code asks you to sign in.** Check that **Setup**, then **Models**, shows Connected.
+
+For other messages, go to [Troubleshooting](/docs/troubleshooting).
+
+## What to do next
+
+- [Connect GitHub](/docs/setup/data/github): let your agent read your repositories
+- [Sessions and cost](/docs/space/space-walk/sessions): see what it did and what it used
+- [Share a Space](/docs/cloud/share-project): give someone else access

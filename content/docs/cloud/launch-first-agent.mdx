@@ -1,88 +1,59 @@
 ---
-title: Launch Your First Agent
-description: Create an XO project from an agent template and reach a successful first interaction.
+title: Launch a Space
+description: Get an agent running on a machine XO hosts for you. Pick an agent, answer a few questions and open it.
 icon: Rocket
 ---
 
-import { Cards, Card } from "@/components/card";
 import { Step, Steps } from "fumadocs-ui/components/steps";
-import { Callout } from "fumadocs-ui/components/callout";
 
-This guide is the common path through your first launch. The agent-specific quickstarts contain the exact fields, screenshots, and authentication steps for each template.
+You need an XO account first. See [Create an account](/docs/cloud/create-account).
 
-## What You'll Need
-
-- An [XO account](https://app.xo.builders)
-- An agent selected using [Choose an Agent](/docs/cloud/choose-an-agent)
-- The model credentials and any channel credentials listed in that agent's setup guide
-
-## Pick the Detailed Quickstart
-
-<Cards>
-	<Card
-		title="OpenClaw"
-		description="Create the project, connect a model and channel, open the gateway, and test chat."
-		href="/docs/agents/openclaw/setup"
-	/>
-	<Card
-		title="Claude Code"
-		description="Create the project, authenticate Claude, open code-server, and start a terminal session."
-		href="/docs/agents/claude-code/setup"
-	/>
-	<Card
-		title="Hermes"
-		description="Create the project, configure a provider and channel, and open the Hermes dashboard."
-		href="/docs/agents/hermes/setup"
-	/>
-	<Card
-		title="Antigravity"
-		description="Create the project, sign in with your Google account, and start an `antigravity` terminal session."
-		href="/docs/agents/antigravity/setup"
-	/>
-</Cards>
-
-## The Common Launch Path
+## Create the Space
 
 <Steps>
-	<Step>
-		### Create the XO Project
+<Step>
 
-		Open [app.xo.builders](https://app.xo.builders), click **New Project**, and select the agent template you chose. Give the XO project a unique name and complete the template's creation form.
-	</Step>
-	<Step>
-		### Wait for the Space
+### Choose New Space
 
-		XO provisions a remote machine and starts the services required by that agent. Stay on the project page and use the readiness signal named in the detailed quickstart before continuing.
+Pick an agent from the list. Some have a different name there. The guide for each agent has these steps in detail:
 
-		<Callout type="info">
-			Do not start authentication or open an agent interface until the required services report that they are ready.
-		</Callout>
-	</Step>
-	<Step>
-		### Finish Agent Setup
+| Agent | Name in the list | Have ready | Guide |
+|---|---|---|---|
+| Claude Code | AI Research Team | Nothing. You can add an Anthropic key, or sign in later | [Set up Claude Code](/docs/agents/claude-code/setup) |
+| Codex | Codex | Nothing. You sign in later | [Codex](/docs/agents/codex) |
+| Antigravity | Antigravity | Nothing. You sign in later | [Set up Antigravity](/docs/agents/antigravity/setup) |
+| OpenClaw | AI Executive Team | A model key and a chat channel | [Set up OpenClaw](/docs/agents/openclaw/setup) |
+| Hermes | Hermes Agent | A model key and a chat channel, now or later | [Set up Hermes](/docs/agents/hermes/setup) |
+| XO Cowork | XO Cowork | Which agents to include | [Set up XO Cowork](/docs/agents/xo-cowork/setup) |
 
-		Complete any remaining model authentication, channel connection, or in-space onboarding in the detailed quickstart. Optional connections can be added later from the agent's setup controls.
-	</Step>
-	<Step>
-		### Open the Agent
+Not sure? See [Choose an agent](/docs/cloud/choose-an-agent).
 
-		Use the **Launch** area or the interface opened by the setup flow:
+</Step>
+<Step>
 
-		- **OpenClaw:** open the OpenClaw Gateway and connect with the exact project name as the gateway token.
-		- **Claude Code:** open code-server, open a terminal, and run `claude`.
-		- **Hermes:** open the Hermes Dashboard and use the connected messaging app.
-		- **Antigravity:** open code-server, open a terminal, sign in with Google, and run `antigravity`.
-	</Step>
-	<Step>
-		### Complete a First Test
+### Answer the questions
 
-		Send a short message or start a simple coding session. A successful response confirms that the space, model authentication, and chosen interface are working together.
-	</Step>
+Use letters, numbers and hyphens for the name, up to 32 characters. Storage starts at 20 GB and can go up to 100 GB.
+
+</Step>
+<Step>
+
+### Wait until it is ready
+
+At the top of your Space, wait for **Ready** and **API: Up**.
+
+</Step>
+<Step>
+
+### Open your agent
+
+Choose its icon on the home screen of your Space.
+
+</Step>
 </Steps>
 
-## After Your First Launch
+## What to do next
 
-- [Configure models, data sources, and channels](/docs/setup)
-- [Learn the space machine controls](/docs/cloud/manage-space)
-- [Open the browser-based IDE](/docs/cloud/vs-code-server)
-- [Share the project with a collaborator](/docs/cloud/share-project)
+- [Connect a model](/docs/setup/models): your agent can't work without one
+- [Connect your data](/docs/setup/data): let it read GitHub, Google Drive, OneDrive or Vercel
+- [Manage a Space](/docs/cloud/manage-space): start, stop and open your Space

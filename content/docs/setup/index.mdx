@@ -1,43 +1,34 @@
 ---
-title: Configure Your Space
-description: Connect compatible models, data sources, and channels after your space is provisioned.
+title: Set up your Space
+description: Connect a model, your data and a chat channel after you create a Space.
 icon: Settings
 ---
 
 import { Cards, Card } from "@/components/card";
 
-The **Setup** tab in your XO project page is where you configure your agent
-after provisioning. The available model and channel options depend on the agent
-you selected, while data-source connections are shared across supported
-spaces.
-
----
-
-## Configure Your Agent
+Open your Space and choose **Setup**. Start with a model, because your agent can't work without one. The rest is optional.
 
 <Cards>
 	<Card
-		icon={<span className="icon-[ph--check-square-offset-fill] size-4.5 text-green-400" />}
-		title="Compatibility Guide"
-		description="Check which model connections, interfaces, and channels apply to each agent."
-		href="/docs/setup/compatibility"
-	/>
-	<Card
-		icon={<span className="icon-[ph--cpu-fill] size-4.5 text-green-400" />}
-		title="Models"
-		description="Connect Anthropic, OpenAI, or OpenRouter via API key — or use OAuth with your Claude/ChatGPT subscription."
+		title="Connect a model"
+		description="Sign in with a subscription you have, or add an API key."
 		href="/docs/setup/models"
 	/>
 	<Card
-		icon={<span className="icon-[ph--database-fill] size-4.5 text-green-400" />}
-		title="Data Sources"
-		description="Connect Google Drive, OneDrive, GitHub, or Vercel so your agent can read from them."
+		title="Connect your data"
+		description="Let your agent read GitHub, Google Drive, OneDrive or Vercel."
 		href="/docs/setup/data"
 	/>
 	<Card
-		icon={<span className="icon-[ph--chat-circle-fill] size-4.5 text-green-400" />}
-		title="OpenClaw Channels"
-		description="Connect Telegram or Slack through Setup, then restart the OpenClaw Gateway."
+		title="Add a chat channel"
+		description="Talk to OpenClaw or Hermes from Telegram, Slack or WhatsApp."
 		href="/docs/setup/channels"
 	/>
+	<Card
+		title="What works with your agent"
+		description="See which accounts, keys and channels each agent can use."
+		href="/docs/setup/compatibility"
+	/>
 </Cards>
+
+On your own machine, Space uses the agents you are already signed in to. See [Setup in Space](/docs/space/space-walk/setup).

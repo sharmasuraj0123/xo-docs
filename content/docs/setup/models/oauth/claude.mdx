@@ -1,63 +1,59 @@
 ---
 title: Connect Claude
-description: Authenticate XO agents with a Claude account via OAuth.
+description: Sign in to Claude Code with your Claude account. No API key needed.
 icon: ClaudeCode
 ---
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-Connect your Claude account to an XO agent via OAuth — no API key required. This flow is shared across any agent that exposes a **Connect Claude** button (Claude Code, future agents).
+## Before you start
 
-## What You'll Need
+- A Space with [Claude Code](/docs/agents/claude-code) or [XO Cowork](/docs/agents/xo-cowork), showing **Ready**
+- A paid Claude account
 
-- An XO project that has finished provisioning
-- A Claude account (Pro, Team, or Enterprise — any plan that grants Claude API access)
-
-## Connect Your Claude Account
+Some pictures show an earlier version of XO, so names and colours can differ.
 
 <Steps>
   <Step>
-    ### Open Setup → Models
-    From your project page, open the **Setup** tab in the top sub-navigation, then select **Models**. Find the **Claude Code** row.
+    ### Choose Connect Claude
 
-    ![Setup → Models with Claude Code row](/images/claude-oauth-01-models.jpeg)
+    Open **Setup**, then **Models**. Next to Claude, choose **Connect Claude**.
+
+    ![Choose Connect Claude](/images/claude-oauth-02-connect-claude.jpeg)
   </Step>
   <Step>
-    ### Click Connect Claude
-    Click **Connect Claude** on the Claude Code row.
+    ### Open the sign-in page
 
-    ![Click Connect Claude](/images/claude-oauth-02-connect-claude.jpeg)
+    Choose **Open sign-in page**. Claude opens in a new tab.
+
+    ![Choose Open sign-in page](/images/claude-oauth-03-open-signin.jpeg)
   </Step>
   <Step>
-    ### Open the Sign-in Page
-    In the Connect Claude modal, click **Open sign-in page**. A new browser tab opens with the Claude sign-in.
+    ### Allow access
 
-    ![Click Open sign-in page](/images/claude-oauth-03-open-signin.jpeg)
+    Sign in if Claude asks, then choose **Authorize**.
+
+    ![Choose Authorize](/images/claude-oauth-04-authorize.jpeg)
   </Step>
   <Step>
-    ### Authorize
-    Sign in to your Claude account if prompted, then click **Authorize** to grant access.
+    ### Copy the code
 
-    ![Click Authorize](/images/claude-oauth-04-authorize.jpeg)
+    ![Copy the code](/images/claude-oauth-05-copy-code.jpeg)
   </Step>
   <Step>
-    ### Copy the Code
-    Click **Copy Code** to copy the authentication code Claude returns.
+    ### Paste it in XO
 
-    ![Click Copy Code](/images/claude-oauth-05-copy-code.jpeg)
-  </Step>
-  <Step>
-    ### Paste and Submit
-    Switch back to the XO tab. Paste the code into the **Enter sign-in code** field and click **Submit**.
+    Go back to the XO tab, paste the code under **Enter sign-in code** and choose **Submit**.
 
-    ![Paste the code and click Submit](/images/claude-oauth-06-paste-submit.webp)
-  </Step>
-  <Step>
-    ### Close the Modal
-    Once the connection is confirmed, close the setup modal.
+    ![Paste the code and choose Submit](/images/claude-oauth-06-paste-submit.webp)
 
-    ![Close the modal](/images/claude-oauth-07-close.jpeg)
+    **You should see:** Claude subscription is connected.
   </Step>
 </Steps>
 
-Your Claude account is now connected. Your agent will use it for all model calls.
+If the code is not accepted, choose **Try again** to get a new sign-in page. A code works once.
+
+## What to do next
+
+- [Set up Claude Code](/docs/agents/claude-code/setup): open your editor and start a session
+- [Connect your data](/docs/setup/data): let your agent read your files and repositories

@@ -1,51 +1,54 @@
 ---
-title: API Key
-description: Connect Anthropic, OpenAI, or OpenRouter to your XO project via an API key.
+title: Add an API key
+description: Connect Anthropic, OpenAI or OpenRouter with a key. You pay the provider for what you use.
 icon: Key
 ---
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Paste an API key from any supported provider — OpenRouter, Anthropic, or OpenAI. Credentials live in your project's space, not on the XO platform.
-
-<Callout type="info">
-  Prefer subscription auth? See [OAuth](/docs/setup/models/oauth) to connect with your Claude or ChatGPT account instead.
-</Callout>
-
-## What You'll Need
-
-- An XO project that has finished provisioning
-- An API key from your model provider:
-  - **OpenRouter** — [openrouter.ai/keys](https://openrouter.ai/keys) (single key for 100+ models — Anthropic, OpenAI, Google, DeepSeek, and more)
-  - **Anthropic** — [console.anthropic.com](https://console.anthropic.com/settings/keys)
-  - **OpenAI** — [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
-
-## Connect via API Key
+Have a Claude or ChatGPT subscription? You can [sign in with it](/docs/setup/models/oauth) instead.
 
 <Steps>
   <Step>
-    ### Open Setup → Models
-    From your project page, open the **Setup** tab and select **Models**.
+    ### Create a key
 
-    ![Setup → Models](/images/models-01-tab.jpeg)
+    | Provider | Get a key | Works with |
+    |---|---|---|
+    | Anthropic | [console.anthropic.com](https://console.anthropic.com/settings/keys) | Claude Code, OpenClaw, Hermes |
+    | OpenAI | [platform.openai.com](https://platform.openai.com/api-keys) | Codex, OpenClaw, Hermes |
+    | OpenRouter | [openrouter.ai](https://openrouter.ai/keys) | OpenClaw, Hermes. One key for many models |
   </Step>
   <Step>
-    ### Save Your API Key
-    Scroll to the **API Keys** section. Paste your key into the relevant provider's field (e.g. **Anthropic API Key**) and click **Save**.
+    ### Paste it in Models
 
-    ![Save the API key](/images/models-02-save.webp)
+    Open your Space. In **Setup**, then **Models**, find your provider under **API Keys**. Paste the key and choose **Save**.
+
+    ![Paste the key and choose Save](/images/models-02-save.webp)
+
+    **You should see:** Connected, next to the provider.
   </Step>
   <Step>
-    ### Restart the OpenClaw Gateway
-    Model changes only take effect after the Gateway restarts. Open the **Launch** tab.
+    ### Restart OpenClaw or Hermes
 
-    ![Open the Launch tab](/images/models-03-launch.jpeg)
+    Skip this for other agents. On the home screen, choose **OpenClaw Restart** or **Hermes Restart**. They use the new key only after a restart.
+  </Step>
+  <Step>
+    ### Test it
 
-    Click **OpenClaw Restart** to apply the new model.
-
-    ![Click OpenClaw Restart](/images/models-04-restart.jpeg)
+    Send your agent a message. If it answers, the key works.
   </Step>
 </Steps>
 
-Your model is now connected. Send a test message to your agent to confirm it's responding with the new provider.
+To replace a key, paste the new one in the same place and save it.
+
+<Callout type="info" title="Where your keys are kept">
+  In your Space, not on the XO platform.
+</Callout>
+
+The picture may show an earlier version of XO.
+
+## What to do next
+
+- [Connect your data](/docs/setup/data): let your agent read your files and repositories
+- [Troubleshooting](/docs/troubleshooting): look up a message you see

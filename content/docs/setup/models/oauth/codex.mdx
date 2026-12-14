@@ -1,65 +1,60 @@
 ---
-title: Connect Codex
-description: Authenticate XO agents with an OpenAI Codex subscription via OAuth.
+title: Connect ChatGPT
+description: Sign in to Codex or OpenClaw with your ChatGPT account. No API key needed.
 icon: Codex
 ---
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Callout } from 'fumadocs-ui/components/callout';
 
-Connect your OpenAI Codex subscription to an XO agent via OAuth — no API key required. This flow is shared across any agent that exposes a **Connect ChatGPT** button (OpenClaw, future agents).
+## Before you start
 
-## What You'll Need
+- A Space with [Codex](/docs/agents/codex), [OpenClaw](/docs/agents/openclaw) or [XO Cowork](/docs/agents/xo-cowork), showing **Ready**
+- A ChatGPT account that includes Codex
 
-- An XO project that has finished provisioning
-- An OpenAI account with a Codex subscription
+<Callout type="info" title="Turn on device codes first">
+  In ChatGPT, open **Settings**, then **Security**, and turn on **Device Code Login**. Without it, the code won't work.
+</Callout>
 
-## Connect Your Codex Account
+Some pictures show an earlier version of XO, so names and colours can differ.
 
 <Steps>
   <Step>
-    ### Open Setup → Models
-    From your project page, open the **Setup** tab in the top sub-navigation, then select **Models**.
+    ### Choose Connect ChatGPT
 
-    ![Setup → Models](/images/codex-oauth-01-models.jpeg)
+    Open **Setup**, then **Models**. Choose **Connect ChatGPT**.
+
+    ![Choose Connect ChatGPT](/images/codex-oauth-02-connect-chatgpt.jpeg)
   </Step>
   <Step>
-    ### Click Connect ChatGPT
-    On the Codex model row, click **Connect ChatGPT**.
+    ### Copy the one-time code
 
-    ![Click Connect ChatGPT](/images/codex-oauth-02-connect-chatgpt.jpeg)
+    Copy the code under **Enter this one-time code**.
   </Step>
   <Step>
-    ### Open the Sign-in Page
-    In the Connect ChatGPT modal, click **Open ChatGPT sign-in**. A new browser tab opens with the OpenAI sign-in.
+    ### Open ChatGPT sign-in
 
-    ![Click Open ChatGPT sign-in](/images/codex-oauth-03-open-signin.jpeg)
+    Choose **Open ChatGPT sign-in** and sign in to your account.
+
+    ![Sign in to ChatGPT](/images/codex-oauth-04-signin.webp)
   </Step>
   <Step>
-    ### Sign In to OpenAI
-    Sign in with the account tied to your Codex subscription and complete any multi-factor authentication prompts.
+    ### Enter the code
 
-    ![Sign in to OpenAI](/images/codex-oauth-04-signin.webp)
+    Paste the code and choose **Continue**.
+
+    ![Paste the code and choose Continue](/images/codex-oauth-07-paste-code.webp)
   </Step>
   <Step>
-    ### Click Try Again
-    Switch back to the XO tab and click **Try again** to generate a device verification code.
+    ### Go back to XO
 
-    ![Click Try again](/images/codex-oauth-05-try-again.jpeg)
-  </Step>
-  <Step>
-    ### Verify the Device
-    Click **Open ChatGPT sign-in** again — this time it produces a device verification code. Switch to the OpenAI tab, paste the code into the verification field, and click **Continue**.
+    **You should see:** Codex is now connected.
 
-    ![Click Open ChatGPT sign-in to get a code](/images/codex-oauth-06-generate-code.jpeg)
-
-    ![Paste the verification code and click Continue](/images/codex-oauth-07-paste-code.webp)
-  </Step>
-  <Step>
-    ### Confirm Connection
-    Once the connection is confirmed, close the setup modal.
-
-    ![Codex connected](/images/codex-oauth-08-connected.jpeg)
+    With OpenClaw, choose **OpenClaw Restart** on the home screen. It uses the account only after a restart.
   </Step>
 </Steps>
 
-Your Codex subscription is now connected. Your agent will use it for all model calls.
+## What to do next
+
+- [Codex](/docs/agents/codex): start working in Codex
+- [Restart OpenClaw](/docs/agents/openclaw/restart-gateway): needed if you use OpenClaw

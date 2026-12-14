@@ -1,74 +1,55 @@
 ---
-title: Antigravity Quickstart
-description: Create an Antigravity project on XO and start a coding session in your terminal.
+title: Set up Antigravity
+description: Create a Space with Antigravity on XO Cloud and sign in with your Google account.
 icon: Rocket
 ---
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Callout } from "fumadocs-ui/components/callout";
 
-Set up a Google Antigravity agent on XO: create a project from the template, open the browser-based editor, and run `antigravity` to start a session.
+## Before you start
 
-## What You'll Need
+- An [XO account](/docs/cloud/create-account)
+- A Google account. Antigravity does not use API keys
 
-- An [XO account](https://app.xo.builders)
-- A Google account to sign in to Antigravity when you first launch it
-
-## Setup Walkthrough
-
-<div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden' }}>
-  <iframe
-    src="https://www.youtube.com/embed/sWZJWbHKBuQ"
-    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
-    title="Antigravity Setup Walkthrough"
-    frameBorder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowFullScreen
-></iframe>
-</div>
-
-## Deploy Antigravity
+## Create the Space
 
 <Steps>
   <Step>
-    ### Create a New Project
+    ### Choose Antigravity
 
-    Go to [app.xo.builders](https://app.xo.builders) and click **New Project** in the left sidebar.
-
-    On the **Antigravity** template card, click **Create Agent**.
+    Go to [app.xo.builders](https://app.xo.builders) and choose **New Space**, then **Antigravity**.
   </Step>
   <Step>
-    ### Configure Project Details
+    ### Answer the questions
 
-    Enter a unique **Project Name**, then click **Create Project**.
+    Use letters, numbers and hyphens for the name, up to 32 characters. 20 GB of storage is enough to start.
   </Step>
   <Step>
-    ### Wait for Startup
+    ### Wait until it is ready
 
-    Wait until the **Cowork API** status shows **Up**.
+    At the top of your Space, wait for **Ready** and **API: Up**.
 
     <Callout type="info">
-      Don't proceed until the space is fully running.
+      You can't sign in until the Space has finished starting.
     </Callout>
   </Step>
   <Step>
-    ### Open Your Editor
+    ### Connect your Google account
 
-    Open the **Launch** tab. Under **Agent Connections**, click **code-server** to open the browser-based VS Code in a new tab, then click **Yes, I trust the authors**.
+    Open **Setup**, then **Models**, and connect Antigravity. Choose **Open sign-in page**, sign in with Google, then paste the code you receive.
 
-    Full walkthrough: [Access Your Machine via VS Code Server](/docs/cloud/vs-code-server).
+    **You should see:** Connected, next to Antigravity.
   </Step>
   <Step>
-    ### Start a Session
+    ### Start working
 
-    Open a terminal with **Ctrl + `** and run:
-
-    ```bash
-    antigravity
-    ```
-
-    On first launch, sign in with your Google account. Your Antigravity agent is now ready to work on the project.
+    On the home screen, choose **Antigravity**. You can also use **Web VS Code**, **VS Code**, **Cursor** or **Terminal**.
   </Step>
 </Steps>
 
-Your Antigravity agent is now running inside your XO space.
+## What to do next
+
+- [Connect GitHub](/docs/setup/data/github): let your agent read your repositories
+- [Sessions and cost](/docs/space/space-walk/sessions): see what it did and what it used
+- [Share a Space](/docs/cloud/share-project): give someone else access

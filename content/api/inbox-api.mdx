@@ -1,0 +1,53 @@
+---
+title: Inbox
+description: Add items to your Space's inbox, read them and mark them done.
+icon: Archive
+---
+
+Use the inbox to tell yourself about something from a script or an agent, such as a finished build.
+
+## Add an item
+
+<Endpoint method="POST" path="/api/inbox" />
+
+<Fields>
+  <Field name="title" required>Up to 300 characters.</Field>
+  <Field name="body">The details, up to 4,000 characters.</Field>
+  <Field name="project_id">The project it belongs to.</Field>
+  <Field name="url">A web address to open from the item.</Field>
+  <Field name="kind">A short label in lowercase. The default is `note`.</Field>
+  <Field name="source">Where it came from, in lowercase. The default is `api`.</Field>
+</Fields>
+
+```bash title="Request"
+curl -X POST http://localhost:5002/api/inbox \
+  -H 'Content-Type: application/json' \
+  -d '{"title": "Nightly build finished", "project_id": "my-app"}'
+```
+
+The response is the new item, with its `id`.
+
+## Read items
+
+<Endpoint method="GET" path="/api/inbox" />
+
+<Fields>
+  <Field name="status">`open`, `done` or `all`. The default is `open`.</Field>
+  <Field name="limit">How many to return, up to 500. The default is 200.</Field>
+</Fields>
+
+## Change or delete items
+
+An item is `new`, `seen` or `done`.
+
+| Request | What you send |
+|---|---|
+| `PATCH /api/inbox/{item_id}` | `{"status": "done"}` |
+| `PATCH /api/inbox` | `{"ids": ["…"], "status": "done"}`, to change several |
+| `DELETE /api/inbox/{item_id}` | Nothing. The item is removed |
+
+See [Inbox](/docs/space/space-walk/inbox) for how items look in Space.
+
+## What to do next
+
+- [Jobs](/api-reference/jobs-api): run something on a schedule

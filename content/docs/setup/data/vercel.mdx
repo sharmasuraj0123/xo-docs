@@ -1,5 +1,5 @@
 ---
-title: Vercel
+title: Connect Vercel
 description: Connect Vercel so your agent can read deployments and project metadata.
 icon: Vercel
 ---
@@ -7,77 +7,85 @@ icon: Vercel
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Connect a Vercel account to your XO project so your agent can read deployments and project metadata. Vercel uses OAuth — same callback flow as Google Drive and OneDrive.
+Let your agent read your deployments and project details. Your sign-in stays in your Space, not on the XO platform.
 
-## What You'll Need
+## Before you start
 
-- An XO project that has finished provisioning
+- A Space on [XO Cloud](/docs/cloud/launch-first-agent), showing **Ready**
 - A Vercel account with access to the team and projects you want your agent to read
+
+
+Some pictures show an earlier version of XO, so names and colours can differ.
 
 ## Connect Vercel
 
 <Steps>
   <Step>
     ### Open Setup → Data
-    From your project page, open the **Setup** tab and select **Data**.
+    Open your Space. Choose **Setup**, then **Data**.
 
     ![Setup → Data](/images/vercel-01-data.jpeg)
   </Step>
   <Step>
-    ### Select an Authentication Method
-    On the Vercel row, pick how you want to authenticate:
+    ### Choose how to sign in
+    Next to Vercel, choose **Connect**. Then choose one:
 
-    - **OAuth** *(used in this guide)* — click **Open Vercel** and sign in via Vercel's web flow.
-    - **Access Token** — paste a token you create from your [Vercel account settings](https://vercel.com/account/tokens). Use this if you want scoped access or if your space blocks OAuth.
+    - **OAuth**, used in this guide. Choose **Open Vercel** and sign in.
+    - **Token.** Paste a token from your [Vercel settings](https://vercel.com/account/tokens). Choose this to limit what your agent can reach.
 
     ![Select OAuth and click Open Vercel](/images/vercel-02-oauth.webp)
 
     <Callout type="info">
-      The remaining steps follow the **OAuth** flow. If you picked Access Token, paste the token, click Finish, and you're done.
+      With a token, paste it, choose **Connect**, and you are done. The next steps are for OAuth.
     </Callout>
   </Step>
   <Step>
-    ### Sign In with Google
-    Click **Continue with Google** and pick the Google account tied to your Vercel login.
+    ### Sign in to Vercel
+    Sign in the way you normally do. These pictures use Google.
 
     ![Click Continue with Google](/images/vercel-03-continue-google.jpeg)
 
     ![Select your Google account](/images/vercel-04-select-google.jpeg)
   </Step>
   <Step>
-    ### Select Vercel Account or Team
-    Pick the Vercel account or team whose deployments you want your agent to read.
+    ### Choose an account or team
+    Choose the one whose projects your agent should read.
 
     ![Select the Vercel account or team](/images/vercel-05-team.jpeg)
   </Step>
   <Step>
-    ### Allow Authorization
-    Review the requested scopes and click **Allow** to grant XO access.
+    ### Allow access
+    Check what XO can read, then choose **Allow**.
 
     ![Click Allow](/images/vercel-06-allow.jpeg)
   </Step>
   <Step>
-    ### Paste the Callback URL
-    After authorizing, Vercel redirects to a `127.0.0.1/callback?...&code=...` URL. Your browser will show **"This site can't be reached"** — that's expected. The URL itself contains the auth code.
-
-    Copy the **full URL** from your browser's address bar.
+    ### Copy the address
+    Your browser now says **This site can't be reached**. That is expected, because the address holds your sign-in code. Copy the **full address** from the address bar.
 
     ![Copy the callback URL from the address bar](/images/gdrive-08-copy-url.png)
-
-    Switch back to the XO tab, click the **Callback URL** field, and paste with `Cmd + V` (or `Ctrl + V` on Windows/Linux).
-
-    ![Click the Callback URL field](/images/vercel-07-callback-field.jpeg)
+  </Step>
+  <Step>
+    ### Paste it in XO
+    Go back to the XO tab and paste the address under **Callback URL**.
 
     ![Paste the callback URL](/images/vercel-08-paste.jpeg)
 
-    <Callout type="info">
-      Don't worry about the connection error — XO doesn't run a local callback server. The auth code lives in the URL, not on the page.
-    </Callout>
-
-    Click **Finish**.
+    Choose **Finish**.
 
     ![Click Finish](/images/vercel-09-finish.jpeg)
   </Step>
 </Steps>
 
-Your Vercel account is now connected. Your agent can read deployments and project metadata on subsequent runs.
+**You should see:** your Vercel account in **Data**.
+
+<Callout type="warn">
+  Don't share that address with anyone. It works like a password until you use it.
+</Callout>
+
+On your own machine, connect it in Space instead: open **Setup**, then **Connectors**. See [Connectors](/docs/space/space-walk/connectors).
+
+## What to do next
+
+- [Connect GitHub](/docs/setup/data/github): let your agent read your repositories
+- [What is Launchpad](/docs/launchpad): put an app online with XO

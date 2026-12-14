@@ -1,34 +1,28 @@
 ---
 title: Connect Slack
-description: Create a Slack app and connect it to your OpenClaw agent in under 5 minutes.
+description: Create a Slack app and connect it to OpenClaw or Hermes.
 icon: Slack
 ---
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Callout } from "fumadocs-ui/components/callout";
-import { VideoEmbed } from "@/components/video-embed";
 
-<VideoEmbed
-	id="8c863cba03614c628f6f018fe9600e84"
-	title="OpenClaw Slack Integration"
-/>
+## Before you start
 
-## What You'll Need
+- A Space with [OpenClaw](/docs/agents/openclaw) or [Hermes](/docs/agents/hermes)
+- Permission to add apps to your Slack workspace
 
-- A [deployed OpenClaw agent](/docs/agents/openclaw)
-- Admin access to the Slack space you want to connect
-
-## Create the Slack App
+## Create the Slack app
 
 <Steps>
   <Step>
-    ### Create from Manifest
+    ### Create it from a manifest
 
-    Go to [api.slack.com/apps](https://api.slack.com/apps) and click **Create New App**. Choose **From a manifest**, then select your target space.
+    Go to [api.slack.com/apps](https://api.slack.com/apps) and choose **Create New App**. Choose **From a manifest**, then your workspace.
 
     ![Create New App](/images/create-app.png)
 
-    Paste the following manifest:
+    Paste this manifest. If you use Hermes, change the name and the command to suit it.
 
     ```json
     {
@@ -101,64 +95,73 @@ import { VideoEmbed } from "@/components/video-embed";
 
     ![App manifest](/images/manifest.png)
 
-    Click **Next**, then **Create**. Slack validates the manifest and creates the app.
+    Choose **Next**, then **Create**.
 
   </Step>
   <Step>
-    ### Install to Your Space
+    ### Install it and copy the bot token
 
-    In the left sidebar, go to **OAuth & Permissions**. Click **Install to \<your space\>**.
+    In the sidebar, go to **OAuth & Permissions** and choose **Install to**, followed by your workspace's name.
 
-    ![Install to space](/images/install-to-openclaw.png)
+    ![Install to your workspace](/images/install-to-openclaw.png)
 
-    Approve the permissions.
+    Allow the permissions.
 
-    ![Approve permissions](/images/allow-install.png)
+    ![Allow the permissions](/images/allow-install.png)
 
-    Copy the **Bot User OAuth Token** — it starts with `xoxb-`.
-
-    ![Bot User OAuth Token](/images/oauthtoken.png)
+    Copy the **Bot User OAuth Token**. It starts with `xoxb-`.
 
   </Step>
   <Step>
-    ### Generate the App-Level Token
+    ### Create the app token
 
-    In the left sidebar, go to **Basic Information**. Scroll to **App-Level Tokens** and click **Generate Token and Scopes**.
+    In the sidebar, go to **Basic Information**. Under **App-Level Tokens**, choose **Generate Token and Scopes**. Enter any name and add the scope `connections:write`.
 
-    | Field | Value |
-    |-------|-------|
-    | **Token Name** | `openclaw-socket-token` (or any name) |
-    | **Scope** | `connections:write` |
+    ![Choose the connections:write scope](/images/select-connectionswrite.png)
 
-    ![Select connections:write scope](/images/select-connectionswrite.png)
-
-    Click **Generate** and copy the **App-Level Token** — it starts with `xapp-`.
-
-    ![App-level token](/images/app-token.png)
-
-  </Step>
-  <Step>
-    ### Connect in OpenClaw
-
-    [Open your space IDE](/docs/getting-started/manage-space#opening-your-ide) (Launch → Agent Connections → code-server), [open a terminal](/docs/getting-started/vs-code-server#open-a-terminal), and run:
-
-    ```bash
-    openclaw config
-    ```
-
-    Select the **Slack** channel and enter your tokens when prompted:
-
-    | Prompt | Token |
-    |--------|-------|
-    | **Bot Token** | `xoxb-...` |
-    | **App-Level Token** | `xapp-...` |
-
-    ![OpenClaw config terminal](/images/terminal.png)
+    Choose **Generate** and copy the token. It starts with `xapp-`.
 
   </Step>
 </Steps>
 
-<Callout type="info">
-	Want OpenClaw to respond to anyone who DMs the bot? Set
-	`channels.slack.dmPolicy` to `"open"` in your `openclaw.json` config.
+<Callout type="warn">
+  Anyone with these tokens can use your bot. Don't share them or show them in a screenshot.
 </Callout>
+
+## Add it to your Space
+
+<Steps>
+  <Step>
+    ### Save both tokens
+
+    Open your Space in [XO](https://app.xo.builders). Go to **Setup**, then **Channels**, choose **Slack**, paste both tokens and save.
+
+  </Step>
+  <Step>
+    ### Restart the agent
+
+    On the home screen, choose **OpenClaw Restart** or **Hermes Restart**. The change works only after that.
+
+  </Step>
+  <Step>
+    ### Send a test message
+
+    In Slack, send your bot a direct message. **You should see:** a reply from your agent.
+
+  </Step>
+</Steps>
+
+## If it does not reply
+
+- Check that you pasted the bot token and the app token in the right fields.
+- Check that you restarted the agent after saving.
+- In a channel, add the bot to the channel first, then mention it.
+
+<Callout type="info">
+  To let anyone in the workspace message OpenClaw directly, set `channels.slack.dmPolicy` to `"open"` in `openclaw.json`, then restart OpenClaw.
+</Callout>
+
+## What to do next
+
+- [Channels](/docs/setup/channels): add Telegram too
+- [OpenClaw problems](/docs/troubleshooting/agents/openclaw): if it still does not reply

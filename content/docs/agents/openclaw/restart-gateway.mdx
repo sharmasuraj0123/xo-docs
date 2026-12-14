@@ -1,70 +1,20 @@
 ---
-title: Restart the Gateway
-description: Restart the OpenClaw gateway using the dashboard button or the terminal.
+title: Restart OpenClaw
+description: Restart OpenClaw from the home screen of your Space after you change a model or a channel, or when it stops answering.
 icon: RotateCcw
 ---
 
-import { Callout } from 'fumadocs-ui/components/callout';
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+Restart OpenClaw after you change its model or a channel, or when it stops answering.
 
-Two ways to restart your OpenClaw gateway — the dashboard button (fastest) or the terminal command (gives you logs).
+1. Open your Space in [XO](https://app.xo.builders). If it says **Stopped**, choose **Start** first.
+2. On the home screen, choose **OpenClaw Restart**.
+3. Wait for **OpenClaw gateway restarted**. Give it a minute before you open the gateway again.
 
-<Tabs items={['Dashboard Button', 'Terminal Command']}>
-  <Tab value="Dashboard Button">
-    ## Restart from Dashboard
+Only the owner of the Space can restart it.
 
-    1. Open your project on [app.xo.builders](https://app.xo.builders) and select your agent from the sidebar.
+If OpenClaw still does not answer, restart the whole Space: choose **Stop**, then **Start**.
 
-    ![Select your agent](/images/cfg-02-select-agent.jpeg)
+## What to do next
 
-    2. Open the **Launch** tab.
-
-    ![Open the Launch tab](/images/claude-code-setup-08-launch.jpeg)
-
-    3. Click **OpenClaw Restart**.
-
-    ![Click OpenClaw Restart](/images/cfg-09-restart-click.jpeg)
-
-    4. Wait for the **OpenClaw gateway restarted** confirmation.
-
-    ![Gateway restart confirmed](/images/cfg-10-restart-confirmed.jpeg)
-
-    The gateway is now restarting. Wait a minute before opening the gateway again.
-  </Tab>
-
-  <Tab value="Terminal Command">
-    ## Restart from Terminal
-
-    1. Open the **Launch** tab on your project.
-
-    ![Open the Launch tab](/images/claude-code-setup-08-launch.jpeg)
-
-    2. Under **Agent Connections**, click **code-server** to open the browser-based VS Code.
-
-    ![Click code-server](/images/cfg-07-codeserver.jpeg)
-
-    3. Open the terminal with `Ctrl + backtick`
-
-    ![Open terminal](/images/restart-open-terminal.jpeg)
-
-    4. Run the restart command:
-
-    ```bash
-    ./xo-cowork-api/openclaw.sh restart
-    ```
-
-    ![Run restart command](/images/restart-run-command.jpeg)
-
-    5. Check the output for any errors
-
-    ![Gateway output](/images/restart-gateway-output.jpeg)
-
-    6. Check `openclaw-gateway.log` for detailed logs if needed
-
-    ![Gateway log file](/images/restart-gateway-log.jpeg)
-
-    <Callout type="info">
-      The terminal method is better for debugging — you can see errors in real time and check log files.
-    </Callout>
-  </Tab>
-</Tabs>
+- [OpenClaw problems](/docs/troubleshooting/agents/openclaw): if it still does not answer
+- [Change the model](/docs/agents/openclaw/models): use another model

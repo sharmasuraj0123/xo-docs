@@ -1,119 +1,57 @@
 ---
-title: XO Cowork Quickstart
-description: Deploy your XO Coworker space on XO in under 10 minutes.
+title: Set up XO Cowork
+description: Create a Space where Claude Code, Codex and Antigravity work side by side.
 icon: Rocket
 ---
 
-import { VideoEmbed } from '@/components/video-embed';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
 
-XO Cowork is the chat-first AI agent space on XO. Create a project, configure your agent through the in-space onboarding wizard, and start chatting with per-project memory — no infrastructure to manage.
+<Callout type="info">
+  XO marks this one as experimental, so it may change often.
+</Callout>
 
-## Setup Walkthrough
+## Before you start
 
-<VideoEmbed id="772e6a1e0d144f6cbde09c16f63cc2ec" title="XO Cowork Setup on XO Builders" />
+- An [XO account](/docs/cloud/create-account)
+- An account for each agent you want: Claude, ChatGPT or Google
 
-## What You'll Need
-
-- An [XO account](https://app.xo.builders)
-- *(Preferred)* a **model provider** — an Anthropic API key (recommended), an OpenAI API key, or an OpenRouter key
-- *(Preferred)* a **channel** — Discord, Telegram (from [@BotFather](https://t.me/botfather)), or Slack
-
-Both are optional at project creation — you can add them later in the in-space onboarding or from **Settings**.
-
-## Deploy XO Cowork
+## Create the Space
 
 <Steps>
   <Step>
-    ### Create a New Project
-    Go to [app.xo.builders](https://app.xo.builders).
+    ### Choose XO Cowork
 
-    ![XO Builders dashboard](/images/xo-cowork-setup-01-new-project.jpeg)
-
-    Click **New Project** in the left sidebar. On the **XO Cowork** template card, click **Create Agent**.
-
-    ![Select the XO Cowork template](/images/xo-cowork-setup-02-template.jpeg)
+    Go to [app.xo.builders](https://app.xo.builders) and choose **New Space**, then **XO Cowork**.
   </Step>
   <Step>
-    ### Configure Project Details
-    Fill in the project creation form:
+    ### Answer the questions
 
-    | Field | Value |
+    | Question | Answer |
     |---|---|
-    | **Project Name** | A unique name — e.g. `xo` |
-    | **AI Provider** | *(Optional)* Anthropic, OpenAI, or OpenRouter |
-    | **Notification Channel** | *(Optional)* Telegram, WhatsApp, or Slack |
-    | **Volume Size** | Default 2 GB is fine for most setups |
-
-    All fields except Project Name are optional — you can configure them later in the in-space onboarding.
-
-    ![XO Cowork creation form](/images/xo-cowork-setup-03-form.jpeg)
-
-    Click **Create Project**.
+    | Name | Letters, numbers and hyphens, up to 32 characters, such as `my-team` |
+    | Agents | One or more of Claude Code, Codex and Antigravity |
+    | Storage | 20 GB is enough to start. You can choose up to 100 GB |
   </Step>
   <Step>
-    ### Wait for Startup
-    Your space takes about **5–6 minutes** to provision.
+    ### Wait until it is ready
 
-    <Callout type="info">
-      When provisioning completes, a new browser tab opens at `xo-cowork--<project>--<user>.space.helloxo.nl/onboard` with the in-space setup wizard.
-    </Callout>
+    At the top of your Space, wait for **Ready** and **API: Up**.
   </Step>
   <Step>
-    ### Name Your Space
-    In the **XO-Coworker Setup** wizard (step 1 of 5), enter the name that will appear throughout your space — this is what your agent will use.
+    ### Connect each account
 
-    ![Wizard step 1 — name your space](/images/xo-cowork-setup-04-company.jpeg)
-
-    Click **Continue**.
+    Open **Setup**, then **Models**, and connect the account each agent needs. See [Connect Claude](/docs/setup/models/oauth/claude) and [Connect ChatGPT](/docs/setup/models/oauth/codex).
   </Step>
   <Step>
-    ### Add an AI Model
-    Select a provider and paste your API key. **Anthropic** is recommended.
+    ### Open Cowork
 
-    ![Wizard step 2 — add an AI model](/images/xo-cowork-setup-05-ai-model.jpeg)
-
-    Click **Save Key**, then **Continue** (or **Skip for now**).
-  </Step>
-  <Step>
-    ### Connect Channels
-    Connect your assistant to **Discord**, **Telegram**, or **Slack** so messages flow to the apps your team already uses.
-
-    ![Wizard step 3 — connect channels](/images/xo-cowork-setup-06-channels.jpeg)
-
-    <Callout type="info">
-      After saving a channel, restart the Gateway from **Settings → Channels** to apply the changes.
-    </Callout>
-
-    Click **Continue** (or **Skip for now**).
-  </Step>
-  <Step>
-    ### Shape Your Agent
-    Four markdown files define your agent's identity, voice, space rules, and what it knows about you — **Agents**, **Soul**, **Identity**, and **User**. Tweak them now or leave the defaults; you can revisit them anytime.
-
-    ![Wizard step 4 — shape your agent](/images/xo-cowork-setup-07-shape-agent.jpeg)
-
-    Click **Continue** (or **Skip for now**).
-  </Step>
-  <Step>
-    ### Create Your First Project
-    Name your first project — e.g. `Helix`. This scaffolds a project folder with starter markdown files (`AGENTS.md`, `CLAUDE.md`, `OBJECTIVES.md`, `PLAN.md`, `PROGRESS.md`, `PROJECT.md`).
-
-    ![Wizard step 5 — create your first project](/images/xo-cowork-setup-08-first-project.jpeg)
-
-    Click **Create Project**.
-  </Step>
-  <Step>
-    ### Start Working
-    Your project opens with the file tree on the left and a chat panel on the right. Describe what you want to work on and the agent uses your project context to help.
-
-    ![XO Coworker project view](/images/xo-cowork-setup-09-project-view.jpeg)
-
-    Your agent is live. You can also reach it from any connected channel (Telegram, Discord, Slack).
+    On the home screen, choose **Cowork**.
   </Step>
 </Steps>
 
-## Next Steps
+## What to do next
 
-Add more projects from the **Projects** sidebar, customize the agent's `AGENTS.md` / Soul / Identity / User files, or hop into the [XO Cowork API](/api-reference/overview) reference to drive the space programmatically.
+- [Connect GitHub](/docs/setup/data/github): let your agent read your repositories
+- [Sessions and cost](/docs/space/space-walk/sessions): see what it did and what it used
+- [Share a Space](/docs/cloud/share-project): give someone else access

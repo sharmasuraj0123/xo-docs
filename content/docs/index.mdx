@@ -1,136 +1,34 @@
 ---
-title: XO Space
-description: The home for your AI Agent Team.
+title: Get XO running
+description: Run Space on your machine or on XO Cloud, or put an app live on Launchpad. Choose what you want to do and follow the steps.
 icon: BookOpen
 ---
 
-import { Cards, Card } from "@/components/card";
-import { Accordions, Accordion } from "fumadocs-ui/components/accordion";
+<div className="not-prose mb-8 max-w-3xl">
+  <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Get XO running</h1>
+  <div className="mt-3 text-lg leading-relaxed text-fd-muted-foreground">
 
-{/* ── What is XO ───────────────────────────────────────────────────── */}
+Run coding agents in a Space, on your own machine or on XO Cloud, and put the apps you build live with Launchpad. Choose what you want to do and follow the steps here.
 
-<WhatIsXO />
+</div>
+</div>
 
-{/* ── Agents ───────────────────────────────────────────────────────── */}
+<Quickstart />
 
-## Choose an Agent
+## Browse the docs
 
-<Cards>
-	<Card
-		icon={<BrandIcon name="openclaw" size={24} />}
-		title="OpenClaw"
-		description="AI agent gateway with Telegram, WhatsApp, and Slack support. Built-in skills and integrations."
-		href="/docs/agents/openclaw"
-	/>
-	<Card
-		icon={<BrandIcon name="claude-code" size={24} />}
-		title="Claude Code"
-		description="AI-assisted software development, running in your secure XO environment."
-		href="/docs/agents/claude-code"
-	/>
-	<Card
-		icon={<BrandIcon name="hermes" size={24} />}
-		title="Hermes"
-		description="Messaging agent with Telegram, WhatsApp, and Slack support."
-		href="/docs/agents/hermes"
-	/>
-	<Card
-		icon={<BrandIcon name="antigravity" size={24} />}
-		title="Antigravity"
-		description="Google's agent-first coding platform, running in a secure XO space."
-		href="/docs/agents/antigravity"
-	/>
-</Cards>
+<DocsList>
+  <DocsRow title="Space" href="/docs/space">Install it on your machine, and see what your agents did</DocsRow>
+  <DocsRow title="XO Cloud" href="/docs/cloud">Create, manage and share a Space that XO hosts</DocsRow>
+  <DocsRow title="Agents" href="/docs/agents">Set up Claude Code, Codex, OpenClaw, Hermes, Antigravity or XO Cowork</DocsRow>
+  <DocsRow title="Models, data and channels" href="/docs/setup">Connect accounts, keys, files and chat apps</DocsRow>
+  <DocsRow title="Launchpad" href="/docs/launchpad">Put your apps online, or create an Agents Hub</DocsRow>
+  <DocsRow title="Space API" href="/api-reference">Use your agents and projects from your own code</DocsRow>
+  <DocsRow title="Troubleshooting" href="/docs/troubleshooting">Find the message you see, and fix it</DocsRow>
+</DocsList>
 
-{/* ── Explore ──────────────────────────────────────────────────────── */}
+## Is XO free?
 
-## What do you want to do?
+Space is open source and free on your own machine. XO Cloud needs a plan.
 
-<Cards>
-	<Card
-		icon={<span className="icon-[ph--desktop-fill] size-6" />}
-		title="XO Space (Local OSS)"
-		description="Install Space engine locally via curl command to run & observe local agents."
-		href="/docs/space"
-	/>
-	<Card
-		icon={<span className="icon-[ph--cloud-fill] size-6" />}
-		title="XO Space (Managed Cloud)"
-		description="Launch a managed cloud Space on app.xo.builders with instant browser IDE."
-		href="/docs/cloud"
-	/>
-	<Card
-		icon={<span className="icon-[ph--map-trifold-fill] size-6" />}
-		title="Space UI"
-		description="Interactive tour of /space/ on localhost:5002: Files, Tree lens, Orbiting todos, and Timeline."
-		href="/docs/space/space-walk"
-	/>
-	<Card
-		icon={<span className="icon-[ph--activity-fill] size-6" />}
-		title="Agent Observability"
-		description="Watch agent execution live, stream session traces, and monitor cowork-api events."
-		href="/docs/space/observability"
-	/>
-	<Card
-		icon={<span className="icon-[ph--book-open-fill] size-6" />}
-		title="Platform glossary"
-		description="Space = Environment, runtime decoupling, cowork-api, and universal terms."
-		href="/docs/glossary"
-	/>
-	<Card
-		icon={<span className="icon-[mingcute--telescope-fill] size-6" />}
-		title="Read the research"
-		description="Explore the Future of Work thesis, quirq, experiments, and perspectives."
-		href="/research"
-	/>
-	<Card
-		icon={<span className="icon-[ph--robot-fill] size-6" />}
-		title="Agent guides"
-		description="Setup guides for OpenClaw, Claude Code, Hermes, and Antigravity."
-		href="/docs/agents"
-	/>
-	<Card
-		icon={<span className="icon-[ph--code-fill] size-6" />}
-		title="Build an integration"
-		description="Connect through the Space API or give supported AI clients access through the XO MCP Server."
-		href="/api-reference"
-	/>
-	<Card
-		icon={<span className="icon-[ph--gear-fill] size-6" />}
-		title="Configure a space"
-		description="Connect compatible models, data sources, and messaging channels after provisioning."
-		href="/docs/setup"
-	/>
-	<Card
-		icon={<span className="icon-[ph--wrench-fill] size-6" />}
-		title="Fix a problem"
-		description="Diagnose space and agent issues with focused troubleshooting guides."
-		href="/docs/troubleshooting"
-	/>
-</Cards>
-
-{/* ── Quick Answers ────────────────────────────────────────────────── */}
-
-## Quick Answers
-
-<Accordions>
-	<Accordion title="Is XO Space free?">
-		Yes! **XO Space** is open-source. You can run Space locally on your machine for free with a single `curl` command to observe and measure your local agents.
-		
-		If you prefer a managed environment, **XO Cloud** on [app.xo.builders](https://app.xo.builders) provides pre-provisioned cloud infrastructure (includes a 30-day trial). You bring your own model key in both cases.
-	</Accordion>
-	<Accordion title="Do I need my own model key?">
-		You bring your own model: use an API key from Anthropic, OpenAI, or
-		OpenRouter, or connect via OAuth with your existing Claude or ChatGPT
-		subscription. XO does not sell model credits.
-	</Accordion>
-	<Accordion title="What is the relationship between XO Space and XO Cloud?">
-		**XO Space** is the core open-source engine (`cowork-api`) for agent execution and observability. **XO Cloud** is simply a managed way to launch Space on remote infrastructure. Anything you can do on XO Cloud can also be done locally with XO Space.
-	</Accordion>
-	<Accordion title="How do I observe local agents?">
-		Install Space locally using `curl -fsSL quirq.ai/install | sh` (or add it as an agent skill). Launch the local UI on `localhost:5002` to watch live agent sessions, inspect tool execution, and track performance metrics.
-	</Accordion>
-	<Accordion title="Is my data secure?">
-		On **Local Space**, work and telemetry stay 100% on your machine. On **Cloud Space**, credentials live in isolated cloud containers under your control. See the [Glossary](/docs/glossary) for details.
-	</Accordion>
-</Accordions>
+Stuck? Look up the message in [Troubleshooting](/docs/troubleshooting), check a term in the [Glossary](/docs/glossary), or choose **Ask AI** at the top.

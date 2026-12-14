@@ -1,22 +1,54 @@
 ---
 title: Hermes
-description: Deploy and manage your Hermes messaging agent on XO.
+description: An agent for tasks and notifications in Telegram or Slack, with its own dashboard.
 icon: Hermes
 ---
 
-import { Cards, Card } from "@/components/card";
+import { Step, Steps } from "fumadocs-ui/components/steps";
 
-Hermes is a messaging agent that runs in your XO Space. Connect it to Telegram (and optionally WhatsApp or Slack) with an Anthropic or OpenAI API key, and your agent is live — handling conversations from a single dashboard.
+<Facts>
+  <Fact label="Runs on">XO Cloud or your machine</Fact>
+  <Fact label="You work in">Telegram or Slack, and a dashboard</Fact>
+  <Fact label="Sign in with">Anthropic, OpenAI or OpenRouter key</Fact>
+</Facts>
 
----
+## Set it up on XO Cloud
 
-## Get Hermes Running
+<Steps>
+<Step>
 
-<Cards>
-	<Card
-		icon={<span className="icon-[ph--rocket] size-4.5 text-green-400" />}
-		title="Setup"
-		description="Create a Hermes project on XO and open the dashboard."
-		href="/docs/agents/hermes/setup"
-	/>
-</Cards>
+### Create the Space
+
+In [XO](https://app.xo.builders), choose **New Space**, then **Hermes Agent**. Name it and keep 20 GB of storage. Add a model key and a Telegram or Slack channel now, or add them later in **Setup**.
+
+</Step>
+<Step>
+
+### Open the dashboard
+
+When the Space is ready, choose **Hermes Dashboard** on the home screen. Sign in with the name of your Space as both the username and the password.
+
+</Step>
+<Step>
+
+### Send it a message
+
+Write to it in Telegram or Slack, and follow the conversation in the dashboard.
+
+</Step>
+</Steps>
+
+For each step in detail, see [Set up Hermes](/docs/agents/hermes/setup).
+
+The video shows the same steps in an earlier version of XO, so some names and screens differ.
+
+<VideoEmbed id="6d54e38381054f54bd1bf589a831ad38" title="Set up Hermes on XO" />
+
+## Change its model or channel
+
+Add a key in [Models](/docs/setup/models), or a channel in [Channels](/docs/setup/channels). Then choose **Hermes Restart** on the home screen. The change works only after a restart.
+
+## What to do next
+
+- [Channels](/docs/setup/channels): talk to it from Telegram or Slack
+- [Connect your data](/docs/setup/data): let it read your files and repositories

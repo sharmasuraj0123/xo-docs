@@ -1,106 +1,57 @@
 ---
-title: Access Your Machine via VS Code Server
-description: Open a browser-based VS Code IDE and start running commands in your space.
+title: Use VS Code in your browser
+description: Open the full editor in your Space and run commands. Nothing to install.
 icon: Monitor
 ---
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Code-Server gives you a full VS Code experience in your browser — no local installation required. This guide walks you through first-time setup, including trusting the space and opening a terminal.
-
-## What You'll Need
-
-- An [XO account](/docs/getting-started/create-account) with an active space
-- A space machine in the **running** state (see [Manage Your Machine](/docs/getting-started/manage-space))
-
-## Launch Code-Server
+## Open the editor
 
 <Steps>
   <Step>
-    ### Open the Launch Tab
+    ### Choose Web VS Code
 
-    From your project page, open the **Launch** tab in the top sub-navigation.
-
-    ![Open the Launch tab](/images/cfg-launch-tab.jpeg)
+    Open your Space in [XO](https://app.xo.builders). If it says **Stopped**, choose **Start** and wait for **Ready**. Then choose **Web VS Code** on the home screen.
   </Step>
   <Step>
-    ### Click code-server
+    ### Trust the files
 
-    Under **Agent Connections**, click **code-server**. A new browser tab opens with the editor.
+    The first time, the editor asks if you trust the files. Check the box, then choose **Yes, I trust the authors**.
 
-    ![Click code-server](/images/cfg-07-codeserver.jpeg)
+    ![Check the box to trust the files](/images/core-platform-setup/vs-code-server-4.jpeg)
+
+    ![Choose Yes, I trust the authors](/images/core-platform-setup/vs-code-server-5.jpeg)
   </Step>
   <Step>
-    ### First-Time Setup
+    ### Close the welcome page
 
-    On first launch, VS Code shows a welcome screen. This is normal.
+    Choose **Mark Done**. Your files are on the left.
 
-    ![VS Code welcome screen](/images/core-platform-setup/vs-code-server-3.jpeg)
-  </Step>
-  <Step>
-    ### Trust the Space
-
-    A dialog asks if you trust the files in this folder. Check **Trust the authors of all files in the parent folder 'home'**.
-
-    ![Check trust checkbox](/images/core-platform-setup/vs-code-server-4.jpeg)
-  </Step>
-  <Step>
-    ### Confirm Trust
-
-    Click **Yes, I trust the authors** to proceed.
-
-    ![Click Yes, I trust the authors](/images/core-platform-setup/vs-code-server-5.jpeg)
-  </Step>
-  <Step>
-    ### Dismiss the Welcome Tab
-
-    Click **Mark Done** to close the welcome walkthrough. You're now in the editor.
-
-    ![Click Mark Done](/images/core-platform-setup/vs-code-server-6.jpeg)
+    ![Choose Mark Done](/images/core-platform-setup/vs-code-server-6.jpeg)
   </Step>
 </Steps>
 
-## Open a Terminal
+## Open a terminal
 
-You need a terminal to run space commands like `openclaw config`, `openclaw start`, and others.
+Press `Ctrl` and the backtick key. The terminal opens at the bottom, in your Space's home folder.
 
-<Steps>
-  <Step>
-    ### Keyboard Shortcut (Fastest)
+![The terminal opens at the bottom](/images/core-platform-setup/vs-code-server-7.jpeg)
 
-    Press **Ctrl + `** (backtick) to toggle the integrated terminal panel.
+You can also use the menu. Choose the three lines at the top left, then **Terminal**, then **New Terminal**.
 
-    ![Terminal opened via keyboard shortcut](/images/core-platform-setup/vs-code-server-7.jpeg)
-  </Step>
-</Steps>
-
-**Alternatively**, use the menu:
-
-<Steps>
-  <Step>
-    ### Open the Application Menu
-
-    Click the hamburger menu icon (three horizontal lines) in the top-left corner.
-
-    ![Click Application Menu](/images/core-platform-setup/vs-code-server-8.jpeg)
-  </Step>
-  <Step>
-    ### Select New Terminal
-
-    Navigate to **Terminal** and click **New Terminal**.
-
-    ![Click New Terminal](/images/core-platform-setup/vs-code-server-9.jpeg)
-  </Step>
-  <Step>
-    ### Start Typing Commands
-
-    The terminal panel appears at the bottom. Click inside it and start running commands.
-
-    ![Terminal ready for input](/images/core-platform-setup/vs-code-server-10.jpeg)
-  </Step>
-</Steps>
+![Choose Terminal, then New Terminal](/images/core-platform-setup/vs-code-server-9.jpeg)
 
 <Callout type="info">
-  The terminal opens in your space's home directory by default. All your project files and configs live here.
+  Only need a command line? Choose **Terminal** on the home screen of your Space instead.
 </Callout>
+
+## Use your own editor
+
+To work in VS Code or Cursor on your computer, choose **VS Code** or **Cursor** on the home screen. The editor opens and connects to your Space.
+
+## What to do next
+
+- [Set up Claude Code](/docs/agents/claude-code/setup): start Claude Code in the terminal
+- [Change the model](/docs/agents/openclaw/models): change OpenClaw's model in the terminal

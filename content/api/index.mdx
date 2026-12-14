@@ -1,180 +1,97 @@
 ---
 title: Space API
-description: Build frontends and AI agents on top of the in-space control plane.
-icon: Network
+description: Send messages to your agents, read their sessions and costs, and manage projects from your own code.
+icon: Code
 ---
 
-import { Cards, Card } from "@/components/card";
+import { Step, Steps } from "fumadocs-ui/components/steps";
 
-The **Space API** (`cowork-api`) is the FastAPI control plane and agent observability daemon that runs **inside** every XO Space—both in the open-source [XO Space](https://github.com/quirq-ai/xo-space) local runtime and in every hosted container on [app.xo.builders](https://app.xo.builders). It brokers chat to agent runtimes (Claude Code, Codex, OpenClaw), owns the `~/xo-projects/` tree, streams live session telemetry, manages secrets, and proxies connector OAuth flows.
+<Facts>
+  <Fact label="Address">http://localhost:5002</Fact>
+  <Fact label="Sign-in">None on your own machine</Fact>
+  <Fact label="Format">JSON. Chat replies arrive live</Fact>
+</Facts>
 
-This section is a developer-facing integration guide for the stable client
-surface. The running service also mounts agent-specific, internal, legacy, and
-administrative routes, so its raw OpenAPI operation count varies by space.
+## Make your first request
 
-<Cards>
-  <Card
-    icon={<span className="icon-[ph--lightning] size-4.5 text-green-400" />}
-    title="Quickstart"
-    description="Verify the API, discover the space, and stream a first chat turn."
-    href="/api-reference/quickstart"
-  />
-  <Card
-    icon={<span className="icon-[ph--terminal-window] size-4.5 text-green-400" />}
-    title="Interactive API Reference"
-    description="Choose a space, inspect a curated OpenAPI contract, and try read-only requests."
-    href="/api-reference/reference"
-  />
-  <Card
-    icon={<span className="icon-[ph--info] size-4.5 text-green-400" />}
-    title="Architecture and Conventions"
-    description="Base URL, auth model, common patterns, error envelope."
-    href="/api-reference/overview"
-  />
-  <Card
-    icon={<span className="icon-[ph--shield-check] size-4.5 text-green-400" />}
-    title="Auth API"
-    description="Clerk poll-token sign-in, Claude CLI OAuth, Codex device-auth."
-    href="/api-reference/auth-api"
-  />
-  <Card
-    icon={<span className="icon-[ph--chat-circle] size-4.5 text-green-400" />}
-    title="Chat API"
-    description="Prompt, SSE stream, abort. The two-call turn flow."
-    href="/api-reference/chat-api"
-  />
-  <Card
-    icon={<span className="icon-[ph--folder] size-4.5 text-green-400" />}
-    title="Files API"
-    description="Upload, list, read, save, mkdir with project scaffolding."
-    href="/api-reference/files-api"
-  />
-  <Card
-    icon={<span className="icon-[ph--list-bullets] size-4.5 text-green-400" />}
-    title="Sessions API"
-    description="List sessions, search, fetch messages, update working directory."
-    href="/api-reference/sessions-api"
-  />
-  <Card
-    icon={<span className="icon-[ph--key] size-4.5 text-green-400" />}
-    title="Secrets API"
-    description="Read and write the active agent's `.env` file."
-    href="/api-reference/secrets-api"
-  />
-  <Card
-    icon={<span className="icon-[ph--robot] size-4.5 text-green-400" />}
-    title="Agents API"
-    description="CRUD over the OpenClaw agent registry."
-    href="/api-reference/agents-api"
-  />
-  <Card
-    icon={<span className="icon-[ph--gear] size-4.5 text-green-400" />}
-    title="Config API"
-    description="Space paths, models, providers, onboarding state."
-    href="/api-reference/config-api"
-  />
-  <Card
-    icon={<span className="icon-[ph--plug] size-4.5 text-green-400" />}
-    title="Connectors API"
-    description="Drive, OneDrive, GitHub, Vercel, Manus OAuth flows."
-    href="/api-reference/connectors-api"
-  />
-  <Card
-    icon={<span className="icon-[ph--chart-bar] size-4.5 text-green-400" />}
-    title="Usage API"
-    description="Unified token, cost, and tool telemetry across runtimes."
-    href="/api-reference/usage-api"
-  />
-  <Card
-    icon={<span className="icon-[ph--code] size-4.5 text-green-400" />}
-    title="Frontend Integration"
-    description="End-to-end TypeScript examples for building a chat UI."
-    href="/api-reference/frontend-integration"
-  />
-</Cards>
+You need a [running Space](/docs/space/install-space). The first two requests only read, so they are safe to try.
 
-## Where this fits
+<Steps>
+<Step>
 
-```
-┌──────────────────────────┐    HTTP + SSE     ┌──────────────────────────┐
-│   Your frontend          │  (loopback by     │        Space API         │
-│   (web, Tauri, mobile,   │   default)        │      FastAPI :5002       │
-│    AI agent)             │ ────────────────► │                          │
-│                          │                   │   /api/chat/*            │
-│                          │                   │   /api/sessions/*        │
-│                          │                   │   /api/files/*           │
-│                          │                   │   /api/secrets/*         │
-│                          │                   │   /api/agents/*          │
-│                          │                   │   /api/config/*          │
-│                          │                   │   /api/connectors/*      │
-│                          │                   │   /api/usage             │
-│                          │                   │   /xo-auth/*             │
-└──────────────────────────┘                   └────────────┬─────────────┘
-                                                            │
-                          ┌── routes by agent_name ─────────┴────────┐
-                          ▼                  ▼                       ▼
-                ┌──────────────────┐ ┌──────────────────┐  ┌──────────────────┐
-                │  Claude Code     │ │  Codex CLI       │  │  OpenClaw        │
-                │  subprocess      │ │  subprocess      │  │  HTTP gateway    │
-                └──────────────────┘ └──────────────────┘  └──────────────────┘
-                                                                     │
-                                                                     ▼ Bearer
-                                                          ┌──────────────────────┐
-                                                          │   xo-swarm-api       │
-                                                          │  /chat/add_message   │
-                                                          │  /usage/report       │
-                                                          │  /get-user-id        │
-                                                          └──────────────────────┘
+### Check that Space answers
+
+```bash
+curl http://localhost:5002/
 ```
 
-The Space API is the only component that knows which CLI to spawn or which OpenClaw URL to call. Frontends never speak to a runtime directly, and they never reach `xo-swarm-api` directly either.
-
-## At a glance
-
-| Family | Prefix | Purpose |
-|---|---|---|
-| Auth | `/xo-auth/*`, `/claude/*`, `/codex/*` | Clerk poll-token, Claude OAuth, Codex device-auth. |
-| Chat | `/api/chat/*` | Send a prompt, stream the response (SSE), abort. |
-| Sessions | `/api/sessions/*`, `/api/messages/{id}` | List, search, hydrate message history. |
-| Files | `/api/files/*` | Upload, read, write, list, mkdir + scaffold project trees. |
-| Secrets | `/api/secrets/*` | Read and write env vars for the active agent. |
-| Agents | `/api/agents/*` | CRUD over `~/.openclaw/openclaw.json`. |
-| Config | `/api/config/*`, `/api/models`, `/api/onboarding` | Space paths, models, providers. |
-| Connectors | `/api/connectors/{gdrive,onedrive,github,vercel,manus}/*` | OAuth flows for external systems. |
-| Usage | `/api/usage`, `/openclaw/usage/*` | Per-day token and cost telemetry. |
-| Server-direct | `/health`, `/gateway/restart`, `/app/restart`, `/app/update` | Diagnostics and lifecycle. |
-
-## On-disk state map
-
-```
-~/xo-projects/                       canonical projects root (XO_PROJECTS_ROOT)
-└── <project_id>/
-    ├── AGENTS.md, PROJECT.md, OBJECTIVES.md, PLAN.md, PROGRESS.md
-    ├── memory/{semantic,episodic,procedural,working}/
-    └── .xo/
-        ├── project.json
-        ├── sessions/sessionslist.json    metadata ONLY (no chat content)
-        ├── todos.json, stats.json, timeline.jsonl, ...
-
-~/.openclaw/                         OpenClaw runtime
-├── openclaw.json                    agent registry (managed by /api/agents)
-├── .env                             provider/channel secrets
-└── agents/<a>/sessions/
-    └── <session_id>.jsonl           message content lives here
-
-~/.claude/                           Claude Code runtime (read-only for space API)
-└── projects/<encoded-path>/<sid>.jsonl
-
-~/.xo-cowork/                        machine-local UI state
-├── state.json                       onboarding flags
-└── github_token.json                gh CLI cached token
-
-<repo>/rclone.conf                   gdrive + onedrive remotes
-<repo>/mcp-tokens.json               github / vercel / manus tokens
+```json title="Response"
+{ "status": "XO Space API running" }
 ```
 
-The split is intentional and structural: chat content stays in runtime-native paths; the project folder is metadata-only and safe to share.
+</Step>
+<Step>
 
-Start with the [Quickstart](/api-reference/quickstart) to make a first
-request. Continue to [Overview](/api-reference/overview) for transport, auth,
-and error conventions, then jump to the specific endpoint family you need.
+### List your projects
+
+```bash
+curl http://localhost:5002/api/xo-projects
+```
+
+```json title="Response"
+{
+  "items": [
+    {
+      "id": "my-app",
+      "display_name": "My App",
+      "description": null,
+      "created_at": "2026-12-14T09:30:00Z",
+      "unscaffolded": true
+    }
+  ],
+  "total": 1
+}
+```
+
+</Step>
+<Step>
+
+### Send a message to your agent
+
+This starts real work in your Space. Follow the [quickstart](/api-reference/quickstart).
+
+</Step>
+</Steps>
+
+Prefer to click? [Try a request](/api-reference/reference) sends read-only requests from this site to your own Space.
+
+## What you can do
+
+| API | What it does |
+|---|---|
+| [Chat](/api-reference/chat-api) | Send a message to an agent, read its reply as it is written, or stop it |
+| [Sessions](/api-reference/sessions-api) | List past sessions and read their messages |
+| [Agents](/api-reference/agents-api) | See which agents and models this Space can use |
+| [Usage](/api-reference/usage-api) | Read tokens and cost for each agent and session |
+| [Projects and files](/api-reference/files-api) | List, add and browse the projects in your Space |
+| [Inbox](/api-reference/inbox-api) | Add, read and close inbox items |
+| [Jobs](/api-reference/jobs-api) | Schedule commands, run them and read the results |
+| [Secrets](/api-reference/secrets-api) | Add, change or remove saved values |
+| [Connectors](/api-reference/connectors-api) | Connect GitHub, Vercel, Google Drive and OneDrive |
+
+## Access and safety
+
+- **Only your machine can reach it.** Space listens on your own computer unless you change that.
+- **Anyone who reaches it has control.** The API can run agents, change files and read secrets. Don't open it to the internet.
+- **Web pages are limited.** By default, only pages on `localhost:3000` can call it. To allow another page, add its address to `ALLOWED_ORIGINS` and restart Space. That page can then make changes too.
+
+[Access and errors](/api-reference/overview) has the details.
+
+## See every endpoint
+
+This reference covers the parts most people need, for a Space on your own machine. Your Space lists everything it supports, for the agent you use, at `http://localhost:5002/docs`.
+
+## What to do next
+
+- [Quickstart: send your first message](/api-reference/quickstart): send a message and read the reply
+- [Try a request](/api-reference/reference): send read-only requests from this site

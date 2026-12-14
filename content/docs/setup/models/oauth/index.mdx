@@ -1,24 +1,30 @@
 ---
-title: OAuth
-description: Authenticate XO agents with model providers via OAuth — use a subscription instead of an API key.
+title: Sign in with a subscription
+description: Use the Claude, ChatGPT or Google account you already pay for. No API key needed.
 icon: Plug2
 ---
 
 import { Cards, Card } from "@/components/card";
 
-OAuth lets your XO agent authenticate with a model provider via your existing subscription — no API key required. Open **Setup → Models** in your project and click **Connect Claude** or **Connect ChatGPT**.
+| Account | Works with |
+|---|---|
+| Claude | Claude Code |
+| ChatGPT | Codex and OpenClaw |
+| Google | Antigravity |
 
 <Cards>
 	<Card
 		icon={<BrandIcon name="claude-code" size={20} />}
 		title="Connect Claude"
-		description="Authorize agents with a Claude account (Pro / Team / Enterprise) via OAuth."
+		description="Sign in, copy a code and paste it in XO."
 		href="/docs/setup/models/oauth/claude"
 	/>
 	<Card
 		icon={<BrandIcon name="codex" size={20} />}
 		title="Connect ChatGPT"
-		description="Authorize agents with an OpenAI ChatGPT subscription via OAuth (Codex)."
+		description="Copy a code from XO and enter it at ChatGPT."
 		href="/docs/setup/models/oauth/codex"
 	/>
 </Cards>
+
+For Google, see [Set up Antigravity](/docs/agents/antigravity/setup). To use a key instead, see [Add an API key](/docs/setup/models/api-key).

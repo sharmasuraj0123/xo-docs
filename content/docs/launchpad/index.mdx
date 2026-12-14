@@ -16,8 +16,8 @@ import {
   FlowStep,
   FeatureGrid,
   Feature,
-  AgentPanel,
 } from "@/components/launchpad-overview";
+import { ConnectAgent } from "@/components/connect-agent";
 
 <LaunchpadHero title="Run your apps on XO" tagline="Hosting that works with your coding agent">Push a Docker image, connect a GitHub repo, or just ask Claude Code or Codex to deploy it for you. Launchpad gives every app a live URL, logs and one-click rollbacks.</LaunchpadHero>
 
@@ -31,7 +31,7 @@ import {
 
 <div className="mt-8" />
 
-<AgentPanel>Install the XO plugin and sign in with your XO account. Your agent then works on your deployments as you, and confirms each change with you first. Secrets stay with you: you enter them in the Launchpad web app. See [Use with AI agents](/docs/launchpad/ai).</AgentPanel>
+<ConnectAgent id="connect-your-agent" />
 
 <SectionTitle eyebrow="Pick how to start" title="Deploy your way">Each app you run on Launchpad is a **deployment**. Your deployments are private to you, and keep running when your XO space is off.</SectionTitle>
 

@@ -1,37 +1,26 @@
 ---
 title: Use with AI agents
-description: Let your coding agent (Claude Code, Claude, Codex, Cursor or any MCP client) deploy, debug, roll back and manage your Launchpad deployments through the XO MCP server, with your approval for every change. Example prompts, what agents can and can't do, and rules for agents.
+description: Connect Claude Code, the Claude app, Codex, ChatGPT, Cursor, VS Code, Antigravity or any MCP client to Launchpad through the XO MCP server at https://app.xo.builders/mcp, and let it deploy, debug and roll back your deployments with your approval for every change. What agents can and can't do, how to disconnect, and rules for agents.
 ogTitle: "Use Launchpad with your AI agent"
-ogDescription: "Deploy, debug and roll back from Claude Code, Codex, Cursor and more, with your yes for every change."
+ogDescription: "Connect Claude Code, Codex, ChatGPT, Cursor and more, then deploy, debug and roll back with your yes for every change."
 icon: Bot
 ---
 
-import { Cards, Card } from "@/components/card";
+import { ConnectAgent } from "@/components/connect-agent";
 import { VideoEmbed } from "@/components/video-embed";
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
+import { Cards, Card } from "@/components/card";
 
-**Your coding agent can run Launchpad for you.** Ask it to deploy your app, find out why a deploy failed, roll back or restart, and it does it through the **XO MCP server**, signed in as you. It checks with you before every change.
+**Your coding agent can run Launchpad for you.** Connect it once through the **XO MCP server**, signed in as you. It deploys, finds out why a deploy failed, rolls back and restarts, and checks with you before every change.
 
 <VideoEmbed
   src="/videos/launchpad/connect-any-agent.mp4"
   title="Connect any agent to Launchpad with the XO MCP server"
 />
 
-To get started, [connect your agent](/docs/launchpad/ai/connect): one command in Claude Code, or a connector URL in Claude, Codex, Cursor and other apps.
+<ConnectAgent videos />
 
-## Things to ask your agent
-
-Ask in plain words. Your agent picks the right tools, and checks with you before it changes anything.
-
-| Ask | What your agent does |
-|---|---|
-| *"Deploy this app to Launchpad."* | Proposes a name, size and port, waits for your yes, then builds, pushes and gives you the URL. |
-| *"Build and deploy my latest changes to orders-api."* | Builds a new image from your project, pushes it, and follows the rollout until it's live. |
-| *"Why did my last deploy of orders-api fail? Fix it if you can."* | Reads the status and logs, explains the cause, and proposes a fix, such as the right port. |
-| *"The last release of marketing-site is broken. Roll it back."* | Names the release it will go back to, and rolls back after your yes. |
-| *"My push login for docs-preview leaked. Replace it."* | Rotates the push credentials, so the old login stops working everywhere. |
-
-Every tool has an example prompt in [MCP tools](/docs/launchpad/ai/mcp-tools).
+To check it works, ask your agent to list your Launchpad deployments. If it says you aren't signed in, ask it to sign in to Launchpad again (in Claude Code you can also run `/mcp` and choose **xo**).
 
 ## What your agent can do, and what only you can do
 
@@ -43,19 +32,24 @@ Every tool has an example prompt in [MCP tools](/docs/launchpad/ai/mcp-tools).
 | Change the port and health check | Add or verify a custom domain |
 | Rotate push credentials | Grow a disk |
 
-This is on purpose: secrets never pass through the agent, and nothing it does can't be undone. When a task needs you, the agent says what to do and gives you a link to the right page. Every tool is listed in [MCP tools](/docs/launchpad/ai/mcp-tools).
+Signing in lets the agent act **as you**, within the [MCP tools](/docs/launchpad/ai/mcp-tools). Secrets never pass through it, and nothing it does can't be undone. When a task needs you, it says what to do and links to the right page.
 
 ## See which agents use your Launchpad
 
-Click **Agents** at the top right of Launchpad. **Your agents** lists every agent that has used Launchpad for you, such as Codex or Claude Code, and when each was last active. A green dot means the agent made a call in the last 10 minutes. **Tool calls this week** counts every call your agents made.
+Click **Agents** at the top right of Launchpad. It lists every agent that has used Launchpad for you and when it was last active, with a green dot for a call in the last 10 minutes, and your **tool calls this week**. **+ Add** shows the same connect commands as above.
 
 ![The Agents menu in Launchpad: Your agents lists Codex, active 4 minutes ago, and Claude Code, active 4 hours ago, with 97 tool calls this week](/images/launchpad/lp-agents-menu.png)
 
-To connect another agent, click **+ Add**, pick it and copy the command. It appears in the list after its first tool call.
+## Disconnect an agent
+
+- **Claude Code:** `claude plugin uninstall xo@xo`, or sign out of **xo** in `/mcp`.
+- **Claude app:** remove the **XO** connector in **Settings → Connectors**.
+- **ChatGPT:** remove the **XO** app in **Settings → Apps**.
+- **Codex and other agents:** remove the **xo** plugin or MCP server in the agent's settings.
 
 ## Rules for AI agents using Launchpad
 
-The Claude Code plugin teaches your agent these rules. With any other agent, add them to its project instructions.
+The Claude Code and Codex plugins teach your agent these rules. With any other agent, add them to its project instructions.
 
 <Accordions>
 <Accordion title="Rules for AI agents (for your agent's instructions)">
@@ -73,9 +67,7 @@ If you are an AI agent using the Launchpad tools of the XO MCP server, follow th
 </Accordion>
 </Accordions>
 
-## Next steps
-
 <Cards>
-  <Card title="Connect your agent" description="Claude Code, Claude, Codex, Cursor, VS Code, Antigravity and others." href="/docs/launchpad/ai/connect" />
-  <Card title="MCP tools" description="Every tool, with an example prompt." href="/docs/launchpad/ai/mcp-tools" />
+  <Card title="MCP tools" description="Every tool your agent can use." href="/docs/launchpad/ai/mcp-tools" />
+  <Card title="Agents Hub" description="Hand coding tasks to your own hub." href="/docs/launchpad/templates/agents-hub/connect-agents" />
 </Cards>

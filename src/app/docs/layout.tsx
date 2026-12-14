@@ -2,6 +2,7 @@ import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { HomeLayout } from "fumadocs-ui/layouts/home";
 import type { LinkItemType } from "fumadocs-ui/layouts/shared";
 import { AISearch, AISearchPanel } from "@/components/ai/search";
+import { TreeFolder, TreeItem } from "@/components/sidebar-tree";
 import { StartFreeBar } from "@/components/start-free-bar";
 import { baseOptions, socialLinks } from "@/lib/layout.shared";
 import { llmsSections } from "@/lib/llms";
@@ -25,6 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         searchToggle={{ enabled: false }}
         themeSwitch={{ enabled: false }}
         links={sidebarLinks}
+        sidebar={{ components: { Folder: TreeFolder, Item: TreeItem } }}
       >
         <AISearch>
           <AISearchPanel />

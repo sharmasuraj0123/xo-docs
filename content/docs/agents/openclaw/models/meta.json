@@ -1,5 +1,8 @@
 {
-  "title": "Models",
+  "title": "Change the model",
   "icon": "Cpu",
-  "pages": ["switch-to-codex", "switch-to-venice"]
+  "pages": [
+    "switch-to-codex",
+    "switch-to-venice"
+  ]
 }

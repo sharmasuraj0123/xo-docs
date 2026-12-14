@@ -1,66 +1,100 @@
 ---
-title: OpenClaw on XO
-description: Deploy and manage your OpenClaw AI agent on XO.
+title: OpenClaw
+description: An assistant that stays on and answers in Telegram, WhatsApp or Slack. Set it up, change its model, add skills and back it up.
 icon: OpenClaw
 ---
 
-import { Cards, Card } from "@/components/card";
+import { Step, Steps } from "fumadocs-ui/components/steps";
+import { Callout } from "fumadocs-ui/components/callout";
 
-OpenClaw is an AI agent gateway that runs in your XO Space. Connect it to Telegram (or Slack, WhatsApp), give it an Anthropic API key, and your agent is live — handling conversations, running tasks, and staying online 24/7.
+<Facts>
+  <Fact label="Runs on">XO Cloud or your machine</Fact>
+  <Fact label="You work in">Telegram, WhatsApp or Slack</Fact>
+  <Fact label="Sign in with">A model key, or ChatGPT account</Fact>
+</Facts>
 
----
+## Set it up on XO Cloud
 
-## Get OpenClaw Running
+<Steps>
+<Step>
 
-<Cards>
-	<Card
-		icon={<span className="icon-[ph--rocket] size-4.5 text-green-400" />}
-		title="Setup"
-		description="Deploy OpenClaw on XO in under 10 minutes. Start here."
-		href="/docs/agents/openclaw/setup"
-	/>
-</Cards>
+### Create the Space
 
----
+In [XO](https://app.xo.builders), choose **New Space**, then **AI Executive Team**. That is the name XO gives OpenClaw. Add at least one model key and one chat channel.
 
-## Extend and Configure
+</Step>
+<Step>
 
-<Cards>
-	<Card
-		icon={<span className="icon-[ph--network-fill] size-4.5 text-green-400" />}
-		title="Channels"
-		description="Connect your agent to Slack, WhatsApp, and other messaging platforms."
-		href="/docs/agents/openclaw/channels"
-	/>
-	<Card
-		icon={<span className="icon-[ph--cpu] size-4.5 text-green-400" />}
-		title="Models"
-		description="Switch your agent's underlying model — Codex, Sonnet, and more."
-		href="/docs/agents/openclaw/models"
-	/>
-	<Card
-		icon={<span className="icon-[ph--squares-four] size-4.5 text-green-400" />}
-		title="Integrations"
-		description="Wire in external tools — Manus, v0-vercel, and more."
-		href="/docs/agents/openclaw/integrations"
-	/>
-	<Card
-		icon={<span className="icon-[ph--archive] size-4.5 text-green-400" />}
-		title="Skills"
-		description="Add capabilities to your agent — backup & restore and more."
-		href="/docs/agents/openclaw/skills"
-	/>
-</Cards>
+### Open OpenClaw
 
----
+When the Space is ready, choose **OpenClaw Gateway** on the home screen. If it asks for a token, enter the name of your Space, exactly as you wrote it.
 
-## Help
+</Step>
+<Step>
 
-<Cards>
-	<Card
-		icon={<span className="icon-[ph--wrench] size-4.5 text-green-400" />}
-		title="Troubleshooting"
-		description="Gateway errors, unresponsive agents, slow startups — common fixes in one place."
-		href="/docs/troubleshooting/agents/openclaw"
-	/>
-</Cards>
+### Say hello
+
+In **Chat**, send a message. Then try it from Telegram, WhatsApp or Slack.
+
+</Step>
+</Steps>
+
+For each step in detail, see [Set up OpenClaw](/docs/agents/openclaw/setup).
+
+The video shows the same steps in an earlier version of XO, so some names and screens differ.
+
+<VideoEmbed id="f1b132df7f084b6084b794e2b3ce6a96" title="Set up OpenClaw on XO" />
+
+## Change its model
+
+<Steps>
+<Step>
+
+### Open a terminal
+
+Choose **Terminal** or **Web VS Code** on the home screen, and run:
+
+```bash
+openclaw config
+```
+
+</Step>
+<Step>
+
+### Answer the questions
+
+Choose **Local (this machine)**, then **Model**, then your provider. Pick the models you want, and choose **Continue (Done)**.
+
+</Step>
+<Step>
+
+### Restart it
+
+Choose **OpenClaw Restart** on the home screen.
+
+</Step>
+</Steps>
+
+Step by step: [Switch to Codex](/docs/agents/openclaw/models/switch-to-codex), [Add Venice](/docs/agents/openclaw/models/switch-to-venice).
+
+<Callout type="info" title="Using a Claude plan?">
+Your plan may not cover what OpenClaw uses. If it answers "LLM request rejected", add an Anthropic key or use another provider.
+</Callout>
+
+## Add skills and tools
+
+| Add | To |
+|---|---|
+| [Back up and restore](/docs/agents/openclaw/skills/backup-restore) | Save an encrypted copy of your agent to a private GitHub repo, and bring it back |
+| [Add v0 by Vercel](/docs/agents/openclaw/integrations/v0-vercel) | Create and deploy interfaces from a description |
+| [Add Manus](/docs/agents/openclaw/integrations/manus) | Hand tasks to Manus, and run them on your computer or in the cloud |
+| [Connect Slack](/docs/agents/openclaw/channels/connect-slack) | Talk to it from Slack |
+
+## If it does not answer
+
+[Restart OpenClaw](/docs/agents/openclaw/restart-gateway) first. If that does not help, look up the message in [Troubleshooting](/docs/troubleshooting).
+
+## What to do next
+
+- [Connect your data](/docs/setup/data): let it read your files and repositories
+- [Back up and restore](/docs/agents/openclaw/skills/backup-restore): keep a copy of your agent

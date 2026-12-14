@@ -1,8 +1,7 @@
 {
-  "title": "Space UI",
+  "title": "Find your way around",
   "icon": "Map",
   "pages": [
-    "index",
     "dashboard",
     "files-explorer",
     "graph",
@@ -10,12 +9,12 @@
     "timeline",
     "manage",
     "sessions",
-    "replay",
     "inbox",
+    "commands",
     "sharing",
     "setup",
-    "commands",
     "connectors",
-    "wiki"
+    "wiki",
+    "replay"
   ]
 }

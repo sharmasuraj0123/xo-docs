@@ -1,5 +1,7 @@
 {
-  "title": "Skills",
+  "title": "Add skills",
   "icon": "Puzzle",
-  "pages": ["backup-restore"]
+  "pages": [
+    "backup-restore"
+  ]
 }

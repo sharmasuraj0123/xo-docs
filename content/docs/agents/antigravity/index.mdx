@@ -1,22 +1,55 @@
 ---
-title: Antigravity on XO
-description: Run Google Antigravity coding agents in XO Spaces.
+title: Antigravity
+description: Run Google's agent-first coding tool in its own Space.
 icon: Antigravity
 ---
 
-import { Cards, Card } from "@/components/card";
+import { Step, Steps } from "fumadocs-ui/components/steps";
 
-Antigravity is Google's agent-first developer platform — a terminal-native CLI and editor for multi-step reasoning, multi-file edits, and tool calling. Run it inside an isolated XO Space so your agent never touches your machine.
+<Facts>
+  <Fact label="Runs on">XO Cloud or your machine</Fact>
+  <Fact label="You work in">Antigravity, VS Code, Cursor or a terminal</Fact>
+  <Fact label="Sign in with">Google account</Fact>
+</Facts>
 
----
+## Set it up on XO Cloud
 
-## Get Antigravity Running
+<Steps>
+<Step>
 
-<Cards>
-	<Card
-		icon={<span className="icon-[ph--rocket] size-4.5 text-green-400" />}
-		title="Setup"
-		description="Create an Antigravity project on XO and open your terminal."
-		href="/docs/agents/antigravity/setup"
-	/>
-</Cards>
+### Create the Space
+
+In [XO](https://app.xo.builders), choose **New Space**, then **Antigravity**. Name it and keep 20 GB of storage.
+
+</Step>
+<Step>
+
+### Sign in
+
+When the Space is ready, open **Setup**, then **Models**, and connect your Google account.
+
+</Step>
+<Step>
+
+### Start working
+
+On the home screen, open **Antigravity**, VS Code or a terminal.
+
+</Step>
+</Steps>
+
+For each step in detail, see [Set up Antigravity](/docs/agents/antigravity/setup).
+
+The video shows the same steps in an earlier version of XO, so some names and screens differ.
+
+<VideoEmbed id="sWZJWbHKBuQ" type="youtube" title="Set up Antigravity on XO" />
+
+## Use it on your own machine
+
+Install Antigravity and sign in to it, then [install Space](/docs/space/install-space). Space finds it by itself.
+
+## What to do next
+
+- [Connect GitHub](/docs/setup/data/github): let your agent read your repositories
+- [Sessions and cost](/docs/space/space-walk/sessions): see what it did and what it used
+- [Share a Space](/docs/cloud/share-project): give someone else access

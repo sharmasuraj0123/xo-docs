@@ -1,20 +1,27 @@
 ---
-title: Agent Troubleshooting
-description: Find the currently documented agent-specific fixes for OpenClaw.
+title: Agent problems
+description: Fix an agent that does not answer, can't sign in or shows an error.
 icon: Bot
 ---
 
 import { Cards, Card } from "@/components/card";
 
-The current agent-specific troubleshooting library covers OpenClaw. For model,
-channel, or space-wide issues, start from the main
-[Troubleshooting page](/docs/troubleshooting).
+## Check these first
+
+1. **Is the Space running?** At the top of your Space, look for **Ready** and **API: Up**. If it says **Stopped**, choose **Start**.
+2. **Is the model connected?** In **Setup**, then **Models**, your provider should show **Connected**.
+3. **Did you change a model or a channel?** OpenClaw and Hermes use it only after a restart. Choose **OpenClaw Restart** or **Hermes Restart** on the home screen.
 
 <Cards>
 	<Card
-		icon={<BrandIcon name="openclaw" size={24} />}
+		icon={<BrandIcon name="openclaw" size={20} />}
 		title="OpenClaw"
-		description="Gateway errors, unresponsive agents, Claude usage limits, and more."
+		description="It does not answer, asks for a token, or rejects a request."
 		href="/docs/troubleshooting/agents/openclaw"
+	/>
+	<Card
+		title="All messages"
+		description="Search for the message you see."
+		href="/docs/troubleshooting"
 	/>
 </Cards>

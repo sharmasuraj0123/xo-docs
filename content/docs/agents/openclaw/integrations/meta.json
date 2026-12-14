@@ -1,5 +1,8 @@
 {
-  "title": "Integrations",
+  "title": "Add tools",
   "icon": "Plug2",
-  "pages": ["manus", "v0-vercel"]
+  "pages": [
+    "manus",
+    "v0-vercel"
+  ]
 }

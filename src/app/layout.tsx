@@ -2,12 +2,19 @@ import { RootProvider } from "fumadocs-ui/provider/next";
 import type { Metadata } from "next";
 import "katex/dist/katex.css";
 import "./global.css";
-import { Raleway } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleAnalyticsProvider } from "@/components/google-analytics";
 import { PostHogPageView, PostHogProvider } from "@/components/posthog";
 import { appName, siteUrl } from "@/lib/shared";
 
-const raleway = Raleway({
+// The same typefaces as the XO app, so the docs and the app read as one product.
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -30,7 +37,11 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={raleway.className} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
       <body className="flex flex-col min-h-screen">
         <RootProvider>
           <GoogleAnalyticsProvider />

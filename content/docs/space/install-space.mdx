@@ -1,161 +1,149 @@
 ---
-title: Install Space
-description: Install the local server, choose your workspace and runtime, and learn how to start, update, and remove it.
+title: Install Space on your machine
+description: Space is free, open source, and runs on your computer. You don't need an XO account.
 icon: Rocket
 ---
 
 import { Callout } from "fumadocs-ui/components/callout";
+import { Step, Steps } from "fumadocs-ui/components/steps";
 
-<Lead>
-  Install XO Space in the directory that should contain your projects. The
-  installer prepares Python and starts the server; you supply the coding agent
-  you want to run.
-</Lead>
+## Before you start
 
-## Requirements
+<Choice label="Your system" options={{ mac: "macOS or Linux", windows: "Windows" }}>
+<Option value="mac">
 
-Use Linux or macOS. On Windows, run the installation and your agents inside WSL;
-native Windows is not supported. You need `git` and a working `curl` command.
-Docker is not required.
+- macOS or Linux
+- `git` and `curl`
+- A coding agent you are signed in to, such as Claude Code
 
-The installer fetches `uv` when needed, creates a Python 3.12 virtual environment,
-and installs Space's Python requirements. Other tools enable specific features:
+</Option>
+<Option value="windows">
 
-| Tool | Needed for |
-|---|---|
-| An authenticated agent CLI or gateway | Running prompts through that agent |
-| `node` and `npm` | Installing Node-based agent CLIs |
-| `gh` | GitHub issue polling and project backup |
-| `rclone` | Drive and OneDrive file connectors |
-| `gpg` | Encrypted backup and restore |
+- WSL. Space does not run on Windows directly, so use a WSL terminal for every step.
+- A folder inside Linux, such as `~/work`. Folders under `/mnt/c` don't work.
+- `git` and `curl`, installed in WSL
+- A coding agent, installed and signed in to inside WSL
 
-Missing optional tools are reported at startup. They do not prevent you from
-browsing local projects.
+</Option>
+</Choice>
 
-## Install and open
+## Install and open Space
 
-Choose a workspace directory, open a terminal there, and run:
+<Steps>
+<Step>
+
+### Choose a folder
+
+Open a terminal in the folder that holds your projects. Space shows each folder inside it as a project. An empty folder works too.
+
+</Step>
+<Step>
+
+### Run the installer
 
 ```bash
 curl -fsSL https://quirq.ai/install | sh
 ```
 
-The command clones `xo-space` into that directory, creates `xo-space/venv`, writes
-initial configuration to `xo-space/.env`, and creates `.quirq/` for local state.
-It prints the resolved roots, readiness checks, log paths, and browser URL.
+You should see the folder Space will read, a list of checks, and a web address.
 
-Open [http://localhost:5002/space/](http://localhost:5002/space/), or the URL printed
-by the installer if it selected another port. **Keep the terminal running.** The
-server runs in the foreground; `Ctrl-C` stops it.
-
-<Callout type="info">
-  The public command installs `main`, the release branch. To try the development
-  UI shown in these guides, use
-  `curl -fsSL https://quirq.ai/install | QUIRQ_SOURCE_REF=development sh`.
-  Development can contain changes that have not reached the release branch.
+<Callout type="warn">
+  **Keep this terminal open.** Space runs in it and stops when you close it.
 </Callout>
 
-## Check Setup before running an agent
+</Step>
+<Step>
 
-Open **Setup → Workspace** and check the XO projects root and machine-local
-state root. Then use **Intelligence layer** for the active chat backend and
-native session sources.
+### Open the address
 
-![Setup Workspace shows configured roots and guided navigation](/images/space/setup.png)
+Go to [http://localhost:5002/space/](http://localhost:5002/space/).
 
-The installer defaults to `claude_code`, watches all supported installed runtime
-sources, and skips agent installation. Install and authenticate your chosen agent
-using its normal workflow. For example, if you use Claude Code:
+![Space opens on the Projects map](/images/space/dashboard.png)
+
+</Step>
+<Step>
+
+### Check your agent
+
+Go to **Setup**, then **Intelligence layer**. Your agent should be listed, with the place it keeps its sessions. If it is missing, see [How Space finds your agents](/docs/space/auto-detection).
+
+</Step>
+</Steps>
+
+## Install it from your agent
+
+Already in Claude Code or Codex? Let it install Space for you.
+
+| In | Do this |
+|---|---|
+| [Claude Code](/docs/space/install-space-as-a-skill/claude-code) | Run `/plugin marketplace add quirq-ai/xo-space`, then `/plugin install quirq@quirq-ai`, then `/quirq:install` and your folder |
+| [Codex](/docs/space/install-space-as-a-skill/codex) | Run `codex plugin marketplace add quirq-ai/xo-space`, install **XO Space** from **Plugins**, then say: Install XO Space in ~/work |
+
+## Start, update or remove it
+
+Run these from the same folder.
+
+| To do this | Use |
+|---|---|
+| Start it again | `./xo-space/install.sh` |
+| Update it | `curl -fsSL https://quirq.ai/install \| sh` |
+| Stop it | Press **Ctrl+C** in its terminal |
+| Preview a removal | `./xo-space/uninstall.sh --dry-run` |
+| Remove it | `./xo-space/uninstall.sh` |
+
+Removing Space keeps your project folders and your agents. If you changed files inside `xo-space`, an update is skipped and a removal keeps that folder.
+
+## Extra tools
+
+Space runs without these. Install one only if you want what it adds.
+
+| Tool | Adds |
+|---|---|
+| `gh` | GitHub issues, and backup of your projects |
+| `rclone` | Google Drive and OneDrive |
+| `gpg` | Encrypted backup |
+| `node` and `npm` | Needed to install some agents |
+
+## Change settings
+
+Most settings are in [Setup](/docs/space/space-walk/setup), which always shows the values in use. To use another port, start Space with:
 
 ```bash
-npm install -g @anthropic-ai/claude-code
+PORT=5010 ./xo-space/install.sh
 ```
 
-An existing native login can supply authentication. Setup also supports write-only
-credential fields for runtimes that use environment credentials. Installing Space
-does not supply an agent subscription, API key, or OAuth login.
+The installer also writes `xo-space/.env` once and keeps your later edits. Restart Space after you change it.
 
-See [runtime discovery](/docs/space/auto-detection) when an executable or session
-store is missing.
+| Setting | Default | What it does |
+|---|---|---|
+| `XO_PROJECTS_ROOT` | The folder you installed from | Each folder inside it is a project |
+| `QUIRQ_STATE_ROOT` | `.quirq` in that folder | Where Space keeps its own records |
+| `AGENT_NAME` | `claude_code` | Your Space's own agent. Also `codex`, `openclaw`, `hermes` or `antigravity` |
+| `QUIRQ_WATCHER_SOURCE_MODE` | `all` | Reads every agent it finds. `active` reads only your Space's own agent |
+| `HOST` | `127.0.0.1` | Who can reach Space. The default is only your machine |
+| `PORT` | `5002` | The port Space uses |
 
-## Understand the install directory
+A value you set in the terminal wins over `.env`. Folders you save in **Setup** also win over `.env`.
 
-For a fresh install started in your workspace:
+## What gets installed
 
 ```text
-workspace/
-├── xo-space/                 server checkout and Python environment
-│   ├── .env                  install configuration
-│   └── venv/
-├── .quirq/                   machine-local configuration and telemetry
-│   ├── logs/quirq.log         server output
-│   ├── logs/commands.log      external commands run by Space
-│   ├── projects/             durable history and watcher cursors
-│   ├── cache/                rebuildable views and live presence
-│   ├── settings/             roots and runtime controls
-│   └── secrets/              saved credentials
-├── .xo/                      portable workspace records
-└── my-project/               your files and canonical project .xo/ metadata
+work/
+├── xo-space/        Space itself, and its settings in .env
+├── .quirq/          Space's own records for this machine
+│   ├── logs/        quirq.log is the place to look when something fails
+│   ├── projects/    activity for each project
+│   ├── settings/    folders and choices you saved in Setup
+│   └── secrets/     saved values
+├── .xo/             records shared by all projects
+└── my-app/          your project, unchanged
 ```
 
-Your agents' native conversations stay in their own home directories. Project
-stats and session indexes are under `.quirq/projects/`; workspace graphs and
-session aggregates are under `.quirq/cache/`.
-
-## Start again or update
-
-From the workspace directory:
-
-```bash
-# Start the existing checkout without fetching an update
-./xo-space/install.sh
-
-# Update the managed checkout, then start it
-curl -fsSL https://quirq.ai/install | sh
-```
-
-The update path preserves a checkout with local changes or one on a different
-branch. Read the startup message if an update is skipped. The installer does not
-add a system service, scheduled job, or login item.
-
-**Setup → Server** shows the restart capability of the running process. Supported
-native runners and managed deployments can restart through that control. For an
-unsupervised foreground process, stop and rerun the installer yourself. See
-[server controls](/docs/space/space-walk/setup#restart-the-server).
-
-## Change configuration
-
-The installer creates `.env` once and preserves later edits. Common settings are:
-
-| Setting | Fresh local install default | Meaning |
-|---|---|---|
-| `XO_PROJECTS_ROOT` | Directory where you launched the installer | Its child folders are projects. |
-| `QUIRQ_STATE_ROOT` | `.quirq` in that directory | Machine-local state and logs. |
-| `AGENT_NAME` | `claude_code` | Active chat backend; also supports `codex`, `openclaw`, `hermes`, `antigravity`. |
-| `QUIRQ_WATCHER_SOURCE_MODE` | `all` | Watch all configured runtime sources; `active` limits watcher ingestion to the active backend. |
-| `HOST` | `127.0.0.1` | Listening interface. |
-| `PORT` | `5002` | Preferred port. |
-| `QUIRQ_SKIP_BOOT_INSTALL` | `1` | Skip system/agent bootstrap installation. |
-| `UVICORN_RELOAD` | `false` | Enable server reload for development. |
-
-For an install-time override:
-
-```bash
-curl -fsSL https://quirq.ai/install | PORT=8080 sh
-```
-
-Exported settings override `.env`; settings saved through Setup may take precedence
-for the runtime and credentials it manages. Root selections are also persisted
-in `<state root>/settings/roots.env`. **Setup shows the effective configuration**, which is the useful
-place to check when an environment edit appears not to take effect.
-
-Keep the state root outside project folders. The default hidden `.quirq/` directly
-under the workspace is allowed; other nesting combinations are rejected to avoid
-copying projects into machine-local state during relocation.
+The installer adds its own Python, so you don't need to. It does not add anything that starts with your computer. Your agents keep their conversations in their own folders. See [What Space records](/docs/space/observability).
 
 ## Install from a clone
 
-For a checkout you manage yourself:
+Use this if you want to manage the code yourself.
 
 ```bash
 git clone https://github.com/quirq-ai/xo-space.git
@@ -163,23 +151,18 @@ cd xo-space
 ./install.sh
 ```
 
-This uses the checkout in place without fetching or resetting it. With no saved
-root configuration, the launch directory becomes the workspace. Choose explicit
-roots in Setup if you want projects elsewhere. For code changes, follow the
-[contributor setup](/docs/space/contributing), which starts from `development`.
+Here, the folder you run it from becomes the projects folder. Choose another one in **Setup**, then **Workspace**. To change Space's code, follow [Contribute to Space](/docs/space/contributing).
 
-## Remove a local install
+## If something goes wrong
 
-Preview what removal would do:
+- **The installer says port 5002 is in use.** Space may already be running in another terminal. Use that one, or stop it with Ctrl+C.
+- **The page does not load.** Check that the terminal is still running.
+- **A project is missing.** It must sit directly inside the folder you chose. You can change the folder in Setup.
+- **Your agent is not listed.** Space does not install agents. Install it, sign in, then refresh.
 
-```bash
-./xo-space/uninstall.sh --dry-run
-```
+See [Troubleshooting](/docs/troubleshooting) for more.
 
-Then run `./xo-space/uninstall.sh` when ready. It stops the server and removes
-managed installation/state files while preserving project folders by default.
-Read its summary: a checkout with local changes is kept, and native agent
-installations are separate from Space.
+## What to do next
 
-Prefer hosting instead? Open [XO Managed Cloud](https://app.xo.builders/).
-Otherwise continue with [your first Space](/docs/space/first-space).
+- [Your first project](/docs/space/first-space): add a project and give your agent a task
+- [Find your way around Space](/docs/space/space-walk): learn what each tab is for

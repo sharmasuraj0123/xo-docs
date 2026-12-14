@@ -18,7 +18,7 @@ icon: Archive
 | --- | --- | --- |
 | **Items** | Incoming work you can mark seen or done | `#/inbox/items` |
 | **Connections** | Saved app collectors, polling cadence, and latest poll results | `#/inbox/connections` |
-| **Jobs** | Interval commands and their latest results | `#/inbox/jobs` |
+| **Jobs** | Saved commands, when they run, and their latest results | `#/inbox/jobs` |
 | **Activity** | Workspace events, open sessions, and project todos | `#/inbox/activity` |
 | **Sharing activity** | Recent repository-sharing events | `#/inbox/sharing-activity` |
 | **Sharing** | Shared repositories, incoming changes, and sync controls | `#/inbox/sharing` |
@@ -75,19 +75,14 @@ Inbox item.
 
 Gmail and Google Calendar can show the email of the account this workspace uses once the server resolves it. Check that label when expected items are missing. See [Connectors](/docs/space/space-walk/connectors) for the full setup flow.
 
-## Monitor scheduled jobs
+## Check on jobs
 
-**Inbox → Jobs** lists commands with an interval, including disabled schedules.
-Each row shows its cadence, enabled state, next due time, and latest result or
-running status. **Results** opens that command's newest 20 runs and local log
-path. **Open Setup** takes you to **Setup → Commands** to edit or run it.
+**Inbox → Jobs** lists every job you saved. Each row shows when it runs, when it
+is next due, and its latest result. **Run now** starts it, and **Results** opens
+its last 20 runs. To add or change a job, go to **Setup → Jobs**.
 
-Manual-only commands appear in Setup rather than Jobs. The page refreshes every
-30 seconds, or every three seconds while a displayed job is running. Opening
-results does not execute a command or create an Inbox item.
-
-See [Commands & schedules](/docs/space/space-walk/commands) to create a command,
-choose its first run time, and understand automatic execution.
+The page refreshes every 30 seconds, or every three seconds while a job is
+running. See [Jobs](/docs/space/space-walk/commands).
 
 ## Follow workspace activity
 
@@ -132,3 +127,8 @@ Space data folder. It is not shared project metadata. On writes, the store keeps
 500 items and prunes Done items whose item timestamp is older than 30 days; it
 is a working inbox, not a permanent audit archive. Activity, sharing activity,
 and command results have their own sources and retention.
+
+## What to do next
+
+- [Connectors](/docs/space/space-walk/connectors): bring in mail, events and messages
+- [Jobs](/docs/space/space-walk/commands): run something on a schedule

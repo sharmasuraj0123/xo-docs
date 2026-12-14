@@ -1,5 +1,8 @@
 {
-  "title": "Models & Authentication",
+  "title": "Connect a model",
   "icon": "Cpu",
-  "pages": ["oauth", "api-key"]
+  "pages": [
+    "oauth",
+    "api-key"
+  ]
 }

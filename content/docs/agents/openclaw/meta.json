@@ -3,12 +3,10 @@
   "icon": "OpenClaw",
   "pages": [
     "setup",
-    "---Configure & Extend---",
     "models",
-    "channels",
+    "...channels",
     "integrations",
     "skills",
-    "---Operate---",
     "restart-gateway"
   ]
 }

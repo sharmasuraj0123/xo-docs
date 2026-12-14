@@ -1,83 +1,113 @@
 ---
-title: Space UI Overview
-description: Navigate Projects, Agents, Inbox, and Setup, use the command menu, and follow work from project files to activity.
+title: Find your way around Space
+description: "Space opens in your browser and has four tabs: Projects, Agents, Inbox and Setup."
 icon: Map
 ---
 
-import { Callout } from "fumadocs-ui/components/callout";
+## The four tabs
 
-<Lead>
-  Space brings your projects, runtime activity, incoming work, and workspace settings into one browser interface. Open **http://localhost:5002/space/** after starting XO Space, or use your deployment's Space URL.
-</Lead>
+<Choice label="Choose a tab" options={{ projects: "Projects", agents: "Agents", inbox: "Inbox", setup: "Setup" }}>
+<Option value="projects">
 
-![Space opens to Overview inside Projects](/images/space/dashboard.png)
+Browse your projects, read files and follow their Git history.
 
-<Callout type="info" title="Version and screenshots">
-  This guide follows [xo-space development at 4b1a580](https://github.com/quirq-ai/xo-space/tree/4b1a580)
-  from September 15, 2026. Screenshots show the real UI with fictional workspace
-  data. The public installer's release branch can differ; check your running
-  version in **Setup → Server**.
-</Callout>
+![Projects, with the list of projects open](/images/space/projects-list.png)
 
-## Find the right tab
+| View | What it shows |
+|---|---|
+| [Overview](/docs/space/space-walk/dashboard) | A map of your projects, grouped by purpose |
+| [Data, List](/docs/space/space-walk/files-explorer) | Your projects and the files in them |
+| [Data, Graph](/docs/space/space-walk/graph) | How projects and files connect |
+| [Data, Tree](/docs/space/space-walk/tree-lens) | Folders, from left to right |
+| [Timeline](/docs/space/space-walk/timeline) | Git commits, by day |
+| [Manage](/docs/space/space-walk/manage) | Add, pin, share or remove a project |
 
-The primary tabs are **Projects · Agents · Inbox · Setup**. Press **1–4** to open them in that order. Shortcuts pause while an input, text area, or select has focus.
+</Option>
+<Option value="agents">
 
-| Tab | Use it to | Default route after `/space/` |
-| --- | --- | --- |
-| [Projects](/docs/space/space-walk/files-explorer) | Survey projects, browse files, compare Git history, and manage local projects | `#/projects/overview` |
-| [Agents](/docs/space/space-walk/sessions) | Inspect session usage, prompts, trends, and telemetry sources | `#/agents/overview` |
-| [Inbox](/docs/space/space-walk/inbox) | Handle incoming items, scheduled jobs, project activity, and sharing | `#/inbox/items` |
-| [Setup](/docs/space/space-walk/setup) | Configure the workspace, intelligence layer, connectors, secrets, and server | `#/setup/workspace` |
+See what your agents did and what it cost.
 
-**Wiki** sits at the top right beside **GitHub**. It opens the local quick start and topic directory at `#/wiki`. **Open docs** within Wiki opens a detailed guide in a new tab; **GitHub** opens the [source repository](https://github.com/quirq-ai/xo-space). Keep the full URL when bookmarking, including any access query parameters your deployment requires.
+![Agents, with use and cost for each agent](/images/space/sessions.png)
 
-## Projects: Overview, Data, Timeline, Manage
+| View | What it shows |
+|---|---|
+| [Overview](/docs/space/space-walk/sessions) | Use and cost for each agent |
+| [Sessions](/docs/space/space-walk/sessions) | Every session, with its prompts |
+| [Trends](/docs/space/space-walk/sessions) | Changes by week, model and tool |
+| [Configure](/docs/space/space-walk/sessions) | Which agents Space reads, and from where |
 
-Opening Space without a hash, clicking **Projects**, or pressing **1** opens **Overview**. The second navigation row contains four sections:
+</Option>
+<Option value="inbox">
 
-| Section | What it shows | Route |
-| --- | --- | --- |
-| [Overview](/docs/space/space-walk/dashboard) | The dashboard map, purpose environments, and project todos | `#/projects/overview` |
-| [Data → List](/docs/space/space-walk/files-explorer) | Project rows and expandable file browsers | `#/projects/data/list` |
-| [Data → Graph](/docs/space/space-walk/graph) | A spatial map of mapped projects and files | `#/projects/data/graph` |
-| [Data → Tree](/docs/space/space-walk/tree-lens) | A horizontal folder hierarchy | `#/projects/data/tree` |
-| [Timeline](/docs/space/space-walk/timeline) | Git commit days and first appearances of mapped files | `#/projects/timeline` |
-| [Manage](/docs/space/space-walk/manage) | Clone projects, inspect metadata and issues, pin, share, and remove local projects | `#/projects/manage` |
+Handle new items and check on scheduled work.
 
-**Data** contains the **List | Graph | Tree** switch and remembers the last Data view you visited. **Sharing** lives under [Inbox](/docs/space/space-walk/sharing). An open file preview stays visible while moving within Projects, including Timeline and Manage; leaving Projects closes it.
+![Inbox, with incoming items to review](/images/space/inbox.png)
 
-![Data List with project counts and activity](/images/space/projects-list.png)
+| View | What it shows |
+|---|---|
+| [Items](/docs/space/space-walk/inbox) | Incoming work to review |
+| [Jobs](/docs/space/space-walk/commands) | Saved commands that run on a schedule |
+| [Activity](/docs/space/space-walk/inbox) | What happened in each project |
+| [Sharing](/docs/space/space-walk/sharing) | Sharing activity on your projects |
 
-Old links such as `#/dashboard`, `#/graph`, `#/tree`, `#/time`, and `#/sessions` still resolve. New bookmarks should use the section routes above; `#/projects` opens Overview.
+</Option>
+<Option value="setup">
+
+Choose your folders, connect apps and manage the server.
+
+![Setup, with the Workspace folders](/images/space/setup.png)
+
+| View | What it shows |
+|---|---|
+| [Workspace](/docs/space/space-walk/setup) | The folders Space reads and writes |
+| [Intelligence layer](/docs/space/space-walk/setup) | Your agent, and what Space collects |
+| [Connectors](/docs/space/space-walk/connectors) | Access to outside apps |
+| [Server](/docs/space/space-walk/setup) | Version, updates and restart |
+
+</Option>
+</Choice>
+
+**Wiki** and **GitHub** are at the top right. [Wiki](/docs/space/space-walk/wiki) is a short guide inside Space.
+
+Your Space may look a little different from these screenshots. To see your version, open **Setup**, then **Server**.
+
+## Try this first
+
+1. **Open a project.** In **Projects**, choose **Data**, then **List**. Open a project and read a file.
+2. **Find what your agent did.** In **Agents**, choose **Sessions** to see prompts, models and cost.
+3. **Pin what you use most.** In **Projects**, choose **Manage** and pin the projects you visit often.
 
 ## Search and quick actions
 
-Click **Press ⌘K to search**, or press **⌘K** on macOS / **Ctrl+K** elsewhere, to open the command menu. Type to find a page, a project by name or description, or an action. Use **↑ / ↓** to choose, **Enter** to open, and **Esc** to close.
+Press **Ctrl+K**, or **⌘K** on a Mac, to open the menu. Type the name of a page, a project or an action. It does not search inside your files.
 
-![Command palette showing a matching project](/images/space/command-palette.png)
+![The menu, showing a matching project](/images/space/command-palette.png)
 
-- Choosing a project opens its file drawer in **Projects → Data → List**.
-- **Refresh this page** refreshes views that support it. Otherwise use the
-  page’s own **Refresh** or **Refresh status** control.
-- **New project** opens **Projects → Manage**, where **Add project** starts a clone.
-- **Copy link to this page** copies the current URL.
+You can also start these actions from the menu:
 
-On maps and pages that support search, **/** also opens the command menu. The navbar only shows a page's inline search field when it already has an active query. When that field is visible, the command menu can pass text to **Search “…” on this page**. Clear the field with its clear button or **Esc**. Page queries apply only to that page's loaded content; they are not a workspace-wide file-content search.
+- **New project** opens **Manage**, where you can add one.
+- **Refresh this page** gets the latest data, on pages that support it.
+- **Copy link to this page** copies the address.
 
-## A useful first walkthrough
+## Keyboard shortcuts
 
-1. In [Setup → Workspace](/docs/space/space-walk/setup), confirm your projects folder. Review runtime and watcher coverage in **Intelligence layer**.
-2. Open [Projects → Manage](/docs/space/space-walk/manage) to clone a repository or inspect a discovered project. Pin projects you visit often.
-3. Open **Projects → Data → List**, expand a project, and read a file. Use **Graph**, **Tree**, or **Timeline** for another view of the workspace.
-4. Use a project's **View activity** action in Manage to open its todos, open sessions, and watcher events in **Inbox → Activity**.
-5. Open [Agents](/docs/space/space-walk/sessions) for recorded usage and prompts. Continue running tasks in your runtime's own client or an API client.
-6. Handle incoming items in [Inbox](/docs/space/space-walk/inbox), and configure external app access in [Setup → Connectors](/docs/space/space-walk/connectors).
+| Press | To |
+|---|---|
+| 1, 2, 3 or 4 | Open Projects, Agents, Inbox or Setup |
+| Ctrl+K, or ⌘K on a Mac | Find a page, project or action |
+| ↑, ↓ and Enter | Choose and open a result |
+| Esc | Close the menu or clear a search |
 
-## Understand empty or unavailable views
+Number shortcuts pause while you type in a field.
 
-A project can have files without Git history, a watched runtime can lack aggregate telemetry, and an authorized connector can have polling disabled. Each guide explains its prerequisites and empty states.
+## If a view is empty
 
-Local project browsing does not require a connector account. Sharing and Connectors use external services and require their own configuration. The UI's bind address and authentication depend on how you run it; see [installation](/docs/space/install-space).
+- **Timeline** needs a project with Git commits.
+- **Agents** shows totals for Claude Code, Codex and Cursor. Totals for other agents don't appear there yet.
+- **Sharing** and **Connectors** need you to sign in. Browsing your files does not.
 
-For storage and runtime boundaries, read [Observability](/docs/space/observability) and [Auto-detection](/docs/space/auto-detection). For the separate replay tool, read [Session replay](/docs/space/space-walk/replay).
+## What to do next
+
+- [Your first project](/docs/space/first-space): add a project and see the result
+- [Sessions and cost](/docs/space/space-walk/sessions): see what your agents did
+- [What Space records](/docs/space/observability): learn what is kept and what is sent

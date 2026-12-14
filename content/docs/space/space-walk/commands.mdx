@@ -1,134 +1,76 @@
 ---
-title: Commands & Schedules
-description: Save commands, run them manually or on an interval, and inspect results in Setup or Inbox Jobs.
+title: Jobs
+description: Save a command and run it on a schedule, once at a set time, or whenever you choose.
 icon: Terminal
 ---
 
-<Lead>
-  **Setup → Commands** saves commands that run on the Space server's machine.
-  Run them on demand, or add an interval and optional first run time. Results
-  remain available in each command's **Inbox** drawer.
-</Lead>
+import { Callout } from "fumadocs-ui/components/callout";
 
-Open `/space/#/setup/commands`. An empty installation shows **No commands yet**;
-opening this page does not create or execute an example.
+A job is a command that Space runs for you on its own machine, such as a nightly test. You create jobs in **Setup**, then **Jobs**. You can run them and see results there or in **Inbox**, then **Jobs**.
 
-![Saved manual and interval commands with their latest results](/images/space/setup-commands.png)
+## Create a job
 
-## Add and run a command
+1. Go to **Setup**, then **Jobs**, and choose **New job**.
+2. Choose **Repeating** or **One time**.
+3. Choose when it runs. The form shows the next run times before you save.
+4. Enter a name and the command, such as `git status --short`.
+5. In **Run in folder**, enter the full path of your project. If you leave it blank, Space uses its own folder.
+6. Choose how long a run may take. It starts at 5 minutes.
+7. Choose **Save job**.
 
-1. Click **Add command** and enter a name and optional description.
-2. Enter **Command line or argv JSON**, such as `git status --short` or
-   `["git", "status", "--short"]`.
-3. Set **Working directory** when the command needs a particular checkout.
-   Leaving it blank uses the server's working directory.
-4. Set **Timeout (seconds)**. A timeout is required; the form starts at 30
-   seconds.
-5. Leave **Interval** blank for manual runs, then click **Save command**.
-6. Click **Run** when you want to execute it.
+| Kind | When it runs |
+|---|---|
+| Repeating | Every few minutes, hours or days, or hourly, daily or weekly at a time you pick |
+| One time, with a day | Once, at that day and time. It stays in the list afterwards |
+| One time, without a day | Only when you choose **Run now** |
 
-Commands execute with the server's permissions and inherited environment,
-without a shell. Shell operators in a command line are rejected; put multi-step
-work in a script and invoke the script explicitly. Definitions and output can
-contain sensitive data, so keep secrets out of command arguments.
+Times are in your own time zone. A daily time can move by an hour when daylight saving starts or ends.
 
-While a command runs, its row shows the start time and disables **Run**. The row
-updates automatically for an active run and shows the latest status, duration,
-and output preview after completion. A command cannot overlap itself; all jobs
-also share the server's concurrency limit. A conflict message means another
-run could not be started.
+<Callout type="warn">
+  A job runs with the same access as Space itself, and its output is saved. Don't put passwords or keys in a command.
+</Callout>
 
-## Add a schedule
+## What you can run
 
-Set **Interval (seconds)** to a positive whole number at least as long as the
-watcher tick. Optionally set **First run at** using the date and time in your
-browser's time zone. The form includes the UTC offset when it sends the start
-time to Space.
+A job runs one program directly, without a shell. Signs such as `|`, `&&`, `;` and `>` are not allowed. For more than one step, put the steps in a script and run the script.
 
-For example, an interval of `3600` with a first run at 09:00 schedules hourly
-slots from 09:00. A first run time in the past preserves that schedule and uses
-its next future slot. Leaving the first run time blank schedules the initial
-run one interval after creation. This is a fixed interval, not a recurring
-calendar-time rule.
+If an argument contains spaces, write the command as a list:
 
-After saving, check the **next** time on the command's row. **First run at** is
-only available when the command has an interval. Invalid intervals or start
-times leave the form open with an error.
-
-Automatic launches require **Intelligence layer → Update activity
-automatically** and the server scheduler (`XO_SCHEDULER_ENABLED`) to be enabled.
-The server must be running. Missed slots advance to the next interval instead
-of replaying every missed run.
-
-Manual **Run** still works when automatic collection is off or the job is
-disabled. It does not move the next scheduled time. Disabling automatic
-scheduling does not cancel a command already running.
-
-## Ask an agent to manage commands
-
-Click **Copy agent prompt**, paste it into your agent, and describe the command
-you want. The prompt gives the agent the `/api/schedules` API contract and your
-current UTC offset. It asks the agent to check for duplicates, use a working
-directory and timeout, keep commands manual unless you request a schedule, and
-verify the next run time.
-
-The page shows the full **Create job** endpoint for this Space. The agent must
-be able to reach that server; commands run there. The copied prompt directs the
-agent to use the API rather than editing scheduler files.
-
-## Read results and history
-
-Click a command's **Inbox** button to open its newest **20 runs**, newest first.
-Each result includes start and finish, manual/interval trigger, status, exit
-code, duration, and the recorded output tail. While the selected command is
-running, results refresh automatically; **Refresh** also reads them on demand.
-
-![Command results with status, duration, output, and local log path](/images/space/setup-command-runs.png)
-
-The drawer shows **Full log on this machine** and a **Copy log path** button.
-Under the configured Space data folder, the locations are:
-
-```text
-<state root>/logs/scheduler/<command-id>.log
-<state root>/scheduler/runs/<command-id>.jsonl
+```json
+["git", "commit", "-m", "Two words"]
 ```
 
-Use the path in the drawer; the Commands introduction can still show the older
-`scheduler/logs/` layout. Results are rendered as text. Opening a results drawer neither runs the command nor
-creates a triage item under **Inbox → Items**.
+## See the result
 
-| Result | Meaning |
-| --- | --- |
-| `ok` | The process completed with exit code zero. |
-| `failed` | The process returned a nonzero exit code. |
-| `timed_out` | The command exceeded its timeout. |
-| `missing_binary` | Its executable could not be found. |
-| `error` | The executor could not launch or complete the command normally. |
-| `lost` | An in-flight run could not be recovered after a server restart. |
-| `skipped` | An automatic run was due while the previous run was still active. |
+Choose **Results** on a job to see its last 20 runs, newest first, and the location of the full log.
 
-## Monitor scheduled jobs
+![Results of a job, with status, time taken and output](/images/space/setup-command-runs.png)
 
-Open **Inbox → Jobs** (`#/inbox/jobs`) to see commands that have an interval.
-Each row shows its cadence, enabled state, next due time, and latest result or
-running status. Manual-only commands remain in Setup.
+| Result | What it means |
+|---|---|
+| Succeeded | The command finished without an error |
+| Failed | The command ended with an error. Read its output |
+| Timed out | It took longer than the time you allowed, so Space stopped it |
+| Command not found | That program is not installed where Space runs |
+| Could not start | Space could not run the command. Check the folder and the command |
+| Interrupted | Space restarted while the job was running |
+| Skipped (still running) | The last run had not finished when the next one was due |
 
-![Inbox Jobs with cadence, next due time, and result controls](/images/space/jobs.png)
+## Let your agent add jobs
 
-**Results** opens the same command drawer. **Open Setup** takes you to Commands
-to edit or run a job. Jobs refreshes every 30 seconds, or every three seconds
-while a displayed job is running. This page monitors saved schedules; it does
-not add schedules or mark their runs seen/done.
+Choose **Copy agent prompt**, paste it into your agent, and say what you want, such as "run the tests in my-app every night at 9". The agent adds the job through the [Space API](/api-reference). It must run on a machine that can reach your Space.
 
-## Edit or delete a command
+## If a job does not run
 
-**Edit** updates the saved definition. Existing environment overrides, project
-association, and enabled state are preserved even though the form does not
-expose those fields. **Delete** removes the definition after confirmation and
-keeps its history and logs on disk. Deleting does not cancel an active process;
-its completion can still be collected on a later read or tick.
+- Space must be running. Runs missed while it was off are not repeated.
+- **Update activity automatically** must be on, in **Setup**, then **Intelligence layer**. **Run now** works without it.
+- A job marked **paused** does not run on its schedule.
 
-See [Setup → Server](/docs/space/space-walk/setup#restart-the-server) for local
-and HTTPS proxy access requirements, and the
-[storage guide](/docs/space/observability/storage#saved-commands-and-schedules)
-for scheduler files.
+## Change or delete a job
+
+Choose **Edit** or **Delete** on the job. Deleting it keeps its past results and log on your machine, and does not stop a run that has already started. See [where jobs are stored](/docs/space/observability/storage#jobs).
+
+## What to do next
+
+- [Inbox](/docs/space/space-walk/inbox): see results with your other items
+- [Jobs](/api-reference/jobs-api): manage jobs from your own code

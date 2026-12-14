@@ -42,11 +42,12 @@ export default async function Page({ params }: Props) {
   return (
     <DocsPage
       toc={page.data.toc}
+      // Pages end with "What to do next"
+      footer={{ enabled: false }}
       full={page.data.full}
-      // Full-bleed layout: on xl, sit the article beside the sidebar and let it
-      // grow wider than the 900px default instead of centering in a wide column
+      // Sit the article beside the sidebar, at a comfortable reading width
       className={
-        page.data.full ? undefined : "xl:mx-0 xl:max-w-[1100px] xl:px-12"
+        page.data.full ? undefined : "xl:mx-0 xl:max-w-[880px] xl:px-12"
       }
     >
       <DocsTitle>{page.data.title}</DocsTitle>

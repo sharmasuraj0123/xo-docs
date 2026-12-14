@@ -1,5 +1,5 @@
 {
-  "title": "Observability",
+  "title": "What Space records",
   "icon": "Activity",
-  "pages": ["index", "storage", "collection", "reading-data"]
+  "pages": ["reading-data", "collection", "storage", "../auto-detection"]
 }

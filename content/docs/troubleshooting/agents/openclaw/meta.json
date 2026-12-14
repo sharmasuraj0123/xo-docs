@@ -1,5 +1,7 @@
 {
-  "title": "OpenClaw Troubleshooting",
+  "title": "OpenClaw problems",
   "icon": "OpenClaw",
-  "pages": ["claude-usage-limits"]
+  "pages": [
+    "claude-usage-limits"
+  ]
 }

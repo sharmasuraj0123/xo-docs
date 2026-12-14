@@ -1,106 +1,52 @@
 ---
-title: Overview
-description: Browse projects, follow agent activity, inspect sessions, and connect your workspace with XO Space.
+title: What Space is
+description: One place to see your projects and what your coding agents did in them.
 icon: Blocks
 ---
 
 import { Cards, Card } from "@/components/card";
-import { Callout } from "fumadocs-ui/components/callout";
 
-<Lead>
-  XO Space is an open-source local server and browser interface for the projects
-  and coding agents on your machine. It brings files, todos, git history,
-  sessions, and costs into one workspace.
-</Lead>
+Space is a free, open-source app that runs on your own machine and opens in your browser. Keep using your agents as you do now. Space shows their work: files, sessions, cost and history.
 
-Space works with the agents you already use. It can send a prompt to a configured
-runtime through its API and read activity from supported native session stores.
-You can also keep working in your usual terminal or editor and use Space to
-inspect the results.
+![Space opens on the Projects map](/images/space/dashboard.png)
 
-![Projects open on Overview, with project nodes grouped by purpose](/images/space/dashboard.png)
-
-*Screenshots in this section use fictional workspace data.*
-
-<Callout type="info">
-  These guides follow [xo-space revision 4b1a580](https://github.com/quirq-ai/xo-space/tree/4b1a580)
-  from September 15, 2026: the Projects and Agents redesigns, guided Setup,
-  command palette, scheduled jobs, and storage reorganization. The public
-  installer follows the release branch `main`, which can differ from this
-  development revision. See the [UI guide](/docs/space/space-walk) and
-  [installation options](/docs/space/install-space).
-</Callout>
+*The screenshots use made-up data.*
 
 ## What you can do
 
-| Area | Use it to |
+| Tab | Use it to |
 |---|---|
-| **Projects** | Start in Overview, browse Data through List/Graph/Tree, inspect Git dates in Timeline, and clone, share, pin, or remove repositories in Manage. |
-| **Agents** | Compare available runtime telemetry in Overview, inspect Sessions, review model/tool/weekly Trends, and check sources in Configure. |
-| **Inbox** | Review incoming Items, connection events, scheduled Jobs, project Activity, and Sharing activity. |
-| **Setup** | Set Workspace roots and the Intelligence layer, connect apps, manage Secrets and Commands, and update or restart the Server. |
+| **Projects** | Browse your files, follow Git history, and add or share a project |
+| **Agents** | See sessions, prompts, models and cost |
+| **Inbox** | Handle new items and check on scheduled jobs |
+| **Setup** | Choose your folders, connect apps and manage the server |
 
-Space opens on **Projects → Overview**. The primary keyboard shortcuts are
-Projects `1`, Agents `2`, Inbox `3`, and Setup `4`, when a form field is not
-focused. **Search**, **⌘K** on macOS, or **Ctrl+K** elsewhere opens the command
-palette for pages and projects.
-
-**Wiki** at the top right opens the local quick start and topic directory in the
-same tab. Its **Open docs** links open detailed guides in new tabs. **GitHub**
-beside Wiki opens the source repository in a new tab.
+[Find your way around Space](/docs/space/space-walk) shows each one.
 
 ## A project is a folder
 
-Every eligible direct child folder of the configured **XO projects root** appears
-as a project. **Projects → Manage → Add project** clones an existing Git
-repository. Space creates missing canonical `.xo/` records for cloned projects
-and folders found by the watcher. Scaffolding a new project through the API also
-adds operating documents and memory folders; an ordinary clone does not.
+Space shows each folder inside your projects folder as a project. Your files stay where they are. Space keeps its own records next to them, in `.xo` and `.quirq`. Your agents keep their conversations in their own folders. See [What Space records](/docs/space/observability).
 
-Space keeps three kinds of data separate:
+## Which agents work with it
 
-- **Your project:** source files, documents, and portable `.xo/` records such as
-  project identity and todos.
-- **Machine-local state:** `.quirq/` holds configuration, watcher state, project
-  telemetry, workspace aggregates, and Inbox state.
-- **Native agent stores:** conversations remain in the runtime's own storage.
+| Agent | See its activity | See its use and cost | Use it from the [API](/api-reference) |
+|---|---|---|---|
+| Claude Code | Yes | Yes | Yes |
+| Codex | Yes | Use only | Yes |
+| Cursor | Sessions only | Use only | No |
+| OpenClaw, Hermes, Antigravity | Yes | Not yet | Yes |
 
-The [first-run guide](/docs/space/first-space) shows how to choose the root, create
-a project, and make its first piece of work visible.
+Space finds these agents by itself. See [How Space finds your agents](/docs/space/auto-detection).
 
-## Runtime support
+## Where it runs
 
-Claude Code, Codex, OpenClaw, Hermes, and Antigravity have chat adapters and native
-session support. The active chat runtime is selected separately from the sources
-Space observes. Cursor contributes read-only session telemetry.
+Space runs on Linux, macOS, and Windows with WSL. You don't need an XO account. If you are not signed in to XO, it sends nothing to XO.
 
-The **Agents dashboard** currently aggregates Claude Code, Codex, and Cursor
-telemetry. Coverage varies by source: a missing cost or token breakdown is shown
-as unavailable or estimated. See [runtime discovery](/docs/space/auto-detection)
-and [observability](/docs/space/observability) for the distinction between chat,
-watcher activity, and the Agents dashboard.
+XO can also host one for you. See [Where to run your Space](/docs/where-to-run).
 
-## Local or managed
-
-Run Space on Linux or macOS, or inside WSL on Windows. The default local install
-binds to loopback, needs no XO account for local browsing, and runs while its
-server process is alive. Agent execution still needs the appropriate runtime and
-its authentication.
-
-[XO Managed Cloud](https://app.xo.builders/) provides a hosted Space. Available
-runtimes, credentials, integrations, and network access depend on that workspace's
-configuration; the shared server code does not make every deployment identical.
-
-A signed-out local install sends no XO usage summary. Linking it with an XO
-credential enables a daily usage summary; sharing and connected services make
-additional network requests when configured. Read [what is stored and
-reported](/docs/space/observability#what-is-stored-and-reported).
-
-## Get started
+## Start
 
 <Cards>
-  <Card title="Install Space" description="Choose a workspace, run the server, and check Setup." href="/docs/space/install-space" />
-  <Card title="Your first Space" description="Create a project and follow a small task through the UI." href="/docs/space/first-space" />
-  <Card title="Explore the interface" description="Guides to every tab and project lens." href="/docs/space/space-walk" />
-  <Card title="Use the Claude Code plugin" description="Discover, install, and start your local server from Claude Code." href="/docs/space/install-space-as-a-skill/claude-code" />
+  <Card title="Install Space" description="Run one command in the folder that holds your projects." href="/docs/space/install-space" />
+  <Card title="Your first project" description="Add a project, let your agent work in it, and see the result." href="/docs/space/first-space" />
 </Cards>

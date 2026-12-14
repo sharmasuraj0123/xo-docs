@@ -1,19 +1,22 @@
 {
   "title": "XO Documentation",
   "pages": [
+    "---Get started---",
     "index",
-    "---XO Space Engine---",
-    "space",
-    "---Deployment---",
-    "cloud",
+    "where-to-run",
+    "---Space---",
+    "...space",
+    "---XO Cloud---",
+    "...cloud",
+    "---Deploy apps---",
     "launchpad",
     "---Agents---",
-    "agents",
-    "---Capabilities---",
-    "setup",
-    "---Reference---",
-    "glossary",
+    "...agents",
+    "---Connect---",
+    "...setup",
+    "---Help---",
     "troubleshooting",
+    "glossary",
     "changelog"
   ]
 }

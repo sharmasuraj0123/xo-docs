@@ -1,5 +1,7 @@
 {
-  "title": "Agent Troubleshooting",
+  "title": "Agent problems",
   "icon": "Bot",
-  "pages": ["openclaw"]
+  "pages": [
+    "openclaw"
+  ]
 }

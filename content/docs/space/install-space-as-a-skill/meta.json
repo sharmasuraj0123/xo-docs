@@ -1,5 +1,5 @@
 {
-  "title": "Install Space with a Skill",
+  "title": "Install from your agent",
   "icon": "Puzzle",
   "pages": ["claude-code", "codex"]
 }

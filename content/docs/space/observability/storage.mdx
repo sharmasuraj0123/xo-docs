@@ -1,5 +1,5 @@
 ---
-title: Where the data lives
+title: Where records are stored
 description: A catalog of portable project records, machine-local history and controls, native agent stores, credentials, and temporary data.
 icon: Database
 ---
@@ -171,9 +171,9 @@ polling data does not retroactively delete its copied Inbox items. See the
 [collectors](https://github.com/quirq-ai/xo-space/blob/4b1a580/services/connections/collectors.py),
 and [sharing state](https://github.com/quirq-ai/xo-space/blob/4b1a580/services/cowork_agent/project_sharing/state.py).
 
-## Saved commands and schedules
+## Jobs
 
-[Setup → Commands](/docs/space/space-walk/commands) uses the existing scheduler for both manual commands and interval jobs. Their files live under the machine-local state root, outside project `.xo` folders:
+[Setup → Jobs](/docs/space/space-walk/commands) uses the existing scheduler for both manual commands and interval jobs. Their files live under the machine-local state root, outside project `.xo` folders:
 
 ```text
 <state root>/
@@ -184,9 +184,9 @@ and [sharing state](https://github.com/quirq-ai/xo-space/blob/4b1a580/services/c
 └── logs/scheduler/<id>.log # appended full command output
 ```
 
-A manual definition has no interval and never launches from a watcher tick. **Run** launches it explicitly; status reads collect completed results even when the watcher is off. Interval jobs share the same executor, concurrency limit, history, and logs. A server restart cannot resume a command: a remaining running marker is recorded as `lost` when reconciled.
+A manual definition has no interval and never launches from a watcher tick. **Run now** launches it explicitly; status reads collect completed results even when the watcher is off. Interval jobs share the same executor, concurrency limit, history, and logs. A server restart cannot resume a command: a remaining running marker is recorded as `lost` when reconciled.
 
-Deleting a saved definition retains its history and logs and does not cancel an active process. Its eventual result can still be collected while the server remains running. Those files can outlive the command's row in Setup. The Quirq state view labels the directory and its files without returning their contents. The Commands API shows definitions and run output.
+Deleting a saved definition retains its history and logs and does not cancel an active process. Its eventual result can still be collected while the server remains running. Those files can outlive the job's row in Setup. The Quirq state view labels the directory and its files without returning their contents. The `/api/schedules` API shows definitions and run output.
 
 ## Configuration, credentials, logs, and scheduled work
 
@@ -347,5 +347,5 @@ both exist. Destination precedence is deliberate. The implementation details
 are in [runtime migration](https://github.com/quirq-ai/xo-space/blob/4b1a580/services/cowork_agent/visualizer/migrate.py),
 [workspace migration](https://github.com/quirq-ai/xo-space/blob/4b1a580/services/cowork_agent/visualizer/workspace/views.py),
 and each store linked above. Continue with
-[collection and controls](/docs/space/observability/collection) to understand
+[How Space collects data](/docs/space/observability/collection) to understand
 which data is regenerated, retained, or sent to another service.

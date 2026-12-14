@@ -1,5 +1,5 @@
 ---
-title: Setup & Quirq State
+title: Setup in Space
 description: Set up your workspace and agent, manage secrets and connectors, and apply changes through Server controls.
 icon: Settings
 ---
@@ -9,7 +9,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 <Lead>
   **Setup** separates initial setup from ongoing management. Start with
   **Workspace** and **Intelligence layer**, then use **Connectors**, **Secrets**,
-  **Commands**, and **Server** as needed.
+  **Jobs**, and **Server** as needed.
 </Lead>
 
 ![Setup Workspace with identity, folders, and section navigation](/images/space/setup.png)
@@ -24,7 +24,7 @@ banner distinguishes unsaved edits from saved changes that require a restart.
 | Intelligence layer | Choose the agent for new chats and configure activity collection | `#/setup/intelligence` |
 | Connectors | Connect workspace tools and account apps | `#/setup/connectors` |
 | Secrets | Add, replace, or remove environment values | `#/setup/secrets` |
-| Commands | Save, run, and schedule commands; read their results | `#/setup/commands` |
+| Jobs | Save, run, and schedule commands; read their results | `#/setup/commands` |
 | Server | Restart, check updates, and inspect technical details | `#/setup/server` |
 
 Use the sidebar or the [command palette](/docs/space/space-walk#search-and-quick-actions)
@@ -176,21 +176,12 @@ guidance.
   before updating.
 </Callout>
 
-## Run saved commands
+## Add jobs
 
-Open **Commands** to add a manual command or an interval schedule. **Copy agent
-prompt** supplies instructions for an agent to manage commands through the
-Space API. Nothing is seeded or run when you open the page.
-
-Follow [Commands & schedules](/docs/space/space-walk/commands) for command fields,
-start times, execution, and results.
-
-### Read results and history
-
-Each saved command's **Inbox** button opens its newest 20 runs and local log
-path. Scheduled commands also appear under **Inbox → Jobs**, where **Results**
-opens the same drawer. See
-[command results](/docs/space/space-walk/commands#read-results-and-history).
+Open **Jobs** to save a command and run it on a schedule, once at a set time, or
+whenever you choose **Run now**. Nothing is added or run when you open the page.
+See [Jobs](/docs/space/space-walk/commands) for the steps and for what each
+result means.
 
 ## Open Quirq state
 
@@ -205,3 +196,8 @@ Portable project metadata lives in project `.xo/` folders. Machine-local
 materialized records and operational state live under the configured Space data
 folder. Follow each row's effective location and the
 [storage map](/docs/space/observability/storage) for the current layout.
+
+## What to do next
+
+- [Connectors](/docs/space/space-walk/connectors): connect your apps
+- [How Space finds your agents](/docs/space/auto-detection): fix an agent that is missing

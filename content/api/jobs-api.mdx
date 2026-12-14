@@ -1,0 +1,72 @@
+---
+title: Jobs
+description: Save commands, run them on a schedule and read the results.
+icon: Play
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+A job is a command that Space runs on its own machine. See [Jobs](/docs/space/space-walk/commands) for how they work in Space.
+
+<Callout type="info">
+  Creating, changing and running jobs works only from the machine Space runs on.
+</Callout>
+
+## Create a job
+
+<Endpoint method="POST" path="/api/schedules" />
+
+<Fields>
+  <Field name="name" required>Up to 64 letters, numbers, spaces, dots, dashes or underscores.</Field>
+  <Field name="command.argv" required>The program and its arguments, as a list.</Field>
+  <Field name="command.timeout" required>Stop a run after this many seconds.</Field>
+  <Field name="command.cwd">The full path of the folder to run in.</Field>
+  <Field name="every_seconds">How often to repeat. Leave it out to run once, or only when asked.</Field>
+  <Field name="first_run_at">When to run first, with a time zone, such as `2026-12-15T21:00:00+01:00`.</Field>
+  <Field name="description">What the job does.</Field>
+  <Field name="enabled">Send `false` to save it paused.</Field>
+</Fields>
+
+```bash title="Run the tests every night at 9"
+curl -X POST http://localhost:5002/api/schedules \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "name": "Nightly tests",
+    "command": {
+      "argv": ["npm", "test"],
+      "cwd": "/home/me/work/my-app",
+      "timeout": 600
+    },
+    "every_seconds": 86400,
+    "first_run_at": "2026-12-15T21:00:00+01:00"
+  }'
+```
+
+Check `next_run` in the response to see when it will run.
+
+## Run it and read the results
+
+| Request | What it does |
+|---|---|
+| `GET /api/schedules` | Lists every job |
+| `GET /api/schedules/{job_id}` | Shows one job |
+| `POST /api/schedules/{job_id}/run` | Runs it now |
+| `GET /api/schedules/{job_id}/runs` | Returns its last 20 runs, and the path of the full log |
+| `PUT /api/schedules/{job_id}` | Replaces the whole job. Send every field again |
+| `DELETE /api/schedules/{job_id}` | Deletes the job. Its past results stay on disk |
+
+A `409` when you run a job means it is already running, or too many jobs are. A run's `status` is one of these:
+
+| Status | What it means |
+|---|---|
+| `ok` | It finished without an error |
+| `failed` | It ended with an error. Read `output_tail` |
+| `timed_out` | It took longer than `timeout` |
+| `missing_binary` | That program is not installed |
+| `error` | Space could not start it |
+| `lost` | Space restarted while it was running |
+| `skipped` | The last run had not finished |
+
+## What to do next
+
+- [Inbox](/api-reference/inbox-api): add an item when something finishes

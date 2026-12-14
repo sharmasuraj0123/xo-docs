@@ -1,44 +1,231 @@
 ---
 title: Troubleshooting
-description: Start with the symptom, service, or exact error you are seeing.
+description: Find the message you see in Space, XO Cloud, OpenClaw or Launchpad, and fix it step by step.
 icon: CircleHelp
+full: true
 ---
 
-import { Cards, Card } from "@/components/card";
+{/*
+  Every title is a message the product shows, or close to it. Check the code
+  before you add or change one:
+  install, space: quirq-ai/xo-space (install.sh, space_ui)
+  cloud: xo-swarm    launchpad: xo-swarm and xo-swarm-api
+*/}
 
-Start with the part of XO that is failing. The most complete agent-specific
-coverage currently focuses on OpenClaw; the other links take you to the
-relevant setup or space checks.
+<Troubleshooter>
+<Problem id="port-in-use" area="install" title="Port 5002 is already in use" where="In the terminal, when you start Space" guide="Install Space on your machine" href="/docs/space/install-space">
 
-<Cards>
-	<Card
-		icon={<span className="icon-[mingcute--chat-2-ai-fill] size-6" />}
-		title="OpenClaw errors"
-		description="Fix gateway-token errors, unresponsive agents, failed startups, 502s, and model-provider problems."
-		href="/docs/troubleshooting/agents/openclaw"
-	/>
-	<Card
-		icon={<span className="icon-[ph--monitor-fill] size-6" />}
-		title="Space or IDE access"
-		description="Check machine state, service readiness, browser IDE access, and restart controls."
-		href="/docs/getting-started/manage-space"
-	/>
-	<Card
-		icon={<span className="icon-[ph--cpu-fill] size-6" />}
-		title="Model authentication"
-		description="Review OAuth and API-key setup, then use the path supported by your selected agent."
-		href="/docs/setup/models"
-	/>
-	<Card
-		icon={<span className="icon-[ph--chat-circle-fill] size-6" />}
-		title="Messaging channels"
-		description="Check agent compatibility, credentials, save state, gateway restart, and connection status."
-		href="/docs/setup/compatibility"
-	/>
-	<Card
-		icon={<span className="icon-[ph--rocket-fill] size-6" />}
-		title="Launchpad deployment"
-		description="Fix Launchpad deployments that won't go live, failing health checks, and domains stuck on DNS."
-		href="/docs/launchpad/reference/troubleshooting"
-	/>
-</Cards>
+**Why it happens:** Space is probably running already. If not, another program is using the port.
+
+1. Look for another terminal running Space. Use that one, or press `Ctrl+C` in it.
+2. Or start Space on another port, and open the address it prints:
+
+```bash
+PORT=5010 ./xo-space/install.sh
+```
+
+</Problem>
+<Problem id="linux-permissions" area="install" title="This drive does not keep Linux permissions" where="In the terminal, on Windows with WSL" guide="Install Space on your machine" href="/docs/space/install-space">
+
+**Why it happens:** You ran the installer in a Windows folder, such as one under `/mnt/c`. Space runs only from a Linux folder.
+
+1. Make a folder inside WSL and go to it:
+
+```bash
+mkdir -p ~/projects && cd ~/projects
+```
+
+2. Run the installer again from that folder.
+
+</Problem>
+<Problem id="uv-not-on-path" area="install" title="uv was installed but is not on PATH" where="In the terminal, during the first install" guide="Install Space on your machine" href="/docs/space/install-space">
+
+**Why it happens:** The installer added a tool called uv, but your terminal can't find it yet.
+
+1. Add its folder for this terminal:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+2. Run the installer again.
+
+</Problem>
+<Problem id="local-changes" area="install" title="It has local changes, skipping the update" where="In the terminal, when you update Space">
+
+**Why it happens:** You or an agent changed files inside the `xo-space` folder. The installer keeps those changes and starts the version you have.
+
+1. See what changed:
+
+```bash
+git -C xo-space status
+```
+
+2. Save or undo the changes, then run the installer again to update.
+
+</Problem>
+<Problem id="space-unreachable" area="space" title="xo-space is unreachable" where="In any view in Space" guide="Install Space on your machine" href="/docs/space/install-space">
+
+**Why it happens:** The Space page is open, but the server behind it has stopped. This happens when its terminal is closed.
+
+1. Open a terminal in your projects folder.
+2. Start Space, then reload the page:
+
+```bash
+./xo-space/install.sh
+```
+
+</Problem>
+<Problem id="no-projects" area="space" title="No projects yet" where="In Projects" guide="Your first project" href="/docs/space/first-space">
+
+**Why it happens:** Space found no folders in your projects folder. It lists only the folders directly inside it.
+
+1. In **Setup**, choose **Workspace** and check **Projects folder**.
+2. Move a project into that folder, or add one from **Projects**, then **Manage**.
+
+</Problem>
+<Problem id="no-sessions" area="space" title="No sessions in this window" where="In Agents" guide="Sessions and cost" href="/docs/space/space-walk/sessions">
+
+**Why it happens:** Your agent has no sessions in the dates you chose, or its source is turned off. Only Claude Code, Codex and Cursor appear here.
+
+1. Choose a longer time.
+2. Turn on more sources.
+
+</Problem>
+<Problem id="sources-unavailable" area="space" title="Selected sources are unavailable" where="In Agents" guide="How Space finds your agents" href="/docs/space/auto-detection">
+
+**Why it happens:** Space can't read the sessions of the agents you selected.
+
+1. Choose another source, or open **Configure** to see which source has a problem.
+2. Fix that source, then choose **Refresh**.
+
+</Problem>
+<Problem id="space-stopped" area="cloud" title="Stopped" where="At the top of your Space" guide="Manage a Space" href="/docs/cloud/manage-space">
+
+**Why it happens:** XO stops Spaces after a set time, which depends on your plan. Someone may also have stopped it.
+
+1. Choose **Start**.
+2. Wait until it says **Ready**, then open your agent.
+
+</Problem>
+<Problem id="api-down" area="cloud" title="API: Down" where="At the top of your Space" guide="Manage a Space" href="/docs/cloud/manage-space">
+
+**Why it happens:** The Space is not answering. It may still be starting.
+
+1. Wait for it to change to **API: Up**.
+2. If it stays down, choose **Stop**, then **Start**.
+
+</Problem>
+<Problem id="space-name" area="cloud" title="Space name must start with a letter or number" where="When you create a Space" guide="Launch a Space" href="/docs/cloud/launch-first-agent">
+
+**Why it happens:** The name has a character XO does not allow.
+
+1. Use only letters, numbers and hyphens, and no spaces or underscores.
+2. Keep it to 32 characters or fewer.
+
+</Problem>
+<Problem id="not-supported" area="cloud" title="Not supported" where="In Setup, then Models" guide="Connect a model" href="/docs/setup/models">
+
+**Why it happens:** The agent in this Space can't use that subscription.
+
+1. Sign in with a provider that shows **Connect**, or add an API key.
+2. To use that subscription, create a Space with an agent that accepts it.
+
+</Problem>
+<Problem id="channel-no-reply" area="cloud" title="Your agent does not reply after you change a chat channel" where="In Telegram or Slack" guide="Channels" href="/docs/setup/channels">
+
+**Why it happens:** Channel changes start working only after a restart.
+
+1. On the home screen, choose **OpenClaw Restart** or **Hermes Restart**.
+2. Wait a minute, then send the agent a message.
+
+</Problem>
+<Problem id="llm-request-rejected" area="cloud" title="LLM request rejected" where="In a reply from OpenClaw" guide="OpenClaw" href="/docs/agents/openclaw">
+
+**Why it happens:** OpenClaw is signed in with a Claude plan, and the plan does not cover what OpenClaw uses.
+
+1. Add an Anthropic key, or use another provider. Follow [Change its model](/docs/agents/openclaw#change-its-model).
+2. Choose **OpenClaw Restart** on the home screen.
+
+</Problem>
+<Problem id="gateway-token" area="cloud" title="OpenClaw asks for a gateway token" where="When you open OpenClaw Gateway" guide="OpenClaw" href="/docs/agents/openclaw">
+
+**Why it happens:** OpenClaw wants its token. XO sets it to the name of your Space.
+
+1. Type the name of your Space, exactly as you wrote it.
+
+</Problem>
+<Problem id="nothing-listening" area="launchpad" title="Nothing is listening on port 3000" where="On the deployment's Overview" guide="Port and health check" href="/docs/launchpad/manage/port-and-health-check">
+
+**Why it happens:** Launchpad sends visitors to one port, but your app is not answering there. The number is the port you set.
+
+1. In **Settings**, change the port to the one your app uses.
+2. Make sure your app accepts outside connections, on `0.0.0.0` and not only `localhost`.
+
+</Problem>
+<Problem id="health-check-404" area="launchpad" title="The health check answers HTTP 404" where="On the deployment's Overview" guide="Port and health check" href="/docs/launchpad/manage/port-and-health-check">
+
+**Why it happens:** Launchpad checks one path before it sends visitors to a release. Your app returned an error for that path.
+
+1. In **Settings**, set a health check path that works in your app.
+2. Or leave the path empty, so Launchpad checks only the port.
+
+</Problem>
+<Problem id="crashing" area="launchpad" title="Crashing, restarting" where="On the deployment's Overview" guide="Logs and activity" href="/docs/launchpad/manage/logs-and-activity">
+
+**Why it happens:** Your app starts and then exits. One possible cause is an image built on a Mac with Apple silicon, which can't run on Launchpad.
+
+1. Open **Logs** and turn on **Previous** to see why it stopped.
+2. If you built the image on that kind of Mac, build it like this and push it again:
+
+```bash
+docker build --platform linux/amd64 -t <repository>:latest .
+```
+
+</Problem>
+<Problem id="out-of-memory" area="launchpad" title="Out of memory" where="On the deployment's Overview" guide="Limits and sizes" href="/docs/launchpad/reference/limits">
+
+**Why it happens:** Your app used more memory than its size allows.
+
+1. Reduce the memory your app uses.
+2. Or create a new deployment with a larger size. You can't change the size of this one.
+
+</Problem>
+<Problem id="app-limit" area="launchpad" title="App limit reached (5)" where="When you create a deployment" guide="Limits and sizes" href="/docs/launchpad/reference/limits">
+
+**Why it happens:** Your account has 5 deployments. Stopped ones count too.
+
+1. Delete a deployment you no longer need.
+2. Create the new one again.
+
+</Problem>
+<Problem id="change-in-progress" area="launchpad" title="Another change to this app is in progress" where="When you deploy, restart or change settings">
+
+**Why it happens:** The last change has not finished.
+
+1. Wait a moment, then try again.
+
+</Problem>
+<Problem id="first-build" area="launchpad" title="Waiting for the first build" where="On a GitHub repo deployment" guide="Deploy from a GitHub repo" href="/docs/launchpad/deploy/github-repo">
+
+**Why it happens:** GitHub has not finished building your app, or the build failed.
+
+1. Open the **Actions** tab of your repo on GitHub.
+2. Open the latest run. If it failed, fix the error it shows and push again.
+
+</Problem>
+<Problem id="waiting-for-dns" area="launchpad" title="Waiting for DNS" where="In Domains" guide="Custom domains" href="/docs/launchpad/manage/custom-domains">
+
+**Why it happens:** Launchpad can't see the records for your domain yet.
+
+1. Check that each record matches the one Launchpad shows.
+2. Wait a few minutes, then choose **Check DNS**.
+
+</Problem>
+</Troubleshooter>
+
+## Not listed here?
+
+Choose **Ask AI** at the top and paste the whole message. For more Launchpad messages, see [Launchpad troubleshooting](/docs/launchpad/reference/troubleshooting).
+
+Still not working? In XO, choose **Report a Bug** in the sidebar. Say what you did, and include the message.

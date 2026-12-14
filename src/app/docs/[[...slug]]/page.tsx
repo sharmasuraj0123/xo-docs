@@ -9,12 +9,18 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import { DocsBody, DocsPage } from "fumadocs-ui/page";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import type { ComponentProps } from "react";
 import { getMDXComponents } from "@/components/mdx";
 import { siteUrl } from "@/lib/shared";
 import { getPageImage, getPageMarkdownUrl, source } from "@/lib/source";
 
 interface Props {
   params: Promise<{ slug?: string[] }>;
+}
+
+/** A Markdown image that opens full size on click (Fumadocs' ImageZoom). */
+function ZoomImage(props: ComponentProps<"img">) {
+  return <ImageZoom {...(props as ComponentProps<typeof ImageZoom>)} />;
 }
 
 export default async function Page({ params }: Props) {
@@ -36,7 +42,7 @@ export default async function Page({ params }: Props) {
           <MDX
             components={getMDXComponents({
               a: createRelativeLink(source, page),
-              ...(isLaunchpad && { img: ImageZoom }),
+              ...(isLaunchpad && { img: ZoomImage }),
             })}
           />
         </DocsBody>
@@ -68,7 +74,7 @@ export default async function Page({ params }: Props) {
           components={getMDXComponents({
             a: createRelativeLink(source, page),
             // Launchpad screenshots open full size on click.
-            ...(isLaunchpad && { img: ImageZoom }),
+            ...(isLaunchpad && { img: ZoomImage }),
           })}
         />
       </DocsBody>

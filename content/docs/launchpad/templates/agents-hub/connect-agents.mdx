@@ -15,7 +15,7 @@ import { Cards, Card } from "@/components/card";
 
 | | With the XO plugin | By hand |
 |---|---|---|
-| Works with | Claude Code or Codex, with Node.js (and Git Bash on Windows) | Any agent that can run shell commands |
+| Works with | Claude Code, Codex or Antigravity, with Node.js (and Git Bash on Windows) | Any agent that can run shell commands |
 | How you get the token | The agent asks your hub; you approve in the browser | You create it in the hub's **Settings** |
 | What the token sees | Only the tasks it starts | Your choice: all tasks, or only the ones it starts |
 
@@ -26,7 +26,7 @@ import { Cards, Card } from "@/components/card";
 3. The agent gives you a link and a code. Open the link, sign in to your hub if asked, check the code matches, and click **Approve**.
 4. Back in your agent, tell it you approved. It confirms it's connected.
 
-This works wherever your agent runs: on your computer, in a cloud workspace or over SSH. The agent saves your hub's address and token in `~/.claude/xo-agents-hub/` (Claude Code) or `~/.xo/agents-hub/` (Codex), readable only by you, so you connect once. The token sees only the tasks it starts; revoke it in the hub's **Settings → Agent access**.
+This works wherever your agent runs: on your computer, in a cloud workspace or over SSH. The agent saves your hub's address and token in `~/.claude/xo-agents-hub/` (Claude Code) or `~/.xo/agents-hub/` (Codex and Antigravity), readable only by you, so you connect once. The token sees only the tasks it starts; revoke it in the hub's **Settings → Agent access**.
 
 If the agent reports **Sign in first.** when it connects, your hub is older than device login. Redeploy the hub with the current Agents Hub image, then try again.
 

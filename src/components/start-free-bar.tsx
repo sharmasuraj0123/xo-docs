@@ -12,27 +12,39 @@ const HIDE_NEAR_BOTTOM_PX = 160;
 const BAR_HEIGHT_PX = 60;
 
 /**
- * The question handed to the reader's own AI: the whole docs (llms-full.txt)
- * and the page they're on, as Markdown where the site serves it.
+ * The question handed to the reader's own AI. It points at the page they're
+ * on and at that section's own full-text file, both small enough to read
+ * whole, and keeps the AI to these docs.
  */
-function askPrompt() {
+function askPrompt(sections: string[]) {
   const { origin, pathname, href } = window.location;
-  const page = pathname.startsWith("/docs") ? `${origin}${pathname}.mdx` : href;
-  return `Read the XO docs at ${origin}/llms-full.txt and this page: ${page}. Then help me with my question about XO: `;
+  const onDocs = pathname.startsWith("/docs");
+  const page = onDocs ? `${origin}${pathname}.mdx` : href;
+  const key = onDocs ? pathname.split("/")[2] : undefined;
+  const section =
+    key && sections.includes(key)
+      ? `${origin}/llms/${key}-full.txt`
+      : `${origin}/llms.txt`;
+  return [
+    "Answer using only the XO docs below. Don't search other websites or use their images. If the docs don't cover it, say so.",
+    `This page: ${page}`,
+    `Its section of the docs: ${section}`,
+    "My question: ",
+  ].join("\n");
 }
 
 /**
- * Fixed bottom bar: Ask AI (in the reader's own AI, or here) + Open Swarm.
+ * Fixed bottom bar: Ask AI (in the reader's own AI) + Open Swarm.
  * Client-only (scroll / AI context). Always available after mount; hides near
  * the document bottom so the site footer and social links are not covered.
  * Reserves bottom padding while shown.
  */
-export function StartFreeBar() {
+export function StartFreeBar({ sections }: { sections: string[] }) {
   const [awayFromFooter, setAwayFromFooter] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const { open, setOpen } = useAISearchContext();
+  const { open } = useAISearchContext();
 
   useEffect(() => {
     const update = () => {
@@ -93,14 +105,14 @@ export function StartFreeBar() {
 
   const openIn = (base: string) => {
     window.open(
-      `${base}${encodeURIComponent(askPrompt())}`,
+      `${base}${encodeURIComponent(askPrompt(sections))}`,
       "_blank",
       "noopener,noreferrer",
     );
     setMenuOpen(false);
   };
   const copyPrompt = async () => {
-    await navigator.clipboard.writeText(askPrompt());
+    await navigator.clipboard.writeText(askPrompt(sections));
     setCopied(true);
     setTimeout(() => {
       setCopied(false);
@@ -160,22 +172,6 @@ export function StartFreeBar() {
                   aria-hidden="true"
                 />
                 {copied ? "Copied" : "Copy for any AI"}
-              </button>
-              <div className="my-1 border-t border-fd-border" />
-              <button
-                type="button"
-                role="menuitem"
-                className={item}
-                onClick={() => {
-                  setMenuOpen(false);
-                  setOpen(true);
-                }}
-              >
-                <span
-                  className="icon-[ph--chat-circle] size-4"
-                  aria-hidden="true"
-                />
-                Ask here
               </button>
             </div>
           ) : null}

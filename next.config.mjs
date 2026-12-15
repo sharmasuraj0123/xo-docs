@@ -17,6 +17,12 @@ const config = {
         destination: "/docs/launchpad/ai",
         permanent: true,
       },
+      // The Launchpad FAQ was removed: its answers live on the topic pages
+      {
+        source: "/docs/launchpad/reference/faq",
+        destination: "/docs/launchpad",
+        permanent: true,
+      },
       // Install the plugin, Connect over MCP and Connect your agent merged into
       // Use with AI agents
       {

@@ -58,13 +58,13 @@ export const AGENTS: Agent[] = [
     logo: { brand: "anthropic" },
     steps: [
       "Open Plugins: in the sidebar, or Settings → Plugins",
-      "Click Add and add a custom connector",
+      "Click Add → Add custom connector",
       "Name it XO, paste the URL, click Connect",
     ],
     field: { value: MCP_URL },
     hint: "Then sign in with XO. Works on claude.ai, Desktop and mobile.",
     other: [
-      `With the skills too: in Plugins, click Add, add the plugin marketplace ${MARKETPLACE} and install XO.`,
+      `With the skills too: in Plugins, click Add → Add marketplace, enter ${MARKETPLACE}, then install XO.`,
     ],
   },
   {
@@ -122,8 +122,16 @@ export const AGENTS: Agent[] = [
     name: "Antigravity",
     logo: { brand: "antigravity" },
     more: true,
-    field: { value: `agy mcp add ${SERVER} ${MCP_URL}` },
-    hint: "Then sign in with XO when Antigravity asks.",
+    field: {
+      value: "agy plugin install https://github.com/quirq-ai/xo-plugins",
+    },
+    hint: "Then in agy, run /mcp, choose xo_xo and Authenticate with XO. Needs Antigravity CLI 1.5.9 or later.",
+    other: [
+      {
+        label: "MCP server only, without the skills",
+        value: `agy mcp add ${SERVER} ${MCP_URL}`,
+      },
+    ],
   },
   {
     id: "other",

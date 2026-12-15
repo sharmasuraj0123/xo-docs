@@ -4,6 +4,7 @@ import type { LinkItemType } from "fumadocs-ui/layouts/shared";
 import { AISearch, AISearchPanel } from "@/components/ai/search";
 import { StartFreeBar } from "@/components/start-free-bar";
 import { baseOptions, socialLinks } from "@/lib/layout.shared";
+import { llmsSections } from "@/lib/llms";
 import { source } from "@/lib/source";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -28,7 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <AISearch>
           <AISearchPanel />
           {/* Ask AI lives in StartFreeBar (fixed bottom) after scroll */}
-          <StartFreeBar />
+          <StartFreeBar sections={llmsSections().map((s) => s.key)} />
         </AISearch>
 
         {children}

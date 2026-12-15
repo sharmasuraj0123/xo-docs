@@ -1,11 +1,5 @@
 {
   "title": "Connect",
   "icon": "Settings",
-  "pages": [
-    "index",
-    "models",
-    "data",
-    "channels",
-    "compatibility"
-  ]
+  "pages": ["index", "models", "data", "channels", "compatibility"]
 }

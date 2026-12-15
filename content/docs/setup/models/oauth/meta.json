@@ -1,8 +1,5 @@
 {
   "title": "Sign in with a subscription",
   "icon": "Plug2",
-  "pages": [
-    "claude",
-    "codex"
-  ]
+  "pages": ["claude", "codex"]
 }

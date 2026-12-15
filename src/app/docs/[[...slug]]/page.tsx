@@ -62,9 +62,13 @@ export default async function Page({ params }: Props) {
       lastUpdate={lastUpdate}
     >
       <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription className="mb-0">
-        {page.data.description}
-      </DocsDescription>
+      {/* Launchpad pages open with a bold first sentence that says the same,
+          so the description stays in the metadata only. */}
+      {isLaunchpad ? null : (
+        <DocsDescription className="mb-0">
+          {page.data.description}
+        </DocsDescription>
+      )}
       <div className="flex flex-row gap-2 items-center border-b pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover />

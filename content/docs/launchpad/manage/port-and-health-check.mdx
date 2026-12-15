@@ -37,16 +37,7 @@ An HTTP path is the better check: it proves your app answers, not only that it o
 
 ## Fix a failing health check
 
-On **Overview**, a failing check shows as **Failing health check** with a reason. Common causes:
-
-| What you see | Cause | Fix |
-|---|---|---|
-| The check says nothing is listening on the port | The app listens on another port, or only on `localhost` | Set **Port** to the app's port, and make the app listen on `0.0.0.0`. |
-| The check gets HTTP 404 | The health path doesn't exist in your app | Set the path to one your app serves, or empty it. |
-| The check gets HTTP 401 or 302 | The path needs sign-in | Use a path that doesn't need sign-in. |
-| The check times out | The app starts slowly or hangs | Check **Logs**; consider a larger size. |
-
-See [Troubleshooting](/docs/launchpad/reference/troubleshooting) for the exact messages.
+On **Overview**, a failing check shows as **Failing health check** with a reason. Usually the app listens on another port or only on `localhost`, or the path doesn't exist or needs sign-in. See [Troubleshooting](/docs/launchpad/reference/troubleshooting) for each message and its fix.
 
 ## Next steps
 

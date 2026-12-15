@@ -6,7 +6,7 @@ icon: Workflow
 
 import { Cards, Card } from "@/components/card";
 
-**In Agents Hub, every chat runs in its own sandbox: a private deployment on Launchpad that the hub creates for you.** The sandbox stays until you tear the chat down, and shows in your Launchpad deployments list while it exists.
+**In Agents Hub, every chat runs in its own sandbox: a private deployment on Launchpad that the hub creates for you.** The sandbox stays until you tear the chat down. You'll see it in your Launchpad deployments list, but **manage it from the hub, not from Launchpad**.
 
 ## Agents Hub chat statuses
 
@@ -19,8 +19,6 @@ import { Cards, Card } from "@/components/card";
 | **Failed** | The chat couldn't start or its agent stopped. Start a new chat. |
 | **Ended (sandbox expired)** | The sandbox is gone. Start a new chat. |
 | **Tearing down…** | The chat and its sandbox are being deleted. |
-
-You'll also see the sandboxes on your Launchpad deployments list. **Manage them from the hub, not from Launchpad.**
 
 ## Tear down an Agents Hub chat
 
@@ -49,5 +47,4 @@ If the teardown can't finish at once, the hub says **Teardown is still in progre
 
 <Cards>
   <Card title="Connect your agents" description="Start hub tasks from your own coding agent." href="/docs/launchpad/templates/agents-hub/connect-agents" />
-  <Card title="Limits and sizes" description="All Launchpad limits in one place." href="/docs/launchpad/reference/limits" />
 </Cards>

@@ -4,6 +4,7 @@ description: How Launchpad turns each deploy into a release, which pushes deploy
 icon: RotateCcw
 ---
 
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { Cards, Card } from "@/components/card";
 
 **Every deploy on Launchpad creates a release**: a record of which image ran, when, and whether it came up. You can roll back to an earlier release's image in one step.
@@ -12,7 +13,7 @@ import { Cards, Card } from "@/components/card";
 
 | Deployment type | What starts a release |
 |---|---|
-| Container | Pushing the `latest` tag or a `sha-…` tag. Other tags need **Deploy an image…**. |
+| Docker image | Pushing the `latest` tag or a `sha-…` tag. Other tags need **Deploy an image…**. |
 | GitHub repo | A push to the deployment's branch (the workflow pushes the image). |
 | Any | **Redeploy**, **Roll back**, a restart, or saving environment variables, port or health check. |
 
@@ -46,19 +47,15 @@ You can roll back to a release whose image is still stored. Launchpad keeps imag
 
 ## Vulnerability scans of Launchpad images
 
-**Launchpad scans every image pushed to a deployment's registry for known vulnerabilities**, automatically, for Container and GitHub repo deployments. The scan checks the image's operating system packages and language dependencies against public vulnerability databases (CVEs).
+**Launchpad scans every image pushed to a deployment's registry** for known vulnerabilities (CVEs) in its operating system packages and language dependencies. The result shows as **N critical, N high** in the **Deploy an image** dialog and on each release in **Releases** (or **Nothing critical or high**, or **Not scanned**). **Scans never block a deploy**: the image deploys right away and the result appears when the scan finishes.
 
-Where to see the results:
+<Accordions>
+<Accordion title="Reduce findings">
 
-- **Deploy an image** dialog: each pushed image shows **Vulnerability scan: N critical, N high**.
-- **Releases** tab: open a release to see **Vulnerability scan**: the counts, **Nothing critical or high**, or **Not scanned**.
+Rebuild on a current base image, for example the latest `node:22-alpine` or `python:3.12-slim`, keep your dependencies up to date, then push again.
 
-What scans don't do:
-
-- **They don't block a deploy.** A pushed image deploys right away; the scan runs alongside and its result appears when it finishes.
-- **They show counts only**, for critical and high findings.
-
-To reduce findings, rebuild on a current base image (for example the latest `node:22-alpine` or `python:3.12-slim`) and keep your dependencies up to date, then push again.
+</Accordion>
+</Accordions>
 
 ## Next steps
 

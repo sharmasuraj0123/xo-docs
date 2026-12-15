@@ -18,11 +18,14 @@ Create your Agents Hub once, from the **Agents Hub** template. It takes a few mi
 
 ## Before you start
 
-- **An OpenAI API key** for your OpenAI project. It runs the agents.
-- **An OpenAI environment key.** It lets your sandboxes connect to OpenAI, and can only connect environments.
-- **A hub password** of 12 to 128 characters. You'll sign in to the hub with it.
-- Optional: **a GitHub token**, so the agent can work on GitHub as you. You can also add it later in the hub's **Settings**.
-- No other Agents Hub on your account. Each account can have one.
+| What | Where to get it |
+|---|---|
+| **OpenAI API key**: runs the agents | [platform.openai.com/api-keys](https://platform.openai.com/api-keys). A restricted key needs **Agents** read and write, and **Responses** write. |
+| **OpenAI environment key**: lets your sandboxes connect to OpenAI, and can only connect environments | [platform.openai.com → Agents → Environments → Keys](https://platform.openai.com/agents?tab=environments&environment_view=keys). Create it in the **same organization and project** as the API key, with every other permission set to **None**. |
+| **Hub password** | You choose it: 12 to 128 characters. You sign in to the hub with it; changing it later signs out every device. |
+| **GitHub token** (optional), so the agent can work on GitHub as you | [github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens): a fine-grained token for selected repositories, without the **Administration** permission. You can also add it later in the hub's **Settings**. |
+
+Each account can have one Agents Hub.
 
 ## Create Agents Hub on Launchpad
 
@@ -38,16 +41,7 @@ Open [Launchpad](https://app.xo.builders/launchpad), click **New deployment**, p
 
 1. Under **Basics**, enter an **App name**, such as `agents`.
 2. **Instance** is fixed to **Small**, with a 1 GB disk.
-3. Under **Agents Hub settings**, fill in:
-
-| Field | What to enter |
-|---|---|
-| **OpenAI API key** | Your OpenAI API key. |
-| **OpenAI environment key** | Your OpenAI environment key. |
-| **Hub password** | 12 to 128 characters. Changing it later signs out every device. |
-| **GitHub token (optional)** | A fine-grained token for selected repositories, without the Administration permission. |
-
-Launchpad fills in the hub's XO key for you; it lets the hub create your sandboxes.
+3. Under **Agents Hub settings**, enter the keys, password and optional token from *Before you start*. Launchpad fills in the hub's XO key for you; it lets the hub create your sandboxes.
 
 4. Click **Create app**.
 

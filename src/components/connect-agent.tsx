@@ -152,6 +152,31 @@ function MoreTab({
   );
 }
 
+/** Steps from..to of an agent, numbered from from + 1. */
+function StepList({
+  steps,
+  from,
+  to,
+}: {
+  steps?: string[];
+  from: number;
+  to: number;
+}) {
+  if (!steps || to <= from) return null;
+  return (
+    <ol className="space-y-1.5">
+      {steps.slice(from, to).map((s, i) => (
+        <li key={s} className="flex gap-2.5 text-sm text-fd-foreground">
+          <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-fd-primary/15 font-mono text-[11px] font-semibold text-fd-primary">
+            {from + i + 1}
+          </span>
+          {s}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /** The agent tabs and the chosen agent's one action. */
 function AgentPicker({
   videos,
@@ -163,6 +188,8 @@ function AgentPicker({
 }) {
   const [activeId, choose] = useChosenAgent();
   const agent = AGENTS.find((a) => a.id === activeId) ?? AGENTS[0];
+  const stepCount = agent.steps?.length ?? 0;
+  const split = agent.fieldAfterStep ?? stepCount;
 
   return (
     <>
@@ -193,18 +220,7 @@ function AgentPicker({
       </div>
 
       <div role="tabpanel" key={agent.id} className="lp-tab-in space-y-3.5 p-5">
-        {agent.steps ? (
-          <ol className="space-y-1.5">
-            {agent.steps.map((s, i) => (
-              <li key={s} className="flex gap-2.5 text-sm text-fd-foreground">
-                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-fd-primary/15 font-mono text-[11px] font-semibold text-fd-primary">
-                  {i + 1}
-                </span>
-                {s}
-              </li>
-            ))}
-          </ol>
-        ) : null}
+        <StepList steps={agent.steps} from={0} to={split} />
         {agent.link ? (
           <a
             href={agent.link.href}
@@ -215,6 +231,7 @@ function AgentPicker({
           </a>
         ) : null}
         {agent.field ? <CopyField {...agent.field} /> : null}
+        <StepList steps={agent.steps} from={split} to={stepCount} />
         <p className="flex gap-2 text-sm text-fd-muted-foreground">
           <span
             className="icon-[ph--sign-in-bold] mt-0.5 size-4 shrink-0 text-fd-primary"

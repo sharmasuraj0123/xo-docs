@@ -18,6 +18,8 @@ export type Agent = {
   steps?: string[];
   /** The one thing to copy. */
   field?: Field;
+  /** Show the field after this many steps, instead of after all of them. */
+  fieldAfterStep?: number;
   link?: { label: string; href: string };
   /** One short line. */
   hint: string;
@@ -77,6 +79,7 @@ export const AGENTS: Agent[] = [
       "Install XO, then Authenticate",
     ],
     field: { value: MARKETPLACE },
+    fieldAfterStep: 2,
     hint: "Sign in with XO when it asks.",
   },
   {
@@ -172,17 +175,21 @@ export function connectAgentsMarkdown() {
   ];
   for (const a of AGENTS) {
     parts.push("", `### ${a.name}`, "");
-    if (a.steps) {
-      for (const [i, step] of a.steps.entries())
-        parts.push(`${i + 1}. ${step}`);
+    const steps = a.steps ?? [];
+    const split = a.fieldAfterStep ?? steps.length;
+    const list = (from: number, to: number) => {
+      if (to <= from) return;
+      for (let i = from; i < to; i++) parts.push(`${i + 1}. ${steps[i]}`);
       parts.push("");
-    }
+    };
+    list(0, split);
     if (a.link)
       parts.push(
         `${a.link.label}: open this link in ${a.name}: ${a.link.href}`,
         "",
       );
     if (a.field) parts.push(fence(a.field), "");
+    list(split, steps.length);
     parts.push(a.hint);
     if (a.other?.length) {
       parts.push("", "Other ways:", "");

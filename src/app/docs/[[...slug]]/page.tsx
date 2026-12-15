@@ -25,13 +25,12 @@ interface Props {
  * the default 75, which blurs that text.
  */
 function ZoomImage(props: ComponentProps<"img">) {
-  return (
-    <ImageZoom
-      quality={95}
-      {...(props as ComponentProps<typeof ImageZoom>)}
-      className={`rounded-lg ${props.className ?? ""}`}
-    />
-  );
+  const zoomProps = {
+    ...props,
+    quality: 95,
+    className: `rounded-lg ${props.className ?? ""}`,
+  } as ComponentProps<typeof ImageZoom>;
+  return <ImageZoom {...zoomProps} />;
 }
 
 export default async function Page({ params }: Props) {

@@ -8,35 +8,21 @@ hero: true
 ---
 
 import {
-  LaunchpadHero,
   SectionTitle,
   PathGrid,
   Path,
-  Flow,
-  FlowStep,
   FeatureGrid,
   Feature,
 } from "@/components/launchpad-overview";
-import { ConnectAgent } from "@/components/connect-agent";
+import { HeroSession } from "@/components/launchpad-hero";
+import { LaunchConsole } from "@/components/launch-console";
 
-<LaunchpadHero title="Run your apps on XO" tagline="Hosting that works with your coding agent">Push a Docker image, connect a GitHub repo, or just ask Claude Code or Codex to deploy it for you. Launchpad gives every app a live URL, logs and one-click rollbacks.</LaunchpadHero>
-
-<SectionTitle eyebrow="How it works" title="Ask, approve, and it's live" />
-
-<Flow>
-  <FlowStep n={1} icon="chat" title="Ask your agent">In your project, ask: "Deploy this app to Launchpad." It picks the template, and writes a Dockerfile if your app needs one.</FlowStep>
-  <FlowStep n={2} icon="approve" title="Approve the plan">It tells you the name, size and port it will use, and waits for your yes before it changes anything.</FlowStep>
-  <FlowStep n={3} icon="globe" title="Get your live URL">It builds, pushes and follows the deploy, then hands you the URL. Checking logs and rolling back work the same way.</FlowStep>
-</Flow>
-
-<div className="mt-8" />
-
-<ConnectAgent id="connect-your-agent" />
+<HeroSession title="Run your apps on XO" tagline="Hosting that works with your coding agent">Say what you want. Your agent plans it, asks you once, then ships it and hands you the URL. Or push a Docker image or connect a GitHub repo yourself.</HeroSession>
 
 <SectionTitle eyebrow="Pick how to start" title="Deploy your way">Each app you run on Launchpad is a **deployment**. Your deployments are private to you, and keep running when your XO space is off.</SectionTitle>
 
 <PathGrid>
-  <Path featured icon="robot" title="With your AI agent" bring="Claude Code, Codex, Cursor or any MCP agent" href="/docs/launchpad/quickstart">Ask your agent to deploy your project. It builds, pushes and gets the app live, with your approval at each step.</Path>
+  <Path featured icon="robot" title="With your AI agent" bring="Claude Code, Codex, ChatGPT or any MCP agent" href="/docs/launchpad/quickstart">Ask your agent to deploy your project. It builds, pushes and gets the app live, with your approval at each step.</Path>
   <Path icon="github" title="From a GitHub repo" bring="A repo with a Dockerfile" href="/docs/launchpad/deploy/github-repo">Every push to your branch builds on GitHub Actions and deploys. No local Docker needed.</Path>
   <Path icon="docker" title="From a Docker image" bring="An image built for linux/amd64" href="/docs/launchpad/deploy/docker-image">Build and push your own image. Pushing the `latest` tag deploys it. Any language, any runtime.</Path>
   <Path icon="template" title="From a template" bring="The template's settings" href="/docs/launchpad/templates">Ready-made apps that deploy right away, such as Agents Hub, your own AI coding agent hub.</Path>
@@ -55,6 +41,10 @@ import { ConnectAgent } from "@/components/connect-agent";
   <Feature icon="health" title="Health checks">A new release gets traffic only once it's healthy.</Feature>
   <Feature icon="shield" title="Vulnerability scans">Every pushed image is scanned, and the result shows on its release.</Feature>
 </FeatureGrid>
+
+<SectionTitle eyebrow="See it run" title="Watch a deploy">A replay of what happens when your agent deploys: build, push, release, health check, live. Press **Launch**, then roll it back.</SectionTitle>
+
+<LaunchConsole />
 
 ## What Launchpad doesn't do
 

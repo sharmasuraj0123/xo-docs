@@ -7,6 +7,11 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  images: {
+    // 95 is for product screenshots (see ZoomImage in the docs page); 75 stays
+    // the default for everything else.
+    qualities: [75, 95],
+  },
   turbopack: {
     root: dirname(fileURLToPath(import.meta.url)),
   },

@@ -1,13 +1,13 @@
 ---
 title: API Key
-description: Connect Anthropic, OpenAI, or OpenRouter to your XO project via an API key.
+description: Connect Anthropic, OpenAI, or OpenRouter to your XO space via an API key.
 icon: Key
 ---
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Paste an API key from any supported provider — OpenRouter, Anthropic, or OpenAI. Credentials live in your project's space, not on the XO platform.
+Paste an API key from any supported provider — OpenRouter, Anthropic, or OpenAI. Credentials live in your space's workspace, not on the XO platform.
 
 <Callout type="info">
   Prefer subscription auth? See [OAuth](/docs/setup/models/oauth) to connect with your Claude or ChatGPT account instead.
@@ -15,7 +15,7 @@ Paste an API key from any supported provider — OpenRouter, Anthropic, or OpenA
 
 ## What You'll Need
 
-- An XO project that has finished provisioning
+- An XO space that has finished provisioning
 - An API key from your model provider:
   - **OpenRouter** — [openrouter.ai/keys](https://openrouter.ai/keys) (single key for 100+ models — Anthropic, OpenAI, Google, DeepSeek, and more)
   - **Anthropic** — [console.anthropic.com](https://console.anthropic.com/settings/keys)
@@ -26,25 +26,27 @@ Paste an API key from any supported provider — OpenRouter, Anthropic, or OpenA
 <Steps>
   <Step>
     ### Open Setup → Models
-    From your project page, open the **Setup** tab and select **Models**.
+    On your space page, tap the **Overview** icon in the dock at the bottom of the application panel, then tap **Open** on the **Models** card.
 
-    ![Setup → Models](/images/models-01-tab.jpeg)
+    ![Setup overview with the Models, Data, and Channels cards](/images/setup/overview.png)
+
+    ![Models page](/images/setup/models.png)
   </Step>
   <Step>
     ### Save Your API Key
-    Scroll to the **API Keys** section. Paste your key into the relevant provider's field (e.g. **Anthropic API Key**) and click **Save**.
+    Under **API Keys**, tap the provider's row (e.g. **Anthropic**) to expand it. Paste your key into the field and click **Save**.
 
-    ![Save the API key](/images/models-02-save.webp)
+    ![Save the API key](/images/setup/models-apikey.png)
   </Step>
   <Step>
     ### Restart the OpenClaw Gateway
-    Model changes only take effect after the Gateway restarts. Open the **Launch** tab.
+    Model changes only take effect after the Gateway restarts. Go back to the home screen of the application panel.
 
-    ![Open the Launch tab](/images/models-03-launch.jpeg)
+    ![Space home screen with OpenClaw Restart](/images/app/space-apps.png)
 
-    Click **OpenClaw Restart** to apply the new model.
+    Tap **OpenClaw Restart**. A toast confirms **OpenClaw gateway restarted**.
 
-    ![Click OpenClaw Restart](/images/models-04-restart.jpeg)
+    ![OpenClaw gateway restarted](/images/setup/restart-toast.png)
   </Step>
 </Steps>
 

@@ -7,39 +7,35 @@ icon: GoogleDrive
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Connect a Google account to your XO project so your agent can read documents, sheets, and folders from Google Drive. Credentials live in your project's space, not on the XO platform.
+Connect a Google account to your XO space so your agent can read documents, sheets, and folders from Google Drive. Credentials live in your space's workspace, not on the XO platform.
 
 ## What You'll Need
 
-- An XO project that has finished provisioning
+- An XO space that has finished provisioning
 - A Google account with access to the files you want your agent to read
 
 ## Connect Google Drive
 
 <Steps>
   <Step>
-    ### Open the Setup Tab
-    From your project page, open the **Setup** tab in the top sub-navigation.
+    ### Open the Home Screen Apps
+    On your space page, swipe the application panel's home screen to its second page.
 
-    ![Open the Setup tab](/images/gdrive-01-setup-tab.jpeg)
+    ![Connector apps on the space home screen](/images/setup/home-connectors.png)
   </Step>
   <Step>
-    ### Select Data
-    In the Setup sidebar, select **Data**.
+    ### Tap Google Drive
+    Tap the **Google Drive** icon.
 
-    ![Select Data from the Setup sidebar](/images/gdrive-02-data-sidebar.jpeg)
-  </Step>
-  <Step>
-    ### Click Connect Google Drive
-    On the Google Drive row, click **Connect Google Drive**.
+    You can also tap the **Overview** icon in the dock, tap **Open** on the **Data** card, and click **Connect** on the **Google Drive** row.
 
-    ![Click Connect Google Drive](/images/gdrive-03-connect.jpeg)
+    ![Setup → Data](/images/setup/data.png)
   </Step>
   <Step>
     ### Name the Connection
-    Enter a name for the connection — e.g. `gdrive-cowork` — and click **Continue**. This is how the connection appears in your project.
+    Enter a **Connection name** — e.g. `gdrive-cowork` (lowercase, numbers, and hyphens) — and click **Continue**. This is how the connection appears in your space.
 
-    ![Enter a name and click Continue](/images/gdrive-04-name.jpeg)
+    ![Enter a name and click Continue](/images/setup/gdrive-name.png)
   </Step>
   <Step>
     ### Choose Your Google Account
@@ -65,9 +61,9 @@ Connect a Google account to your XO project so your agent can read documents, sh
       Don't worry about the connection error — XO doesn't run a local callback server. The auth code lives in the URL, not on the page.
     </Callout>
 
-    Switch back to the XO tab, paste the URL into the verification field, and click **Finish**.
+    Switch back to the XO tab, paste the URL into the **Verification code or URL** field, and click **Finish**.
 
-    ![Paste the verification code and click Finish](/images/gdrive-07-verification.webp)
+    ![Paste the verification code and click Finish](/images/setup/gdrive-code.png)
   </Step>
 </Steps>
 

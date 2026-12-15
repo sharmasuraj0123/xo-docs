@@ -18,9 +18,20 @@ interface Props {
   params: Promise<{ slug?: string[] }>;
 }
 
-/** A Markdown image that opens full size on click (Fumadocs' ImageZoom). */
+/**
+ * A Markdown image that opens full size on click (Fumadocs' ImageZoom).
+ * Product screenshots are 2x renders full of small UI text, so they are
+ * encoded at quality 95 (see `images.qualities` in next.config.mjs) instead of
+ * the default 75, which blurs that text.
+ */
 function ZoomImage(props: ComponentProps<"img">) {
-  return <ImageZoom {...(props as ComponentProps<typeof ImageZoom>)} />;
+  return (
+    <ImageZoom
+      quality={95}
+      {...(props as ComponentProps<typeof ImageZoom>)}
+      className={`rounded-lg ${props.className ?? ""}`}
+    />
+  );
 }
 
 export default async function Page({ params }: Props) {
@@ -42,7 +53,7 @@ export default async function Page({ params }: Props) {
           <MDX
             components={getMDXComponents({
               a: createRelativeLink(source, page),
-              ...(isLaunchpad && { img: ZoomImage }),
+              img: ZoomImage,
             })}
           />
         </DocsBody>
@@ -77,8 +88,8 @@ export default async function Page({ params }: Props) {
         <MDX
           components={getMDXComponents({
             a: createRelativeLink(source, page),
-            // Launchpad screenshots open full size on click.
-            ...(isLaunchpad && { img: ZoomImage }),
+            // Screenshots open full size on click.
+            img: ZoomImage,
           })}
         />
       </DocsBody>

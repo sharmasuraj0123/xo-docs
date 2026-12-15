@@ -7,33 +7,35 @@ icon: OneDrive
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Connect a Microsoft account to your XO project so your agent can read files from OneDrive. Credentials live in your project's space, not on the XO platform.
+Connect a Microsoft account to your XO space so your agent can read files from OneDrive. Credentials live in your space's workspace, not on the XO platform.
 
 ## What You'll Need
 
-- An XO project that has finished provisioning
+- An XO space that has finished provisioning
 - A Microsoft account with access to the OneDrive files you want your agent to read
 
 ## Connect OneDrive
 
 <Steps>
   <Step>
-    ### Open Setup → Data
-    From your project page, open the **Setup** tab and select **Data**.
+    ### Open the Home Screen Apps
+    On your space page, swipe the application panel's home screen to its second page.
 
-    ![Setup → Data](/images/onedrive-01-data.jpeg)
+    ![Connector apps on the space home screen](/images/setup/home-connectors.png)
   </Step>
   <Step>
-    ### Click Connect OneDrive
-    On the OneDrive row, click **Connect OneDrive**.
+    ### Tap OneDrive
+    Tap the **OneDrive** icon.
 
-    ![Click Connect OneDrive](/images/onedrive-02-connect.jpeg)
+    You can also tap the **Overview** icon in the dock, tap **Open** on the **Data** card, and click **Connect** on the **OneDrive** row.
+
+    ![Setup → Data](/images/setup/data.png)
   </Step>
   <Step>
     ### Name the Connection
-    Enter a name for the connection — e.g. `onedrive-cowork` — and click **Continue**. This is how the connection appears in your project.
+    Enter a **Connection name** — e.g. `onedrive-cowork` (lowercase, numbers, and hyphens) — and click **Continue**. This is how the connection appears in your space.
 
-    ![Enter a name and click Continue](/images/onedrive-03-name.jpeg)
+    ![Enter a name and click Continue](/images/setup/onedrive-name.png)
   </Step>
   <Step>
     ### Accept Permissions
@@ -49,23 +51,19 @@ Connect a Microsoft account to your XO project so your agent can read files from
 
     ![Copy the callback URL from the address bar](/images/gdrive-08-copy-url.png)
 
-    Switch back to the XO tab and paste it into the **Verification code or URL** field.
+    Switch back to the XO tab, paste it into the **Verification code or URL** field, and click **Finish**.
 
-    ![Paste the verification code](/images/onedrive-05-paste.jpeg)
+    ![Paste the verification code and click Finish](/images/setup/onedrive-code.png)
 
     <Callout type="info">
       Don't worry about the connection error — XO doesn't run a local callback server. The auth code lives in the URL, not on the page.
     </Callout>
-
-    Click **Finish**.
-
-    ![Click Finish](/images/onedrive-06-finish.jpeg)
   </Step>
   <Step>
     ### Connection Confirmed
-    OneDrive is now connected. Your remote shows as **ready** in the Data list.
+    OneDrive is now connected. A toast confirms the remote is ready, and the **OneDrive** row in **Setup → Data** shows **Connected**.
 
-    ![OneDrive connected](/images/onedrive-07-connected.jpeg)
+    ![OneDrive connected](/images/setup/onedrive-connected.png)
   </Step>
 </Steps>
 

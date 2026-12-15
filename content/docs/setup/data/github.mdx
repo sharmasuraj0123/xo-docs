@@ -7,52 +7,54 @@ icon: Github
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Connect a GitHub account to your XO project so your agent can read repositories, issues, and pull requests. GitHub uses a **device code** flow — no callback URL needed.
+Connect a GitHub account to your XO space so your agent can read repositories, issues, and pull requests. GitHub uses a **device code** flow — no callback URL needed.
 
 ## What You'll Need
 
-- An XO project that has finished provisioning
+- An XO space that has finished provisioning
 - A GitHub account with access to the repositories you want your agent to read
 
 ## Connect GitHub
 
 <Steps>
   <Step>
-    ### Open Setup → Data
-    From your project page, open the **Setup** tab and select **Data**.
+    ### Open the Home Screen Apps
+    On your space page, swipe the application panel's home screen to its second page.
 
-    ![Setup → Data](/images/github-01-data.jpeg)
+    ![Connector apps on the space home screen](/images/setup/home-connectors.png)
   </Step>
   <Step>
-    ### Click Connect GitHub
-    On the GitHub row, click **Connect GitHub**.
+    ### Tap GitHub
+    Tap the **GitHub** icon.
 
-    ![Click Connect GitHub](/images/github-02-connect.jpeg)
+    You can also tap the **Overview** icon in the dock, tap **Open** on the **Data** card, and click **Connect** on the **GitHub** row.
+
+    ![Setup → Data](/images/setup/data.png)
   </Step>
   <Step>
     ### Select an Authentication Method
-    Pick how you want to authenticate:
+    The **Connect GitHub** dialog has two tabs:
 
-    - **Device code** *(used in this guide)* — XO generates a one-time code that you paste into GitHub. No long-lived secret stored, simplest flow.
-    - **Personal Access Token (PAT)** — paste a token you create from your [GitHub developer settings](https://github.com/settings/tokens). Use this if you want fine-grained scopes or if your org disallows OAuth device flows.
+    - **Token** *(selected by default)* — paste a personal access token you create from your [GitHub developer settings](https://github.com/settings/tokens) (scopes: `repo`, `read:org`). Use this if you want fine-grained scopes or if your org disallows OAuth device flows.
+    - **Device code** *(used in this guide)* — XO generates a one-time code that you enter on GitHub. No long-lived secret stored, simplest flow.
 
-    ![Select an authentication method](/images/github-03-method.jpeg)
+    ![Select an authentication method](/images/setup/github-dialog.png)
 
     <Callout type="info">
-      The remaining steps follow the **Device code** flow. If you picked PAT, paste the token, click Continue, and skip to the **Connection Confirmed** step.
+      The remaining steps follow the **Device code** flow. If you use **Token**, paste the token into **Personal access token**, click **Connect**, and skip to the **Connection Confirmed** step.
     </Callout>
   </Step>
   <Step>
     ### Generate an Activation Code
-    Click **Start** to generate a one-time activation code.
+    Open the **Device code** tab and click **Start** to generate a one-time activation code.
 
-    ![Click Start](/images/github-04-start.jpeg)
+    ![Click Start](/images/setup/github-device.png)
   </Step>
   <Step>
     ### Copy the Code
-    Copy the activation code, then click the link to open the GitHub activation page in a new tab.
+    Copy the code under **Your code**, then click the **Open https://github.com/login/device** link to open the GitHub activation page in a new tab.
 
-    ![Copy the activation code](/images/github-05-copy.webp)
+    ![Copy the activation code](/images/setup/github-code.png)
   </Step>
   <Step>
     ### Continue on GitHub
@@ -72,11 +74,11 @@ Connect a GitHub account to your XO project so your agent can read repositories,
   </Step>
   <Step>
     ### Connection Confirmed
-    GitHub is now connected. You'll see a confirmation in the activation tab and the new remote in your project's Data list.
+    GitHub is now connected. You'll see a confirmation in the activation tab, and the XO dialog closes with a **GitHub connected** toast. The **GitHub** row in **Setup → Data** shows **Connected**.
 
     ![GitHub connected](/images/github-09-connected.jpeg)
 
-    ![GitHub remote in the Data list](/images/github-10-dashboard.jpeg)
+    ![GitHub connected in Setup → Data](/images/setup/github-connected.png)
   </Step>
 </Steps>
 

@@ -1,23 +1,50 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAISearchContext } from "@/components/ai/search";
+import { BrandIcon } from "@/components/brand-icon";
 import { cn } from "@/lib/cn";
 
-const SIGN_UP_URL = "https://app.xo.builders/sign-up?ref=docs.quirq.ai";
+const APP_URL = "https://app.xo.builders/?ref=docs.quirq.ai";
 /** Hide the bar near the page end so the docs footer / social links stay reachable. */
 const HIDE_NEAR_BOTTOM_PX = 160;
 /** Matches bar content + vertical padding; reserved so content can scroll clear of the bar. */
 const BAR_HEIGHT_PX = 60;
 
 /**
- * Fixed bottom bar: Ask AI + Start Free. Client-only (scroll / AI context).
- * Always available after mount; hides near the document bottom so the site
- * footer and social links are not covered. Reserves bottom padding while shown.
+ * The question handed to the reader's own AI. It points at the page they're
+ * on and at that section's own full-text file, both small enough to read
+ * whole, and keeps the AI to these docs.
  */
-export function StartFreeBar() {
+function askPrompt(sections: string[]) {
+  const { origin, pathname, href } = window.location;
+  const onDocs = pathname.startsWith("/docs");
+  const page = onDocs ? `${origin}${pathname}.mdx` : href;
+  const key = onDocs ? pathname.split("/")[2] : undefined;
+  const section =
+    key && sections.includes(key)
+      ? `${origin}/llms/${key}-full.txt`
+      : `${origin}/llms.txt`;
+  return [
+    "Answer using only the XO docs below. Don't search other websites or use their images. If the docs don't cover it, say so.",
+    `This page: ${page}`,
+    `Its section of the docs: ${section}`,
+    "My question: ",
+  ].join("\n");
+}
+
+/**
+ * Fixed bottom bar: Ask AI (in the reader's own AI) + Open Swarm.
+ * Client-only (scroll / AI context). Always available after mount; hides near
+ * the document bottom so the site footer and social links are not covered.
+ * Reserves bottom padding while shown.
+ */
+export function StartFreeBar({ sections }: { sections: string[] }) {
   const [awayFromFooter, setAwayFromFooter] = useState(true);
-  const { open, setOpen } = useAISearchContext();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const { open } = useAISearchContext();
 
   useEffect(() => {
     const update = () => {
@@ -35,6 +62,23 @@ export function StartFreeBar() {
       window.removeEventListener("resize", update);
     };
   }, []);
+
+  // Close the Ask menu on a click outside it, or on Escape.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   // Slide away near the footer; hide entirely when the AI panel is open.
   // Padding stays reserved whenever the AI panel is closed so show/hide near
@@ -55,6 +99,30 @@ export function StartFreeBar() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!showBar) setMenuOpen(false);
+  }, [showBar]);
+
+  const openIn = (base: string) => {
+    window.open(
+      `${base}${encodeURIComponent(askPrompt(sections))}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+    setMenuOpen(false);
+  };
+  const copyPrompt = async () => {
+    await navigator.clipboard.writeText(askPrompt(sections));
+    setCopied(true);
+    setTimeout(() => {
+      setCopied(false);
+      setMenuOpen(false);
+    }, 1200);
+  };
+
+  const item =
+    "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-fd-foreground transition-colors hover:bg-fd-muted";
+
   return (
     <section
       className={cn(
@@ -65,26 +133,75 @@ export function StartFreeBar() {
       aria-hidden={!showBar}
     >
       <div className="mx-auto flex max-w-5xl items-center justify-end gap-2.5">
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-fd-border bg-fd-background px-3 py-1.5 text-sm font-semibold text-fd-foreground transition-colors hover:bg-fd-muted"
-          tabIndex={showBar ? 0 : -1}
-        >
-          <span
-            className="icon-[ph--chat-circle] size-4"
-            aria-hidden="true"
-          />
-          Ask AI
-        </button>
+        <div ref={menuRef} className="relative">
+          {menuOpen ? (
+            <div
+              role="menu"
+              aria-label="Ask AI"
+              className="absolute right-0 bottom-full mb-2 w-64 rounded-xl border border-fd-border bg-fd-popover p-1.5 shadow-xl"
+            >
+              <p className="px-3 pt-1.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-fd-muted-foreground">
+                Ask your own AI about XO
+              </p>
+              <button
+                type="button"
+                role="menuitem"
+                className={item}
+                onClick={() => openIn("https://chatgpt.com/?q=")}
+              >
+                <BrandIcon name="openai" size={16} />
+                Ask ChatGPT
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className={item}
+                onClick={() => openIn("https://claude.ai/new?q=")}
+              >
+                <BrandIcon name="anthropic" size={16} />
+                Ask Claude
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className={item}
+                onClick={copyPrompt}
+              >
+                <span
+                  className={`${copied ? "icon-[ph--check-bold] text-fd-primary" : "icon-[ph--copy-bold]"} size-4`}
+                  aria-hidden="true"
+                />
+                {copied ? "Copied" : "Copy for any AI"}
+              </button>
+            </div>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-fd-border bg-fd-background px-3 py-1.5 text-sm font-semibold text-fd-foreground transition-colors hover:bg-fd-muted"
+            tabIndex={showBar ? 0 : -1}
+          >
+            <span
+              className="icon-[ph--chat-circle] size-4"
+              aria-hidden="true"
+            />
+            Ask AI
+            <span
+              className={`icon-[ph--caret-up-bold] size-3 transition-transform ${menuOpen ? "" : "rotate-180"}`}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
         <a
-          href={SIGN_UP_URL}
+          href={APP_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center rounded-lg bg-fd-primary px-4 py-1.5 text-sm font-semibold text-fd-primary-foreground transition-opacity hover:opacity-90"
           tabIndex={showBar ? 0 : -1}
         >
-          Start Free
+          Open Swarm
         </a>
       </div>
     </section>

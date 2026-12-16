@@ -2,18 +2,13 @@
 
 import Link from "fumadocs-core/link";
 import type { ReactNode } from "react";
-import { useState } from "react";
-import { BrandIcon } from "./brand-icon";
+import { useCallback, useState } from "react";
+import { ConnectAgentModal } from "./connect-agent";
 
 // Building blocks for the Launchpad overview page. The text lives in the MDX
 // (as props and children), so it stays in the page's Markdown and llms.txt.
 
 const LAUNCHPAD_URL = "https://app.xo.builders/launchpad";
-const PLUGIN_STEPS = [
-  "claude plugin marketplace add quirq-ai/xo-plugins",
-  "claude plugin install xo@xo",
-];
-const PLUGIN_INSTALL = PLUGIN_STEPS.join(" && ");
 
 // Literal class names, so Tailwind's icon plugin picks them up.
 const ICONS: Record<string, string> = {
@@ -62,6 +57,9 @@ export function LaunchpadHero({
   tagline?: string;
   children: ReactNode;
 }) {
+  const [connectOpen, setConnectOpen] = useState(false);
+  const closeConnect = useCallback(() => setConnectOpen(false), []);
+
   return (
     <section className="not-prose mx-auto mb-14 max-w-3xl pt-6 text-center">
       <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-fd-border bg-fd-muted/50 px-3 py-1 text-xs font-medium text-fd-foreground">
@@ -81,13 +79,17 @@ export function LaunchpadHero({
         {children}
       </div>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <Link href="/docs/launchpad/quickstart" className={primaryButton}>
-          <Icon name="rocket" className="size-4" />
-          Deploy your first app
-        </Link>
-        <Link href="/docs/launchpad/ai/connect" className={secondaryButton}>
+        <button
+          type="button"
+          onClick={() => setConnectOpen(true)}
+          className={primaryButton}
+        >
           <Icon name="robot" className="size-4" />
           Connect your AI agent
+        </button>
+        <Link href="/docs/launchpad/quickstart" className={secondaryButton}>
+          <Icon name="rocket" className="size-4" />
+          Deploy your first app
         </Link>
         <a
           href={LAUNCHPAD_URL}
@@ -99,6 +101,7 @@ export function LaunchpadHero({
           <Icon name="arrow" className="size-3.5" />
         </a>
       </div>
+      <ConnectAgentModal open={connectOpen} onClose={closeConnect} />
     </section>
   );
 }
@@ -249,80 +252,6 @@ export function Feature({
         <p className="mt-0.5 text-sm leading-relaxed text-fd-muted-foreground">
           {children}
         </p>
-      </div>
-    </div>
-  );
-}
-
-const AGENTS = [
-  { slug: "claude-code", label: "Claude Code" },
-  { slug: "codex", label: "Codex" },
-  { slug: "cursor", label: "Cursor" },
-  { slug: "antigravity", label: "Antigravity" },
-  { slug: "mcp", label: "Any MCP client" },
-];
-
-export function AgentPanel({ children }: { children: ReactNode }) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    await navigator.clipboard.writeText(PLUGIN_INSTALL);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  return (
-    <div className="not-prose rounded-2xl border border-fd-primary/25 bg-fd-primary/5 p-6">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
-        <div className="flex-1">
-          <p className="text-lg font-semibold text-fd-foreground">
-            Works with your AI agent
-          </p>
-          <div className="mt-1.5 text-sm leading-relaxed text-fd-muted-foreground [&_a]:font-medium [&_a]:text-fd-primary [&_a]:underline [&_a]:underline-offset-2">
-            {children}
-          </div>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {AGENTS.map((a) => (
-              <span
-                key={a.slug}
-                className="inline-flex items-center gap-1.5 rounded-full border border-fd-border bg-fd-background px-2.5 py-1 text-xs text-fd-foreground"
-              >
-                <BrandIcon name={a.slug} size={12} />
-                {a.label}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="lg:w-[46%]">
-          <p className="mb-2 text-xs font-medium text-fd-muted-foreground">
-            Claude Code
-          </p>
-          <div className="flex items-start justify-between gap-3 rounded-xl border border-fd-border bg-fd-card p-3">
-            <code className="flex flex-col font-mono text-xs leading-relaxed text-fd-foreground">
-              {PLUGIN_STEPS.map((step) => (
-                <span key={step}>
-                  <span className="font-bold text-fd-primary">$ </span>
-                  {step}
-                </span>
-              ))}
-            </code>
-            <button
-              type="button"
-              onClick={copy}
-              aria-label="Copy install command"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-fd-border bg-fd-muted px-2.5 py-1.5 text-xs font-medium text-fd-foreground transition-colors hover:bg-fd-accent"
-            >
-              <Icon name={copied ? "check" : "copy"} className="size-3.5" />
-              {copied ? "Copied" : "Copy"}
-            </button>
-          </div>
-          <Link
-            href="/docs/launchpad/ai/connect"
-            className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-fd-primary"
-          >
-            Other agents and the MCP server
-            <Icon name="arrow" className="size-3.5" />
-          </Link>
-        </div>
       </div>
     </div>
   );

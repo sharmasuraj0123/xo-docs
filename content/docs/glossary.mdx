@@ -49,16 +49,16 @@ not a separate product.
 | Term | What it means |
 |---|---|
 | **XO Cloud** | XO’s hosted runtime and dashboard. Your Space runs on an isolated **workspace machine** you control from [app.xo.builders](https://app.xo.builders). |
-| **XO account** | Your identity on XO. It owns the projects you create and controls which projects you can access. |
-| **XO project** | The dashboard item you create from an agent template. It ties an agent to its remote workspace machine. |
-| **Workspace machine** | The isolated remote machine provisioned for the XO project. It runs the agent and supporting services and can be started, stopped, or restarted. |
+| **XO account** | Your identity on XO. It owns the spaces you create and controls which spaces you can access. |
+| **Space (Cloud)** | The item you create with **New Space** from an agent template, listed under **My Spaces**. It ties an agent to its remote workspace machine. Older docs call it an *XO project*. |
+| **Workspace machine** | The isolated remote machine provisioned for the space. It runs the agent and supporting services and can be started, stopped, or restarted. |
 | **Service** | A process inside the Cloud workspace (for example Cowork API or OpenClaw Gateway). A service must be ready before its interface can open. |
-| **Setup tab** | Cloud UI area to connect models, data sources, channels, and other credentials for the selected agent. |
-| **Launch tab** | Cloud UI area to open the agent interface, browser IDE, or service controls. |
+| **App home screen** | The right side of a running space's page: app icons to open the agent interface, IDEs and service controls (for example **Web VS Code** or **OpenClaw Restart**), and a dock with **Overview**, **Files**, **Secrets** and **Usage**. |
+| **Overview** | The dock icon that opens a space's setup: **Models**, **Data** and **Channels**. |
 
-### Two meanings of “project” (Cloud)
+### Space vs. project (Cloud)
 
-1. An **XO project** is the dashboard item that owns the remote workspace and agent.
+1. A **space** is the dashboard item that owns the remote workspace and agent.
 2. A **work project** or **project directory** is a folder inside that workspace where the agent keeps files for a piece of work.
 
 Creating an inner work project does **not** provision another machine.
@@ -69,8 +69,9 @@ Creating an inner work project does **not** provision another machine.
 
 | Area | Use it for |
 |---|---|
-| **Setup** | Connect models, data sources, channels, and credentials exposed by the agent. |
-| **Launch** | Open the agent interface, browser IDE, or service controls. |
+| **Overview** (dock) | Connect models, data sources and channels exposed by the agent. |
+| **Secrets** (dock) | Manage the space's stored credentials. |
+| **App home screen** | Open the agent interface, browser IDE, connectors, or service controls. |
 | **Workspace IDE** | Inspect files and run commands on the remote machine. |
 
 Exact controls vary by agent. See [Choose an agent](/docs/cloud/choose-an-agent) and the [Agents](/docs/agents) catalog.

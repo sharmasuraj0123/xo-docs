@@ -1,6 +1,6 @@
 ---
 title: Choose how to deploy
-description: Deploy your own app on Launchpad from a Docker image or from a GitHub repo. The difference is how each change goes live, built and pushed by you or your AI agent, or built on GitHub when you push code, and what you need for each.
+description: Deploy your own app on Launchpad from a Docker image or from a GitHub repo. Compare how each change goes live, built and pushed by you or your AI agent, or built on GitHub when you push code, what you need for each, and which fits.
 icon: Map
 ---
 
@@ -8,64 +8,17 @@ import { Cards, Card } from "@/components/card";
 
 You can deploy your own app from a **Docker image** or from a **GitHub repo**. Once it's running, both work the same. **The difference is how each change you make goes live.**
 
-## How a change goes live
-
-### With a Docker image: you build and push
-
-Every time you change your app, you, or your AI agent, build a new image and push it:
-
-```bash
-docker build --platform linux/amd64 -t <repository>:latest .
-docker push <repository>:latest
-```
-
-Launchpad deploys the new image as soon as it arrives, usually within a minute or two. The build runs on your computer, so you need Docker installed.
-
-### With a GitHub repo: you push your code
-
-Every time you change your app, you push your code to the branch you chose, such as `main`:
-
-```bash
-git push origin main
-```
-
-A GitHub Actions workflow in your repository builds the image, and Launchpad deploys it. Nothing is built on your computer, and merging a pull request into that branch deploys too.
-
-## Compare them side by side
-
 | | Docker image | GitHub repo |
 |---|---|---|
 | Template to pick | **Blank (your own image)** | **GitHub repository** |
-| To ship a change | Build and push the image, or ask your AI agent to | Push your code to the branch |
+| To ship a change | Build and push the image (`docker push`), or ask your AI agent to | Push your code to the branch (`git push`); merging a pull request into it works too |
 | Where the image is built | On your computer, or in your own CI | On GitHub Actions, in your repository |
 | You need | Docker and a `Dockerfile` | A GitHub repo with a `Dockerfile`, and a GitHub token when you create it |
 | Your app first goes live | As soon as you push the first image | After the first build on GitHub, a few minutes after you create it |
 | Your AI agent | Can create it and ship changes for you | Can't create it (it needs your GitHub token), but can push code to the branch |
+| Best for | Deploying with your AI agent, apps you already build as images, code that isn't on GitHub | Code on GitHub, no local Docker, teams that ship by merging pull requests |
 
-## Pick Docker image if
-
-- You want your AI agent to deploy for you.
-- You already build images, on your computer or in your own CI.
-- Your code isn't on GitHub.
-- You want to choose exactly which image runs.
-
-Go to [Deploy from a Docker image](/docs/launchpad/deploy/docker-image).
-
-## Pick GitHub repo if
-
-- Your code is on GitHub, and you want every push to the branch to deploy.
-- You don't want to install Docker or build images yourself.
-- Your team ships by merging pull requests into `main`.
-
-Go to [Deploy from a GitHub repo](/docs/launchpad/deploy/github-repo).
-
-## Either way
-
-Your app gets a live URL, logs, releases and rollback, environment variables and custom domains. You choose a size and, if you need one, a disk. **The size can't be changed later, and a disk can only be added when you create the deployment.** See [Limits and sizes](/docs/launchpad/reference/limits).
-
-Want a ready-made app instead of your own code? See [Templates](/docs/launchpad/templates).
-
-## Next steps
+Either way, your app gets a live URL, logs, releases and rollback. **The size can't be changed later, and a disk can only be added when you create the deployment.** Want a ready-made app instead? See [Templates](/docs/launchpad/templates).
 
 <Cards>
   <Card title="Deploy from a Docker image" description="Build and push, or let your agent do it." href="/docs/launchpad/deploy/docker-image" />

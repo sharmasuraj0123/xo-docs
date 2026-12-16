@@ -1,6 +1,6 @@
 ---
 title: Hermes Quickstart
-description: Create and configure a new Hermes project agent on XO.
+description: Create and configure a new Hermes agent space on XO.
 icon: Rocket
 ---
 
@@ -8,7 +8,7 @@ import { VideoEmbed } from '@/components/video-embed';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Set up a Hermes agent on XO: name your project, supply your model and channel credentials, and open the dashboard to monitor your agent.
+Set up a Hermes agent on XO: name your space, supply your model and channel credentials, and open the dashboard to monitor your agent.
 
 ## Setup Walkthrough
 
@@ -17,104 +17,86 @@ Set up a Hermes agent on XO: name your project, supply your model and channel cr
 ## What You'll Need
 
 - An [XO account](https://app.xo.builders)
-- *(Preferred)* a **model provider** — an Anthropic API key, an OpenAI API key, or both
-- *(Preferred)* a **channel** — a Telegram bot token (from [@BotFather](https://t.me/botfather)), a WhatsApp QR scan, or a Slack app token + bot token
+- *(Preferred)* a **model provider** — an Anthropic API key, an OpenAI API key, or an OpenRouter API key
+- *(Preferred)* a **channel** — a Telegram bot token (from [@BotFather](https://t.me/botfather)) or a Slack app token + bot token
 
-Both are optional at project creation — you can add them later from the **Setup** menu — but configuring at least one of each up front is recommended.
+Both are optional at space creation — you can add them later from **Overview** — but configuring at least one of each up front is recommended.
 
 ## Deploy Hermes
 
 <Steps>
   <Step>
-    ### Create a New Project
+    ### Create a New Space
     Go to [app.xo.builders](https://app.xo.builders/).
 
-    ![XO Builders dashboard](/images/hermes-setup-01-dashboard.jpeg)
+    ![XO Builders dashboard](/images/app/dashboard.png)
 
-    Click **New Project** in the left sidebar.
+    Click **New Space** in the left sidebar. The wizard asks **What kind of Space do you want to start?** Under **Recommended for you**, use the arrows to scroll to the **Hermes Agent** card and click it.
 
-    ![Click New Project](/images/hermes-setup-02-new-project.jpeg)
-
-    On the **Hermes Agent** template card, click **Create Agent**.
-
-    ![Click Create Agent on the Hermes Agent card](/images/hermes-setup-03-create-agent.jpeg)
+    ![The Space type picker](/images/create/wizard-type.png)
   </Step>
   <Step>
-    ### Configure Project Details
-    Fill in the project creation form:
+    ### Configure Space Details
+    The wizard asks one question at a time. Click **Next** (or press Enter) to move on, and **Back** to change an earlier answer.
 
-    | Field | Value |
-    |---|---|
-    | **Project Name** | A unique name — e.g. `xo-hermes` (note this down, you'll need it for the dashboard URL) |
-    | **Anthropic API Key** | Your Anthropic API key |
-    | **OpenAI API Key** | Your OpenAI API key |
-    | **Telegram Bot Token** | Your token from @BotFather |
-    | **WhatsApp** | Scan the QR code shown in the form |
-    | **Slack** | Your Slack app token and bot token |
-    | **Volume Size** | Default 2 GB is fine for most setups |
+    **Name your Space:** enter a unique name — e.g. `xo-hermes` — and click **Next**. Note it down, you'll need it for the dashboard URL.
 
-    All fields are optional — you can create the project without a provider or channel and add them later from the **Setup** menu. Configuring at least one of each up front is recommended.
+    ![Name your Space](/images/create/wizard-hermes-name.png)
 
-    Select **Anthropic** as the AI provider and paste your API key.
+    **Which AI provider should power your agent?** Click **Add Anthropic** and paste your API key (or use **Add OpenAI** / **Add OpenRouter**), then click **Next**.
 
-    ![Select Anthropic and enter API key](/images/hermes-setup-05-anthropic.webp)
+    ![Anthropic added with its API key](/images/create/wizard-hermes-provider.png)
 
-    Add **Telegram** as a notification channel and paste your Bot Token.
+    **Where do you want to talk to your agent?** Click **Add Telegram** and paste your Bot Token (or use **Add Slack** for a Bot Token and App Token), then click **Next**.
 
-    ![Add Telegram and enter Bot Token](/images/hermes-setup-06-telegram.webp)
+    ![Telegram added with its Bot Token](/images/create/wizard-hermes-channel.png)
 
-    Click **Create Project**.
+    The provider and channel steps are optional — you can skip them and add both later from **Overview** — but configuring at least one of each up front is recommended.
 
-    ![Click Create Project](/images/hermes-setup-07-create-project.jpeg)
+    **How much storage should it have?** 20 GB is selected and is plenty to get started. Click **Create Space**.
+
+    ![Storage step with Create Space](/images/create/wizard-hermes-storage.png)
   </Step>
   <Step>
     ### Wait for Startup
     Your space takes **5–6 minutes** to provision. The Hermes environment is being set up in the background.
 
     <Callout type="info">
-      The agent is ready when **Hermes Dashboard** and **Gateway** appear in the Space Details sidebar.
+      The agent is ready when the space's home screen appears on the space page, with the **Hermes Dashboard** and **Hermes Restart** icons.
     </Callout>
   </Step>
   <Step>
     ### Verify Setup
-    Open the **Setup** menu and select **Overview**.
+    Click **Overview** (the first icon in the dock) to see the **Models**, **Data**, and **Channels** cards.
 
-    ![Open Setup → Overview](/images/hermes-setup-08-overview.jpeg)
+    ![Overview with Models, Data and Channels](/images/create/hermes-overview.png)
 
-    Confirm your **Anthropic** provider is connected and your API key is valid.
+    Click **Open** on **Models** and confirm **Anthropic** shows **Connected** under **API Keys**. If it doesn't, select the row, paste your API key, and click **Save**.
 
-    ![Connect Anthropic and verify API key](/images/hermes-setup-09-connect-anthropic.jpeg)
+    ![Models with the Anthropic key connected](/images/create/hermes-models.png)
 
-    You can also adjust your agent's **Data** sources and **Channels** from the Setup menu. These are optional — the defaults from project creation will work.
-  </Step>
-  <Step>
-    ### Set Up a Project Directory
-    Open the **Work** menu and create a new project directory for your agent's work — e.g. `marketing`.
-
-    ![Open Work menu](/images/hermes-setup-10-work-menu.jpeg)
-
-    ![Create a project directory](/images/hermes-setup-11-project-dir.webp)
+    You can also adjust your agent's **Data** sources and **Channels** from Overview. These are optional — the defaults from space creation will work.
   </Step>
   <Step>
     ### Open the Hermes Dashboard
-    Open the **Launch** tab and select **Hermes Dashboard**. The dashboard opens in a new tab.
+    On the space's home screen, click **Hermes Dashboard**. The dashboard opens in a new tab.
 
-    ![Open the Launch tab](/images/hermes-setup-12-launch.jpeg)
+    ![Hermes Dashboard on the space home screen](/images/create/hermes-home.png)
 
     You'll land on a sign-in page for the dashboard.
 
     ![Hermes Dashboard sign-in](/images/hermes-setup-13-signin.png)
 
-    Sign in with your **project name** as both the username and password.
+    Sign in with your **space name** as both the username and password.
 
     You'll land on the Hermes Agent dashboard.
 
     ![Hermes Agent dashboard](/images/hermes-setup-14-dashboard.png)
 
-    Your agent is now live. Send it a message from your connected messaging app (Telegram, WhatsApp, or Slack), and monitor active conversations from the dashboard.
+    Your agent is now live. Send it a message from your connected messaging app (Telegram or Slack), and monitor active conversations from the dashboard.
   </Step>
 </Steps>
 
 <Callout type="info">
-  The Hermes Dashboard URL follows the pattern `hermes-dashboard--<project-name>--<space-user>.space.helloxo.nl`. The project name in the URL must match the name you set in Step 2.
+  The Hermes Dashboard URL follows the pattern `hermes-dashboard--<space-name>--<space-user>.space.helloxo.nl`. The space name in the URL must match the name you set in Step 2.
 </Callout>

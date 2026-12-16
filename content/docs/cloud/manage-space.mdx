@@ -1,19 +1,19 @@
 ---
 title: Manage Your Space Machine
-description: Monitor resources, open available interfaces, and control the remote machine behind an XO project.
+description: Monitor resources, open available interfaces, and control the remote machine behind an XO space.
 icon: Manage
 ---
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Callout } from "fumadocs-ui/components/callout";
 
-Your project's space dashboard is the control center for its remote machine.
-From the **Launch** tab you can monitor resources, open available interfaces,
-and stop or start the machine. OpenClaw projects also expose gateway controls.
+Each space runs on its own remote machine. The space page is where you start and
+stop that machine, watch its resources, and open everything that runs on it.
+OpenClaw spaces also have gateway controls.
 
 <Callout type="info">
 	Controls vary by agent. Sections that mention the **OpenClaw Gateway** apply
-	only to projects where that service is installed. Check the [Agent
+	only to spaces where that service is installed. Check the [Agent
 	Compatibility Guide](/docs/setup/compatibility) if you are unsure which setup path
 	applies.
 </Callout>
@@ -24,80 +24,81 @@ and stop or start the machine. OpenClaw projects also expose gateway controls.
 
 ## Open Your Space
 
-Open [app.xo.builders](https://app.xo.builders).
+Open [app.xo.builders](https://app.xo.builders). Your spaces are listed under **My Spaces** in the sidebar, and in the **Spaces** table on the dashboard.
 
-![XO Builders dashboard](/images/cfg-01-dashboard.jpeg)
+![XO dashboard](/images/app/dashboard.png)
 
-Select your agent from the sidebar.
+Select your space in the sidebar. If its machine is stopped, the page shows the space card with a **Start** button.
 
-![Select your agent](/images/cfg-02-select-agent.jpeg)
+![A stopped space](/images/app/space-stopped.png)
 
-If your machine is stopped, click **Start** to boot it up.
+Click **Start** to boot the machine.
 
-![Click Start](/images/cfg-03-click-start.jpeg)
+![Space card with the Start button](/images/app/space-card-stopped.png)
 
-Wait for the agent status to transition to **Ready**.
+The status moves from **Starting** to **Ready**. Once the machine is running, the page splits in two: the space card, **Status & Metadata** and **Machine Logs** on the left, and the space's app home screen on the right.
 
-Once the machine is running, the panel shows all your space controls and live stats.
+![A running space](/images/app/space-running.png)
+
+On a narrow window the two sides don't fit next to each other. Use **Open apps** and **Exit apps** at the top right to switch between them.
 
 ## Monitoring Resources
 
-The panel displays real-time CPU and RAM usage for your space.
+The widget at the top of the app home screen shows live disk, RAM and CPU usage for your space.
 
-![CPU and RAM Usage](/images/cfg-04-ready.webp)
+![Disk, RAM and CPU usage](/images/app/space-widget.png)
+
+Under the space name, **Stops in** shows when the machine shuts down on its own. Trial spaces shut down after 24 hours.
 
 ## Service Status
 
-The panel shows the status of your services. When everything is ready, you'll see **Up** next to each service.
+**Status & Metadata** shows your workspace size and the state of each service. When everything is ready, each service reads **Up**.
 
-**OpenClaw Gateway** — When present, the gateway is running and ready to accept connections.
+**OpenClaw Gateway**: when present, the gateway is running and ready to accept connections.
 
-**Cowork API** — When present, the space backend is running.
+**Cowork API**: when present, the space backend is running.
 
-![Services Up](/images/cfg-05-services-up.webp)
+![Status & Metadata with services Up](/images/app/space-metadata.png)
 
 <Callout type="warn">
-	Wait for the services required by your selected agent to show **Up** before
-	opening its interface or IDE. Provisioning time varies by template.
+	Wait for the services required by your agent to show **Up** before opening
+	its interface or IDE. Provisioning time varies by template. The dock stays
+	dimmed until the space backend is up.
 </Callout>
+
+The gear button next to **Status & Metadata** lets the space owner grow the machine's disk volume. Updating the volume restarts the machine.
 
 ## Opening Your IDE
 
-The **Agent Connections** panel lists all the ways you can connect to your space.
+The app home screen lists every way to connect to your space. Swipe or drag it sideways for more apps and connectors.
 
-**Desktop IDE (VS Code / Cursor)** — Click **VS Code** to open the space in your desktop editor.
+![App home screen](/images/app/space-apps.png)
 
-![Click VS Code](/images/cfg-06-vscode.jpeg)
+**Desktop IDE**: click **VS Code** or **Cursor** to open the space in your desktop editor.
 
-**Browser IDE (Code-Server)** — Click **code-server** to open a browser-based VS Code. No install needed.
+**Browser IDE**: click **Web VS Code** to open a browser-based VS Code. No install needed.
 
-![Click code-server](/images/cfg-07-codeserver.jpeg)
+**Terminal**: click **Terminal** for a shell on the machine.
 
 For detailed IDE setup, see the [VS Code Server guide](/docs/cloud/vs-code-server).
 
+The dock at the bottom opens the space's **Overview** (setup checklist), **Files**, **Secrets** and **Usage**.
+
 ## Opening the OpenClaw Gateway
 
-Click **OpenClaw Gateway** to open the dashboard.
+Click **OpenClaw Gateway** on the app home screen to open the dashboard.
 
-![Click OpenClaw Gateway](/images/cfg-08-openclaw-gateway.jpeg)
-
-Enter your project name in the **Gateway Token** field.
+Enter your space name in the **Gateway Token** field.
 
 ![Gateway Token field](/images/cfg-gateway-token.jpeg)
 
-If you see "unauthorized: gateway token missing", enter the correct token — it's your exact project name (case-sensitive).
+If you see "unauthorized: gateway token missing", enter the correct token. It's your exact space name (case-sensitive).
 
 ![Gateway unauthorized error](/images/cfg-gateway-unauthorized.jpeg)
 
 ## Restarting the OpenClaw Gateway
 
-Click **OpenClaw Restart** to restart the gateway service.
-
-![Click OpenClaw Restart](/images/cfg-09-restart-click.jpeg)
-
-Wait for the **OpenClaw gateway restarted** confirmation.
-
-![Gateway restart confirmed](/images/cfg-10-restart-confirmed.jpeg)
+Click **OpenClaw Restart** on the app home screen to restart the gateway service. A message shows **Restarting OpenClaw gateway...**, then **OpenClaw gateway restarted**.
 
 Give it a minute before opening the gateway again. For the terminal restart method (with logs), see the [Restart Gateway guide](/docs/agents/openclaw/restart-gateway).
 
@@ -109,7 +110,7 @@ If your IDE isn't loading or your environment feels stuck, do a stop-and-restart
   <Step>
     ### Stop the Machine
 
-    Click **Stop** to shut down the space machine. Click **Refresh** to confirm the status reads **stopped**.
+    Click **Stop** on the space card. The status changes to **Stopping**, then **Stopped**, and the app home screen closes.
 
   </Step>
   <Step>
@@ -117,20 +118,22 @@ If your IDE isn't loading or your environment feels stuck, do a stop-and-restart
 
     Click **Start** to boot the machine back up.
 
-    ![Click Start](/images/cfg-03-click-start.jpeg)
+    ![Space card with the Start button](/images/app/space-card-stopped.png)
 
-    Wait for the status to change from **starting** to **running**.
+    Wait for the status to change from **Starting** to **Ready**.
 
   </Step>
   <Step>
     ### Verify Services Are Up
 
-    Check that both **OpenClaw Gateway** and **Cowork API** show **Up** before opening the gateway or IDE.
+    Check that both **OpenClaw Gateway** and **Cowork API** show **Up** in **Status & Metadata** before opening the gateway or IDE.
 
   </Step>
 </Steps>
 
 <Callout type="info">
-	If the machine stays in a **starting** state for more than a couple of
-	minutes, try stopping and starting it again.
+	If the machine stays in a **Starting** state for more than a couple of
+	minutes, try stopping and starting it again. If the card shows **Update &
+	restart**, a newer template version is available: click it to update the
+	machine.
 </Callout>

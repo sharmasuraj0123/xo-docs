@@ -1,6 +1,6 @@
 ---
 title: Claude Code Quickstart
-description: Create a Claude Code project on XO, authenticate Claude, and open your editor.
+description: Create a Claude Code space on XO, authenticate Claude, and open your editor.
 icon: Rocket
 ---
 
@@ -8,7 +8,7 @@ import { VideoEmbed } from '@/components/video-embed';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Set up a Claude Code agent on XO: create a project, link your Claude credentials via OAuth, and open the browser-based editor to start working.
+Set up a Claude Code agent on XO: create a space, link your Claude credentials via OAuth, and open the browser-based editor to start working.
 
 ## Setup Walkthrough
 
@@ -23,34 +23,36 @@ Set up a Claude Code agent on XO: create a project, link your Claude credentials
 
 <Steps>
   <Step>
-    ### Create a New Project
+    ### Create a New Space
     Go to [app.xo.builders](https://app.xo.builders/).
 
-    ![XO Builders dashboard](/images/claude-code-setup-01-dashboard.jpeg)
+    ![XO Builders dashboard](/images/app/dashboard.png)
 
-    Click **New Project** in the left sidebar.
+    Click **New Space** in the left sidebar. The wizard asks **What kind of Space do you want to start?** Under **Recommended for you**, click the **AI Research Team** card (Claude Code).
 
-    ![Click New Project](/images/claude-code-setup-02-new-project.jpeg)
-
-    On the **Claude Code** template card, click **Create Agent**.
-
-    ![Click Create Agent on the Claude Code card](/images/claude-code-setup-03-create-agent.jpeg)
+    ![The Space type picker](/images/create/wizard-type.png)
   </Step>
   <Step>
-    ### Configure Project Details
-    Enter a unique **Project Name** — e.g. `xo-claude`.
+    ### Configure Space Details
+    The wizard asks one question at a time. Click **Next** (or press Enter) to move on, and **Back** to change an earlier answer.
 
-    Optionally, paste an **Anthropic API Key**. You can skip this and connect your Claude subscription later via OAuth (see [Connect Claude](#connect-claude) below).
+    **Name your Space:** enter a unique name — e.g. `xo-claude` — and click **Next**.
 
-    Click **Create Project**.
+    ![Name your Space](/images/create/wizard-claude-code-name.png)
 
-    ![Click Create Project](/images/claude-code-setup-04-create-project.jpeg)
+    **Do you want to use your own Anthropic key?** Optionally, paste an Anthropic API key or a setup token. Leave it empty to use the default key, and connect your Claude subscription later via OAuth (see [Connect Claude](#connect-claude) below). Click **Next**.
+
+    ![Optional Anthropic key](/images/create/wizard-claude-code-key.png)
+
+    **How much storage should it have?** 20 GB is selected and is plenty to get started. Click **Create Space**.
+
+    ![Storage step with Create Space](/images/create/wizard-claude-code-storage.png)
   </Step>
   <Step>
     ### Wait for Startup
-    Wait until the **Cowork API** status shows **Up**.
+    Wait until the **Cowork API** status shows **Up** under **Status & Metadata**.
 
-    ![Cowork API status Up](/images/claude-code-setup-05-cowork-api.jpeg)
+    ![Cowork API status Up](/images/create/claude-code-home.png)
 
     <Callout type="info">
       Don't proceed to the Claude authentication step until the space is fully running.
@@ -58,31 +60,27 @@ Set up a Claude Code agent on XO: create a project, link your Claude credentials
   </Step>
   <Step>
     ### Verify Setup
-    Open the **Setup** tab in the top sub-navigation and review the setup checklist. The **Model connected** row is where you'll authenticate Claude in the next step.
+    Click **Overview** (the first icon in the dock on the space's home screen). Claude Code spaces show the **Models** and **Data** cards. **Models** is where you'll authenticate Claude in the next step.
 
-    ![Setup checklist with Model connected row](/images/claude-code-setup-06-setup-checklist.jpeg)
+    ![Overview with Models and Data](/images/create/claude-code-overview.png)
   </Step>
   <Step>
     ### Connect Claude
-    Skip this step if you provided an Anthropic API key in Step 2 — your agent is already authenticated. Otherwise, select **Model connected** from the Setup checklist and click **Connect Claude** to link your Claude account via OAuth.
+    Skip this step if you provided an Anthropic API key in Step 2 — your agent is already authenticated. Otherwise, click **Open** on **Models** and, under **OAuth Subscriptions**, click **Connect** on the **Claude** row to link your Claude account via OAuth.
 
-    ![Click Connect Claude](/images/claude-code-setup-07-connect-claude.jpeg)
+    ![Connect on the Claude row](/images/create/claude-code-models.png)
 
     <Callout type="warn">
-      OAuth is only available **after provisioning is complete**. Wait for the space to finish starting up before clicking Connect Claude.
+      OAuth is only available **after provisioning is complete**. Wait for the space to finish starting up before clicking Connect.
     </Callout>
 
     See [Connect Claude](/docs/setup/models/oauth/claude) for the full OAuth walkthrough.
   </Step>
   <Step>
     ### Open Your Editor
-    Open the **Launch** tab.
+    Go back to the space's home screen and click **Web VS Code** to open the browser-based VS Code in a new tab.
 
-    ![Open the Launch tab](/images/claude-code-setup-08-launch.jpeg)
-
-    Under **Agent Connections**, click **code-server** to open the browser-based VS Code in a new tab.
-
-    ![Click code-server under Agent Connections](/images/claude-code-setup-09-codeserver.jpeg)
+    ![Web VS Code on the space home screen](/images/create/claude-code-home.png)
 
     Click **Yes, I trust the authors** to open the space.
 

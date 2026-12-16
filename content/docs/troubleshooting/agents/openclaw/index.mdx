@@ -18,13 +18,13 @@ import { Callout } from "fumadocs-ui/components/callout";
 ## Common Issues & Fixes
 
 <Accordions>
-  <Accordion title='"Failed to Create Project" Error'>
-    If you see this error when creating a project:
+  <Accordion title='"Failed to create OpenClaw space" Error'>
+    If you see this error when creating a space:
 
-    - Project name might have spaces or special characters
-    - Use hyphens or underscores instead
-    - Keep it simple: letters, numbers, hyphens, underscores only
-    - Example: Use `my-cool-project` instead of `My Cool Project!`
+    - The space name might have spaces or special characters
+    - Use hyphens instead
+    - Keep it simple: letters, numbers and hyphens only, up to 32 characters
+    - Example: Use `my-cool-space` instead of `My Cool Space!`
 
   </Accordion>
 
@@ -33,7 +33,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 
     ![Gateway token error](/images/ts-gateway-error.jpeg)
 
-    Your gateway token must exactly match your project name (case-sensitive). Enter it in the **Gateway Token** field and click **Connect**.
+    Your gateway token must exactly match your space name (case-sensitive). Enter it in the **Gateway Token** field and click **Connect**.
 
     ![Enter gateway token](/images/ts-gateway-token-field.jpeg)
 
@@ -41,9 +41,9 @@ import { Callout } from "fumadocs-ui/components/callout";
 
     ### Finding Your Gateway Token
 
-    If you don't remember your project name, open the space to check it:
+    If you don't remember your space name, open the space to check it:
 
-    1. Open the **Launch** tab and click **code-server** under [Agent Connections](/docs/getting-started/manage-space#opening-your-ide)
+    1. On the space home screen, click **Web VS Code** ([open your space IDE](/docs/getting-started/manage-space#opening-your-ide))
 
     2. Open the `.openclaw` folder
 
@@ -68,7 +68,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 
     Open the space to check your tokens are correct:
 
-    1. Open the **Launch** tab and click **code-server** under [Agent Connections](/docs/getting-started/manage-space#opening-your-ide)
+    1. On the space home screen, click **Web VS Code** ([open your space IDE](/docs/getting-started/manage-space#opening-your-ide))
 
     2. Open the `.openclaw` folder → `.env` file
 
@@ -128,7 +128,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 
     ![502 Application Unavailable](/images/502-gateway.png)
 
-    If you just created a new project, the gateway isn't ready yet. Wait **10–15 minutes** for the space to fully provision before opening the OpenClaw Gateway.
+    If you just created a new space, the gateway isn't ready yet. Wait **10–15 minutes** for the space to fully provision before opening the OpenClaw Gateway.
 
     If the error persists after the startup period, check the **Gateway Won't Start After Troubleshooting** section.
 
@@ -147,7 +147,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 
     2. Review the errors shown in the terminal output
     3. If the error points to `openclaw.json`, open the file and fix the issue (malformed JSON, missing fields, invalid values)
-    4. Open the **Launch** tab and click **[OpenClaw Restart](/docs/getting-started/manage-space#restarting-the-openclaw-gateway)**
+    4. On the space home screen, click **[OpenClaw Restart](/docs/getting-started/manage-space#restarting-the-openclaw-gateway)**
     5. Wait a few minutes, then open the gateway again
 
     This can be an iterative process — check the logs, fix the error, restart, and repeat until the gateway comes up clean.
@@ -155,7 +155,7 @@ import { Callout } from "fumadocs-ui/components/callout";
   </Accordion>
 
   <Accordion title="Startup Is Taking Longer Than 10 Minutes">
-    Refresh the dashboard. If the project is still initialising after 15 minutes, delete and recreate the project — provisioning occasionally times out on first attempt.
+    Refresh the dashboard. If the space is still initialising after 15 minutes, delete and recreate the space — provisioning occasionally times out on first attempt.
   </Accordion>
 </Accordions>
 

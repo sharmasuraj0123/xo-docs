@@ -17,11 +17,11 @@ with it from the tools they already use.
 	below.
 </Callout>
 
-The flow is the same for both — open **Setup → Channels**, add the channel, paste your token(s), save, and restart the **OpenClaw Gateway**.
+The flow is the same for both — open **Overview → Channels**, expand the channel, paste your token(s), save, and restart the **OpenClaw Gateway**.
 
 ## What You'll Need
 
-- An XO project that has finished provisioning
+- An XO space that has finished provisioning
 - **For Telegram:** a bot token from [@BotFather](https://t.me/botfather)
 - **For Slack:** a Slack app with a Bot User OAuth Token (`xoxb-...`) and an App-Level Token (`xapp-...`). See the [Slack app deep-dive](/docs/agents/openclaw/channels/connect-slack) for creating the app and finding the tokens.
 
@@ -29,58 +29,54 @@ The flow is the same for both — open **Setup → Channels**, add the channel, 
 
 <Steps>
   <Step>
-    ### Open Setup → Channels
-    From your project page, open the **Setup** tab and select **Channels**.
+    ### Open Overview → Channels
+    On your space page, tap the **Overview** icon in the dock of the application panel, then tap **Open** on the **Channels** card.
 
-    ![Open Setup → Channels](/images/slack-01-channels.jpeg)
+    ![Setup overview with the Channels card](/images/setup/overview.png)
   </Step>
   <Step>
-    ### Add Your Channel
-    Click **Add Telegram** or **Add Slack** depending on which channel you want.
+    ### Open Your Channel
+    Under **Notification Channels**, tap the **Telegram** or **Slack** row depending on which channel you want.
 
-    ![Add Slack](/images/slack-02-add.jpeg)
+    ![Channels page](/images/setup/channels.png)
   </Step>
   <Step>
     ### Paste Your Token(s)
     Paste the credentials for the channel you picked:
 
-    - **Telegram:** one **bot token** from [@BotFather](https://t.me/botfather).
-    - **Slack:** two tokens — a **Bot User OAuth Token** (`xoxb-...`) and an **App-Level Token** (`xapp-...`).
+    - **Telegram:** one **Bot Token** from [@BotFather](https://t.me/botfather).
+    - **Slack:** two tokens — the Bot User OAuth Token (`xoxb-...`) in **Bot Token** and the App-Level Token (`xapp-...`) in **App Token**.
 
-    ![Paste the bot token](/images/slack-03-bot-token.jpeg)
-
-    ![Paste the app token](/images/slack-04-app-token.jpeg)
+    ![Paste the Slack Bot Token and App Token](/images/setup/channels-slack.png)
   </Step>
   <Step>
-    ### Save Changes
-    Click **Save changes** to apply.
+    ### Save
+    Click **Save** to apply. The channel row now shows **Connected**.
 
-    ![Click Save changes](/images/slack-05-save.jpeg)
+    ![Slack saved](/images/setup/channels-saved.png)
   </Step>
   <Step>
     ### Restart the OpenClaw Gateway
-    Channel changes only take effect after the Gateway restarts. Open the **Launch** tab.
+    Channel changes only take effect after the Gateway restarts. Go back to the home screen of the application panel.
 
-    ![Open the Launch tab](/images/slack-06-launch.jpeg)
+    ![Space home screen with OpenClaw Restart](/images/app/space-apps.png)
 
-    Click **OpenClaw Restart**.
+    Tap **OpenClaw Restart**. A toast confirms **OpenClaw gateway restarted**.
 
-    ![Click OpenClaw Restart](/images/slack-07-restart.jpeg)
+    ![OpenClaw gateway restarted](/images/setup/restart-toast.png)
   </Step>
   <Step>
     ### Verify the Connection
-    Back on **Setup → Channels**, the **Notifications** widget shows how many channels are active. Right after saving (before the Gateway restart) you'll see **0/2**:
+    Back on **Overview → Channels**, the **Active Channels** card shows how many channels are running. Right after saving (before the Gateway restart) you'll see **0/2**.
 
-    ![0/2 channels active — click Refresh](/images/slack-08-refresh.jpeg)
+    Once the Gateway has restarted, click the refresh icon next to the **Channels** title. The card flips to **2/2** (or however many you've configured):
 
-    Click **Refresh** once the Gateway has restarted. The widget flips to **2/2 channels active** (or however many you've configured):
-
-    ![2/2 channels active](/images/slack-09-status.jpeg)
+    ![Active Channels 2/2](/images/setup/channels-active.png)
 
     Send a test message to your agent on the channel you connected to confirm it responds.
   </Step>
 </Steps>
 
 <Callout type="warn">
-  If your agent isn't responding on a newly-connected channel, double-check that the Gateway has actually restarted from the **Launch** tab.
+  If your agent isn't responding on a newly-connected channel, double-check that the Gateway has actually restarted with **OpenClaw Restart** on the space home screen.
 </Callout>

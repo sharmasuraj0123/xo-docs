@@ -128,3 +128,53 @@ aside [data-sidebar-viewport],
   text-align: left;
   hyphens: manual;
 }
+
+/* Connect your agent modal: the backdrop fades, the card rises, tabs cross-fade. */
+.lp-fade-in {
+  animation: lp-fade 0.2s ease-out both;
+}
+.lp-pop-in {
+  animation: lp-pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+.lp-tab-in {
+  animation: lp-fade 0.18s ease-out both;
+}
+@keyframes lp-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lp-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-fade-in,
+  .lp-pop-in,
+  .lp-tab-in {
+    animation: none;
+  }
+}
+
+/* Launchpad screenshots fit on one screen: at most 70% of the window height,
+   shrunk in proportion and centred; small ones keep their own size. Click one
+   to see it full size. */
+#nd-page .prose.lp-body img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(70vh, 620px);
+  margin-inline: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+}

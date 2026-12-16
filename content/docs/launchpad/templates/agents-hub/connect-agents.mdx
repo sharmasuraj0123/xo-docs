@@ -1,96 +1,45 @@
 ---
 title: Connect your agents
-description: Let your own coding agent (Claude Code, Codex and others) hand tasks to your Agents Hub and check on them later, using a hub token and the Agents Hub skill, or the XO plugin.
+description: Let your own coding agent (Claude Code, Codex, Antigravity and others with the XO plugin) hand tasks to your Agents Hub and check on them later. Connect once by approving a login in your hub, and revoke access in its Settings.
 icon: Plug2
 ---
 
-import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Callout } from "fumadocs-ui/components/callout";
-import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { Cards, Card } from "@/components/card";
 
-**Your own coding agent can hand tasks to your Agents Hub**, to run in the background in a cloud sandbox, and check on them later. You connect it once with a **hub token**, and give it the **Agents Hub skill**, which tells it how to use your hub.
+**Your own coding agent can hand tasks to your Agents Hub**, to run in the background in a cloud sandbox, and check on them later. The XO plugin connects them: you approve the connection once in your hub.
 
-## Two ways to connect an agent to Agents Hub
+## Connect your agent to Agents Hub
 
-| | With the XO plugin | By hand |
-|---|---|---|
-| Works with | Claude Code, with Node.js (and Git Bash on Windows) | Any agent that can run shell commands |
-| How you get the token | The agent asks your hub; you approve in the browser | You create it in the hub's **Settings** |
-| What the token sees | Only the tasks it starts | Your choice: all tasks, or only the ones it starts |
-
-## Connect Agents Hub with the XO plugin
-
-1. [Install the XO plugin](/docs/launchpad/ai/connect) in your agent.
+1. [Install the XO plugin](/docs/launchpad/ai#connect-your-agent) in your agent: Claude Code, Codex or Antigravity.
 2. Ask your agent: *"Connect to my Agents Hub."* It finds your hub through your Launchpad deployments, or asks for its address.
-3. The agent gives you a link and a code. Open the link, sign in to your hub if asked, check the code matches, and click **Approve**.
-4. Back in your agent, tell it you approved. It confirms it's connected.
-
-This works wherever your agent runs: on your computer, in a cloud workspace or over SSH. The agent saves your hub's address and token in `~/.claude/xo-agents-hub/`, readable only by you, so you connect once. The token sees only the tasks it starts; revoke it in the hub's **Settings → Agent access**.
-
-If the agent reports **Sign in first.** when it connects, your hub is older than device login. Redeploy the hub with the current Agents Hub image, then try again.
+3. It gives you a link and a code. Open the link, sign in to your hub if asked, check the code matches, and click **Approve**.
+4. Tell your agent you approved. From then on, ask it to run tasks on your hub, and to check how they're going.
 
 <Callout type="warn">
-Approve only a login **you just started yourself** and whose code matches your terminal. If someone sent you the link, deny it.
+Approve only a login **you just started yourself** and whose code matches your agent's. If someone sent you the link, deny it.
 </Callout>
 
 {/* SCREENSHOT: Hub approval page showing the device code and Approve / Deny. */}
 
-## Connect Agents Hub by hand
+<Accordions>
+<Accordion title="Details">
 
-<Steps>
-<Step>
-### Create a hub token
+- It works wherever your agent runs: on your computer, in a cloud workspace or over SSH.
+- The agent keeps your hub's address and token in `~/.claude/xo-agents-hub/` (Claude Code) or `~/.xo/agents-hub/` (Codex and Antigravity), readable only by you, so you connect once.
+- The token sees only the tasks it starts.
+- The plugin's Agents Hub skill needs **Node.js**, and **Git Bash** on Windows.
+- If the agent reports **Sign in first.**, your hub is older than this login. Redeploy the hub with the current Agents Hub image, then connect again.
 
-1. In your hub, open **Settings** and go to **Agent access**.
-2. Name the token after where it runs, for example `laptop Claude Code`.
-3. Tick **Only tasks it starts** if the agent should see only its own tasks. Leave it unticked to let it see all tasks.
-4. Click **New token** and copy it. **It won't be shown again.**
+</Accordion>
+</Accordions>
 
-{/* SCREENSHOT: Settings → Agent access with a new token created (token masked). */}
-</Step>
+## Revoke an agent's access
 
-<Step>
-### Give the token to your agent
-
-Set the token as the environment variable `HUB_TOKEN` where your agent runs.
-
-<Tabs items={["Claude Code", "Other agents"]}>
-<Tab value="Claude Code">
-Add it to `~/.claude/settings.json`, merged into any existing `"env"`, then restart Claude Code. The hub's **Copy settings** button gives you this block:
-
-```json
-{ "env": { "HUB_TOKEN": "<your token>" } }
-```
-</Tab>
-<Tab value="Other agents">
-Set `HUB_TOKEN` in the environment the agent starts in, for example in your shell profile, then restart the agent.
-</Tab>
-</Tabs>
-</Step>
-
-<Step>
-### Add the Agents Hub skill
-
-In **Agent access**, click **Copy skill** or **Download SKILL.md**. The skill has your hub's address built in. Save it where your agent reads skills; for Claude Code, that's `~/.claude/skills/agents-hub/SKILL.md`.
-</Step>
-
-<Step>
-### Try it
-
-Ask your agent something like *"Run this on my hub in the background: fix the failing test in owner/repo and open a pull request."* Later, ask *"How are my hub tasks doing?"*
-</Step>
-</Steps>
-
-## Revoke an agent's access to Agents Hub
-
-In **Settings → Agent access**, click **Revoke** next to the token, or **Revoke all**. Agents using it stop working at once. Signing out or changing the hub password doesn't revoke tokens.
-
-A hub keeps at most **10 tokens**. Revoke one before creating another.
-
-## Next steps
+In your hub, open **Settings → Agent access** and click **Revoke** next to the agent's token, or **Revoke all**. Agents using it stop working at once. Signing out or changing the hub password doesn't revoke tokens. A hub keeps at most **10 tokens**.
 
 <Cards>
-  <Card title="Connect your agent" description="The xo plugin: Launchpad and Agents Hub tools for your agent." href="/docs/launchpad/ai/connect" />
+  <Card title="Connect your agent" description="Install the XO plugin in Claude Code, Codex, ChatGPT and more." href="/docs/launchpad/ai#connect-your-agent" />
   <Card title="Chats and sandboxes" description="Each task runs in its own sandbox." href="/docs/launchpad/templates/agents-hub/chats-and-sandboxes" />
 </Cards>

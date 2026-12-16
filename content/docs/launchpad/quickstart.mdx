@@ -7,7 +7,6 @@ icon: Zap
 ---
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
-import { Callout } from "fumadocs-ui/components/callout";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import { Cards, Card } from "@/components/card";
 
@@ -32,7 +31,7 @@ In Claude Code, run:
 claude plugin marketplace add quirq-ai/xo-plugins && claude plugin install xo@xo
 ```
 
-The first time Claude needs Launchpad, it asks you to sign in with your XO account. Using another agent? See [Connect your agent](/docs/launchpad/ai/connect).
+The first time Claude needs Launchpad, it asks you to sign in with your XO account. Using another agent? See [Connect your agent](/docs/launchpad/ai).
 </Step>
 
 <Step>
@@ -69,10 +68,10 @@ Open [Launchpad](https://app.xo.builders/launchpad), click **New deployment**, p
 <Step>
 ### Fill in the form
 
-1. Under **Basics**, enter an **App name**: 1–25 lowercase letters, digits or hyphens. Your URL is made from it.
-2. Choose the [size](/docs/launchpad/reference/limits#launchpad-instance-sizes) that fits your app. **It can't be changed later.**
-3. Under **GitHub repository settings**, enter the **Repository URL**, the **Branch** to deploy, your **GitHub access token** (used once, not stored) and the **Application port** your app listens on.
-4. Click **Create app**.
+- **App name** (your URL is made from it) and a [size](/docs/launchpad/reference/limits#launchpad-instance-sizes). **The size can't be changed later.**
+- The **Repository URL**, the **Branch** to deploy, your **GitHub access token** (used once, not stored) and the **Application port**.
+
+Click **Create app**.
 
 ![GitHub repository settings: Repository URL, Branch, GitHub access token, Application port and Health check path](/images/launchpad/lp-new-configure-github.png)
 </Step>
@@ -84,7 +83,7 @@ Launchpad adds a workflow to your repository and starts the first build. Follow 
 </Step>
 </Steps>
 
-From now on, every push to the branch deploys a new release. All the details are in [Deploy from a GitHub repo](/docs/launchpad/deploy/github-repo).
+All the details are in [Deploy from a GitHub repo](/docs/launchpad/deploy/github-repo).
 
 </Tab>
 <Tab value="From a Docker image">
@@ -104,19 +103,9 @@ From now on, every push to the branch deploys a new release. All the details are
 </Step>
 
 <Step>
-### Save the registry secret
-
-A dialog shows a **Registry secret** and three commands.
-
-<Callout type="warn">
-The registry secret is shown **only once**. Store it in your password manager before you close the dialog. If you lose it, click **Rotate credentials** in the deployment's **Overview** tab.
-</Callout>
-</Step>
-
-<Step>
 ### Build and push
 
-In your app's folder, run the three commands from the dialog. They contain your own registry address and user name:
+The dialog shows a **registry secret** and three commands. **The secret is shown only once, so store it.** In your app's folder, run the commands from the dialog (they have your own registry and user name):
 
 ```bash
 docker login <registry> -u <user>          # paste the registry secret as the password
@@ -124,15 +113,13 @@ docker build --platform linux/amd64 -t <repository>:latest .
 docker push <repository>:latest
 ```
 
-Keep `--platform linux/amd64`: Launchpad runs `amd64` images only, and an image built on an Apple Silicon Mac without it won't start.
+Keep `--platform linux/amd64`: Launchpad runs `amd64` images only.
 </Step>
 
 <Step>
 ### Open your live URL
 
 Pushing the `latest` tag deploys automatically. When the status turns **Live**, usually within a minute or two, click **Visit**.
-
-![A Launchpad deployment with status Live and Healthy, its URL, and the Visit and Redeploy buttons](/images/launchpad/lp-overview.png)
 </Step>
 </Steps>
 
@@ -140,12 +127,6 @@ All the details are in [Deploy from a Docker image](/docs/launchpad/deploy/docke
 
 </Tab>
 </Tabs>
-
-## What you have now
-
-- A **deployment** with its own live URL.
-- A first **release**. Every new image or push creates a new release, and you can roll back to any earlier one.
-- Live **logs** and an **activity** history on the deployment's page.
 
 ## If it doesn't go live
 
@@ -157,6 +138,4 @@ All the details are in [Deploy from a Docker image](/docs/launchpad/deploy/docke
 <Cards>
   <Card title="Environment variables" description="Give your app settings and secrets." href="/docs/launchpad/manage/environment-variables" />
   <Card title="Custom domains" description="Serve your app from your own domain." href="/docs/launchpad/manage/custom-domains" />
-  <Card title="Use with AI agents" description="Everything your agent can do on Launchpad." href="/docs/launchpad/ai" />
-  <Card title="Templates" description="Ready-made apps, such as your own Agents Hub." href="/docs/launchpad/templates" />
 </Cards>

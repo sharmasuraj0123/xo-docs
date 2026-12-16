@@ -7,6 +7,11 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  images: {
+    // 95 is for product screenshots (see ZoomImage in the docs page); 75 stays
+    // the default for everything else.
+    qualities: [75, 95],
+  },
   turbopack: {
     root: dirname(fileURLToPath(import.meta.url)),
   },
@@ -17,15 +22,27 @@ const config = {
         destination: "/docs/launchpad/ai",
         permanent: true,
       },
-      // Install the plugin and Connect over MCP merged into Connect your agent
+      // The Launchpad FAQ was removed: its answers live on the topic pages
+      {
+        source: "/docs/launchpad/reference/faq",
+        destination: "/docs/launchpad",
+        permanent: true,
+      },
+      // Install the plugin, Connect over MCP and Connect your agent merged into
+      // Use with AI agents
+      {
+        source: "/docs/launchpad/ai/connect",
+        destination: "/docs/launchpad/ai",
+        permanent: true,
+      },
       {
         source: "/docs/launchpad/ai/install-plugin",
-        destination: "/docs/launchpad/ai/connect",
+        destination: "/docs/launchpad/ai",
         permanent: true,
       },
       {
         source: "/docs/launchpad/ai/mcp",
-        destination: "/docs/launchpad/ai/connect",
+        destination: "/docs/launchpad/ai",
         permanent: true,
       },
       // Sample Dockerfiles was removed: agents write Dockerfiles now

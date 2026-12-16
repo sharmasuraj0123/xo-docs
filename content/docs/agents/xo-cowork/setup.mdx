@@ -8,7 +8,7 @@ import { VideoEmbed } from '@/components/video-embed';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
 
-XO Cowork is the chat-first AI agent space on XO. Create a project, configure your agent through the in-space onboarding wizard, and start chatting with per-project memory — no infrastructure to manage.
+XO Cowork is the chat-first AI agent space on XO. Create a space, configure your agent through the in-space onboarding wizard, and start chatting with per-project memory — no infrastructure to manage.
 
 ## Setup Walkthrough
 
@@ -20,44 +20,43 @@ XO Cowork is the chat-first AI agent space on XO. Create a project, configure yo
 - *(Preferred)* a **model provider** — an Anthropic API key (recommended), an OpenAI API key, or an OpenRouter key
 - *(Preferred)* a **channel** — Discord, Telegram (from [@BotFather](https://t.me/botfather)), or Slack
 
-Both are optional at project creation — you can add them later in the in-space onboarding or from **Settings**.
+Neither is asked for when you create the space — you add them in the in-space onboarding or from **Settings**.
 
 ## Deploy XO Cowork
 
 <Steps>
   <Step>
-    ### Create a New Project
+    ### Create a New Space
     Go to [app.xo.builders](https://app.xo.builders).
 
-    ![XO Builders dashboard](/images/xo-cowork-setup-01-new-project.jpeg)
+    ![XO Builders dashboard](/images/app/dashboard.png)
 
-    Click **New Project** in the left sidebar. On the **XO Cowork** template card, click **Create Agent**.
+    Click **New Space** in the left sidebar. The wizard asks **What kind of Space do you want to start?** Under **Recommended for you**, click the **XO Cowork** card.
 
-    ![Select the XO Cowork template](/images/xo-cowork-setup-02-template.jpeg)
+    ![The Space type picker](/images/create/wizard-type.png)
   </Step>
   <Step>
-    ### Configure Project Details
-    Fill in the project creation form:
+    ### Configure Space Details
+    The wizard asks one question at a time. Click **Next** (or press Enter) to move on, and **Back** to change an earlier answer.
 
-    | Field | Value |
-    |---|---|
-    | **Project Name** | A unique name — e.g. `xo` |
-    | **AI Provider** | *(Optional)* Anthropic, OpenAI, or OpenRouter |
-    | **Notification Channel** | *(Optional)* Telegram, WhatsApp, or Slack |
-    | **Volume Size** | Default 2 GB is fine for most setups |
+    **Name your Space:** enter a unique name — e.g. `xo-cowork` — and click **Next**.
 
-    All fields except Project Name are optional — you can configure them later in the in-space onboarding.
+    ![Name your Space](/images/create/wizard-xo-cowork-name.png)
 
-    ![XO Cowork creation form](/images/xo-cowork-setup-03-form.jpeg)
+    **Which agents do you want on your team?** Pick **Claude Code**, **Codex**, **Antigravity**, or several to run side by side (at least one), then click **Next**.
 
-    Click **Create Project**.
+    ![Pick the agents](/images/create/wizard-xo-cowork-agents.png)
+
+    **How much storage should it have?** 20 GB is selected and is plenty to get started. Click **Create Space**.
+
+    ![Storage step with Create Space](/images/create/wizard-xo-cowork-storage.png)
   </Step>
   <Step>
     ### Wait for Startup
     Your space takes about **5–6 minutes** to provision.
 
     <Callout type="info">
-      When provisioning completes, a new browser tab opens at `xo-cowork--<project>--<user>.space.helloxo.nl/onboard` with the in-space setup wizard.
+      When provisioning completes, a new browser tab opens at `xo-cowork--<space>--<user>.space.helloxo.nl/onboard` with the in-space setup wizard.
     </Callout>
   </Step>
   <Step>

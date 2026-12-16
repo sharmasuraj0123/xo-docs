@@ -5,11 +5,11 @@ icon: Docker
 ---
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
-import { Callout } from "fumadocs-ui/components/callout";
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { Cards, Card } from "@/components/card";
 import { VideoEmbed } from "@/components/video-embed";
 
-A **Docker image** deployment runs a Docker image you build and push. Each deployment has its own private image registry, and pushing the `latest` tag deploys it.
+A **Docker image** deployment runs an image you build and push to its own private registry. Pushing the `latest` tag deploys it.
 
 <VideoEmbed
   src="/videos/launchpad/deploy-docker-image.mp4"
@@ -18,11 +18,10 @@ A **Docker image** deployment runs a Docker image you build and push. Each deplo
 
 ## Before you start
 
-- Docker installed, and an image that builds for **`linux/amd64`**. Images built for ARM (for example on an Apple Silicon Mac without `--platform`) don't start on Launchpad.
-- A `Dockerfile` for your app. Write one, or ask your coding agent to create it.
-- The port your app listens on.
+- Docker, and a `Dockerfile` for your app. Write one, or ask your coding agent to create it.
+- Build for **`linux/amd64`**. An image built for ARM, for example on an Apple Silicon Mac without `--platform`, won't start on Launchpad.
 
-## Create a Docker image deployment on Launchpad
+## Create a Docker image deployment
 
 <Steps>
 <Step>
@@ -32,16 +31,12 @@ Open [Launchpad](https://app.xo.builders/launchpad), click **New deployment**, p
 </Step>
 
 <Step>
-### Fill in Configure & deploy
+### Fill in the form
 
-| Section | Field | What to enter |
-|---|---|---|
-| **Basics** | **App name** | 1–25 lowercase letters, digits or hyphens, no hyphen at either end. Your URL is made from it. |
-| **Instance** | **Size** | Mini, Small, Medium (default) or Large. **Fixed once the deployment is created.** |
-| **Instance** | **Persistent disk** | Turn on if your app must keep files across restarts. **A disk can only be added now, not later.** Set **Mount path** and **Size (GB)** (up to 20). |
-| **Blank (your own image) settings** | **Application port** | The port your app listens on. Default `3000`. |
-| **Blank (your own image) settings** | **Health check path** | Optional. A path that answers 2xx when your app is ready, such as `/health`. Empty means the port only has to accept connections. |
-| **Environment variables** | | Optional. Settings and secrets your app reads at runtime. |
+- **App name:** 1–25 lowercase letters, digits or hyphens. Your URL is made from it.
+- **Size:** Mini, Small, Medium or Large. **It can't be changed later.**
+- **Application port:** the port your app listens on (default `3000`).
+- Optional: a **persistent disk** (it can only be added now), a **health check path** such as `/health`, and environment variables.
 
 Click **Create app**.
 
@@ -49,65 +44,56 @@ Click **Create app**.
 </Step>
 
 <Step>
-### Save the registry secret
-
-The **is ready for an image** dialog shows your **Registry secret** and the push commands.
-
-<Callout type="warn">
-The registry secret is shown only once. Store it before you click **I saved the secret, open the app**.
-</Callout>
-</Step>
-
-<Step>
 ### Log in, build and push
 
-Copy the three commands from the dialog. They look like this, with your own registry, user and repository:
+The dialog that opens shows your **registry secret** and three commands. **The secret is shown only once, so store it** before you close the dialog.
 
 ```bash
-docker login <registry> -u <user>
+docker login <registry> -u <user>          # paste the registry secret as the password
 docker build --platform linux/amd64 -t <repository>:latest .
 docker push <repository>:latest
 ```
 
-The push deploys automatically. Your deployment moves to **Deploying**, then **Live**.
+Copy them from the dialog: they have your own registry, user and repository. The push deploys automatically: the status moves to **Deploying**, then **Live**.
 </Step>
 </Steps>
 
-## Which pushed tags deploy automatically
+## Which pushes deploy
+
+Pushing `latest` or a `sha-<commit>` tag deploys a new release. Other tags, such as `v1.2`, are stored but not deployed: deploy them by hand.
+
+<Accordions>
+<Accordion title="Every case">
 
 | You push | What happens |
 |---|---|
-| `latest` | Deploys automatically as a new release. |
-| `sha-<commit>` (7–40 hex characters) | Deploys automatically. |
-| Any other tag, such as `v1.2` | Stored, but not deployed. Deploy it by hand (below). |
-| Any tag while the deployment is **Stopped** | Not deployed. The **Overview** tab shows that it was pushed while the app was stopped, with a **Deploy it** button. |
+| `latest` | Deploys as a new release. |
+| `sha-<commit>` (7–40 hex characters) | Deploys as a new release. |
+| Any other tag, such as `v1.2` | Stored, not deployed. |
+| Any tag while the deployment is **Stopped** | Not deployed. The **Overview** tab shows it was pushed while stopped, with a **Deploy it** button. |
 
-## Deploy a pushed image by hand
+</Accordion>
+<Accordion title="Deploy a pushed image by hand">
 
-Use this to deploy a tag that doesn't deploy automatically, or to redeploy an earlier push.
+Use this for a tag that doesn't deploy by itself, or to redeploy an earlier push.
 
 1. On the deployment page, open **More actions** and choose **Deploy an image…**.
-2. The dialog lists your most recent pushes, with tags, size, push time and a vulnerability scan summary.
-3. Click **Deploy** next to the image you want.
+2. Click **Deploy** next to the image. The list shows each push's tags, size, time and vulnerability scan.
 
-If the image declares a different port than your deployment uses, the dialog says so and offers **Deploy on port** with the image's port.
+If the image declares a different port than the deployment uses, the dialog offers **Deploy on port** with the image's port.
 
 ![Launchpad Deploy an image dialog listing recent pushed images with Deploy buttons](/images/launchpad/lp-deploy-image-dialog.png)
 
-## Lost the registry secret? Rotate the push credentials
+</Accordion>
+</Accordions>
 
-Push credentials expire after 90 days. To get new ones, or if you lost the secret:
+## Lost the registry secret?
 
-1. Open the deployment's **Overview** tab.
-2. Click **Rotate credentials**.
-3. Store the new secret from the **New push credentials** dialog, then run `docker login` again.
+Push credentials also expire after 90 days. Click **Rotate credentials** on the deployment's **Overview** tab, store the new secret and run `docker login` again. The old credentials stop working at once.
 
-The old credentials stop working immediately.
-
-## Next steps
+![Launchpad New push credentials dialog with the registry secret and the Log in, Build and Push commands](/images/launchpad/lp-rotate-dialog.png)
 
 <Cards>
-  <Card title="Releases and rollback" description="See every release and roll back in one step." href="/docs/launchpad/manage/releases-and-rollback" />
-  <Card title="Port and health check" description="Make sure traffic reaches your app." href="/docs/launchpad/manage/port-and-health-check" />
+  <Card title="Releases and rollback" description="Every push is a release. Roll back in one step." href="/docs/launchpad/manage/releases-and-rollback" />
   <Card title="Troubleshooting" description="Fix a deployment that won't go live." href="/docs/launchpad/reference/troubleshooting" />
 </Cards>

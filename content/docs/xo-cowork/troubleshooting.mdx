@@ -1,0 +1,90 @@
+---
+title: Troubleshooting
+description: Fix common problems with messages, decisions, files, connections and the app itself.
+icon: CircleHelp
+---
+
+## Messages and agents
+
+**My message says it wasn't sent.**
+Press **Retry** under it. If the line above the message box says **Can't reach XO**, wait: XO keeps trying, and nothing you've written is lost.
+
+**It says sending is paused.**
+The reason is next to it. Usually a runtime needs signing in, or has reached its limit. Look in **Settings › Runtimes**.
+
+**The coordinator answered, but I wanted it to do the work.**
+Say so: "Start a thread to…".
+
+**A thread says Waiting and nothing happens.**
+Open it. The line under its name says what it waits for, such as a usage limit and the time it opens. You can [continue it on another runtime](/docs/xo-cowork/threads#continue-on-another-runtime).
+
+**A thread stopped.**
+Open it to see why. Press **Try again** or **Tell it what to try** on its card, or write what to do next.
+
+**I wrote in a thread, but its agent didn't get it.**
+If your message tagged a project with **@**, it went to that project's coordinator as new work. Write again without the tag.
+
+**The agent is doing the wrong thing.**
+Press **Stop**, then tell it what you want instead. What it had already done is kept.
+
+## Decisions
+
+**A card disappeared before I answered.**
+You may have sent a message there, which [closes most cards](/docs/xo-cowork/decisions#writing-instead-of-answering). A card also goes when the agent no longer needs it or the work is stopped. If the agent still needs an answer, it asks again.
+
+**I wrote "yes", but nothing happened.**
+Typing doesn't approve anything. Press the button on the card. If it has closed, ask the agent to ask you again.
+
+**I'm asked the same thing again and again.**
+Use **Make it a rule** on the card. See [Decisions](/docs/xo-cowork/decisions#allow-it-from-now-on). Destructive steps always ask.
+
+## Files and results
+
+**An agent finished, but I can't see its changes in the project.**
+They're probably still in the thread's own copy. See [Get the work into your project](/docs/xo-cowork/threads#get-the-work-into-your-project).
+
+**My edit to a file is gone.**
+Files save only when you press **⌘S**. Open the file again in the same browser: text you hadn't saved is kept there as a draft. If you did save, look through its [earlier versions](/docs/xo-cowork/files#go-back-to-an-earlier-version).
+
+**An artifact says it's no longer available.**
+Its file was removed, usually together with its thread's copy of the project. You can [clear it from the list](/docs/xo-cowork/artifacts#when-one-is-no-longer-available).
+
+**I deployed, but my thread's work isn't on the site.**
+Deploy sends out what's committed in the project's own folder, not a thread's copy. Merge the thread's work, then deploy again. See [What gets deployed](/docs/xo-cowork/launchpad#what-gets-deployed).
+
+**I unlinked an app, but it's still online.**
+Unlinking only breaks the connection in XO. [Take the app down in Launchpad itself](/docs/launchpad/manage/stop-restart-delete).
+
+## Connections and projects
+
+**GitHub or another service stopped working.**
+Open **Settings › Connectors** and sign in again. The Inbox also shows a **Reconnect** button.
+
+**A private repository won't copy in.**
+Connect GitHub first, with an account that can see the repository.
+
+**A new secret isn't picked up.**
+[Restart the server](/docs/xo-cowork/maintenance#restart-the-server), then try again.
+
+**I can't apply new changes to a project.**
+Your copy has changes of its own. Ask the project's coordinator to bring the two together. See [Apply new changes](/docs/xo-cowork/projects#apply-new-changes).
+
+**I can't remove a project.**
+The message under the button says what's in the way. If it's about people still listed on the project, ask the project's coordinator to take them off.
+
+## The app itself
+
+**Something in this guide isn't on my screen.**
+Your Shape may hide it. Open **Settings › Shape** and press **Show everything**. Some buttons also appear only when they apply, such as GitHub for projects that have a repository there.
+
+**A shortcut does nothing.**
+Look in **Settings › Keyboard**. It may have been changed on this browser.
+
+**A card says memory is running high or almost full.**
+The machine XO runs on is short of memory, and work there may slow down. Stop threads you don't need right now, and close shells you've finished with.
+
+**XO went back to an older version.**
+That can happen when the whole Space restarts. [Update it](/docs/xo-cowork/maintenance#update-xo) again.
+
+**XO behaves oddly.**
+Reload the page. If that doesn't help, open **Settings › Updates & server** and press **Run checks**.

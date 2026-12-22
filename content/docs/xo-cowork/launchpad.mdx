@@ -1,0 +1,72 @@
+---
+title: Put a project on the web
+description: Deploy a project to Launchpad from XO Cowork, and find its address, logs and settings afterwards.
+icon: Rocket
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+Launchpad builds a project and runs it at a web address of its own.
+
+<Callout type="warn">
+**Deploying puts your app on the internet.** Check there's nothing private in it first.
+</Callout>
+
+**Only you can start a deploy, with the project's Deploy button.** Your agents in XO can get a project ready, but they can't press it for you, or stop or unlink the app there.
+
+## Before you start
+
+- **The project contains code.** Projects without any have no **Deploy** button.
+- **GitHub is connected**, with permission to add workflows. The Deploy window has a **Connect GitHub** or **Reconnect GitHub** button when that's missing.
+- **The project is prepared for it.** If it isn't, the window offers **Let an agent set it up**. Press **Set up**, and an agent does it in a thread. Deploy once that work is merged.
+- **Your Space knows which Launchpad to use.** If the window says it doesn't, ask whoever runs your Space.
+
+You don't need a repository on GitHub yet. **If the project has none that you manage, pressing Deploy creates a private one in your GitHub account** and puts the project's code there.
+
+## What gets deployed
+
+The last commit in the project's own folder, usually on `main`. The window shows the branch under **Push**.
+
+- Changes that aren't committed don't go out.
+- A thread's work doesn't go out until it's [merged](/docs/xo-cowork/threads#get-the-work-into-your-project), even if you press Deploy from that thread.
+
+If you're not sure, ask the project's coordinator: "Is everything committed on main, ready to deploy?"
+
+## Deploy
+
+1. Open the project and press **Deploy**.
+2. Check the details:
+
+| Field | Good to know |
+|---|---|
+| **Name** | Can't be changed later. |
+| **Port** | Where the app listens. XO fills this in when it can find it. |
+| **Machine** | Its [size](/docs/launchpad/reference/limits#launchpad-instance-sizes). Press **Change** to pick another. Fixed once it's created. |
+| **Disk** | Only if the app stores files. Under **Change**, press **Add a disk** (1 to 20 GB). You can add one only now. It can grow later but not shrink. |
+| **Environment** | Values the app needs, such as keys, when the project lists any. They go straight to Launchpad, and XO doesn't keep them. |
+
+3. Press **Deploy** with the app's name on it. Nothing goes out before that. You have 3 seconds to press **Undo**.
+
+It then pushes your code, builds it, releases it and goes live. You can close the window: it carries on, and XO tells you when it's live. XO may add a small file to the project, a Dockerfile, that says how to build it.
+
+**Stop** ends the deploy, with a few seconds to change your mind. What was already pushed or created stays.
+
+## After it's live
+
+Press **Deploy** again to see its address, open it, read its logs, change its settings or **Deploy again**. After the first deploy, Launchpad also builds each push to the repository, including one an agent makes.
+
+If your last version is running, it stays up until the new one is ready.
+
+## See all your apps
+
+**Launchpad**, under **More** in the sidebar, lists your projects: those that are live, those ready to deploy, and those to **Prepare** first. **Prepare** opens the Deploy window, where you press **Set up**.
+
+If an app is already on Launchpad but XO doesn't know it, choose **Link an app already on Launchpad** in the Deploy window. If that app is built from a different branch than the one in your project folder, XO stops and tells you.
+
+**Unlink from Launchpad** only breaks the connection in XO. **The app stays online.** To take it down, [stop or delete it in Launchpad itself](/docs/launchpad/manage/stop-restart-delete).
+
+## When it fails
+
+The window says which step failed and shows the output. **Ask an agent** hands the problem to a thread. **Try again** repeats the deploy.
+
+For domains, rollback and everything else on the Launchpad side, see the [Launchpad docs](/docs/launchpad).

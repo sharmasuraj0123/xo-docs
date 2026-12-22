@@ -1,0 +1,58 @@
+---
+title: Files
+description: Find, read and edit a project's files, and go back to earlier versions.
+icon: FolderOpen
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+Open the **Files** tab in [the panel](/docs/xo-cowork/panel) to read and edit what's in a project. In a thread, you see that thread's own copy.
+
+<Callout type="warn">
+**Files save only when you press ⌘S.** If you close a file with changes, XO asks what to do with them. If you leave or reload the page, your text is kept as a draft in this browser, but the file isn't saved.
+</Callout>
+
+## Find a file
+
+- Browse the list on the left. With a file open, **⌘B** hides and shows the list.
+- Type in **Find a file**.
+- **⌘P** opens a file by name from anywhere in the project. Add `:120` to go to line 120.
+- **⌘⇧F** searches the text inside files. You can match case, whole words, or a pattern.
+
+Files that agents changed are listed at the top.
+
+## Create, rename and delete
+
+Use the **New file** button, or the menu beside a file or folder: **New file**, **New folder**, **Rename or move…**, **Delete**, **Copy path**. After deleting, press **Undo** to bring it back.
+
+Two kinds of file are protected:
+
+- **Read only**: XO's own files. You can read them here but not change them.
+- **Runs code**: files that can run something by themselves. XO asks you to confirm before it saves them, and you can't move or delete them here.
+
+## Read and edit
+
+- **Documents** (Markdown): switch between **Page**, the formatted view you can type in, and **Source**.
+- **Web pages**: switch between **Preview** and **Source**.
+- **Pictures**: **Fit** or **Actual size**.
+- **Other text and code**: edit directly.
+
+On a document page, select text for bold, headings, links and lists. The bar at the foot adds tables, pictures, checklists, diagrams and more.
+
+If an agent changes a file while you're editing it, XO puts both sets of changes together. Only when you both changed the same place does it ask you to **Keep yours** or **Take theirs**.
+
+The **⋯** menu has **Copy**, **Copy path** and **Download**.
+
+## Ask about a file
+
+Press **Ask about this** to put the file in your next message. When the panel is narrow, it's in the **⋯** menu. To ask about part of a file, select some lines and press **⌘L**.
+
+## Go back to an earlier version
+
+When a file has more than one version, a bar shows which one you're looking at, who made it and when.
+
+1. Save or copy anything you've typed. Restoring replaces text you haven't saved.
+2. Step back with the arrows. On the latest version, **Show changes** marks what it changed. **Latest** takes you back to the newest.
+3. On the version you want, press **Restore**.
+
+It's saved at once as a new version, so the versions in between are still there.

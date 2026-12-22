@@ -1,0 +1,33 @@
+{
+  "title": "XO Cowork",
+  "icon": "XoCowork",
+  "pages": [
+    "index",
+    "getting-started",
+    "---Everyday use---",
+    "messages",
+    "projects",
+    "threads",
+    "decisions",
+    "inbox",
+    "---Looking at the work---",
+    "panel",
+    "files",
+    "artifacts",
+    "shells",
+    "---Going further---",
+    "automations",
+    "agents",
+    "launchpad",
+    "---Settings and help---",
+    "runtimes",
+    "connectors",
+    "permissions",
+    "usage",
+    "appearance",
+    "shortcuts",
+    "phone",
+    "maintenance",
+    "troubleshooting"
+  ]
+}

@@ -8,9 +8,10 @@ import { getLLMText, source } from "@/lib/source";
 type Page = (typeof source)["$inferPage"];
 
 /** Sections in the order an AI should see them. Others follow, A to Z. */
-const ORDER = ["launchpad", "space", "cloud", "agents", "setup"];
+const ORDER = ["launchpad", "xo-cowork", "space", "cloud", "agents", "setup"];
 const NAMES: Record<string, string> = {
   launchpad: "Launchpad",
+  "xo-cowork": "XO Cowork",
   space: "XO Space",
   cloud: "Cloud Space (Managed)",
   agents: "AI agent guides",

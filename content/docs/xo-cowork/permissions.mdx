@@ -1,0 +1,44 @@
+---
+title: Permissions, rules and worktrees
+description: Decide what agents may do without asking, and see where they work.
+icon: ShieldAlert
+---
+
+This page is about how much agents may do without asking you, and where they work.
+
+## Permissions
+
+Press the model chip in a project's chat or a thread, then **Permissions**.
+
+- **Auto**: agents work on their own, and ask when something looks risky. This is the usual setting.
+- **Dangerously Skip**: agents don't stop to ask. They can delete files, run any command and use anything the machine can reach. Use it only where nothing important could be lost.
+- **Use project setting**: in a thread, follow the project.
+
+In a project's chat, the choice applies to its threads. The Workspace has no such setting. **Your choice takes effect as soon as you press it.**
+
+**What to expect on Auto.** Agents can edit files and run commands without asking. Each runtime has its own check for what's risky enough to ask about, so some ask less than others. If there's something an agent must not do, say so in your request.
+
+## Rules
+
+When a runtime does ask, a rule can answer for you. It lets agents do one particular thing without asking again. **Only you can make one.** You do it from a decision card, with **Make it a rule**. Destructive steps never offer it.
+
+**Settings › Rules** lists them:
+
+- **Your rules**: what each allows, where it applies and how many questions it has answered.
+- **XO's defaults**: safe, routine things that are allowed from the start, such as reading inside the project.
+
+**Revoke** ends a rule, after asking you to confirm. The next time a runtime asks about it, the question comes to you. **A default you revoke can't be brought back.**
+
+## Worktrees
+
+Each thread normally works in its own copy of the project's files, called a worktree. That's why several threads can change files at once without upsetting each other or your main copy. The work reaches your project when it's merged: see [Get the work into your project](/docs/xo-cowork/threads#get-the-work-into-your-project).
+
+XO removes a worktree by itself only when nothing would be lost. To clear one sooner, open **Settings › Worktrees**. Each row says where it stands:
+
+- **Nothing would be lost**: press **Remove**.
+- **Has work not kept anywhere else**: removing it **deletes that work for good**. XO lists what would go and makes you hold the button.
+- **Its agent is still using it**: wait, or stop the thread first.
+
+The list can also show copies an agent made with its own tools. XO never removes those by itself.
+
+If your Shape is **Make content and campaigns**, Routing, Rules and Worktrees are under **Advanced** in Settings.

@@ -1,0 +1,82 @@
+---
+title: Connectors and secrets
+description: Connect GitHub, Vercel, Google Drive, Slack and other services, and save keys for your agents.
+icon: Plug2
+---
+
+Connectors let agents work with services you already use. You sign in once for the whole Space, and every project can use it.
+
+Open **Settings › Connectors**.
+
+## Services
+
+### GitHub
+
+Lets XO copy in private repositories, show issues and pull requests, and deploy to Launchpad.
+
+Press **Sign in**, then **Copy code and open GitHub**, and enter the code there. If this machine is already signed in to GitHub, there may be no code step.
+
+If the row warns that a permission is missing, press **Sign in again** to grant it.
+
+### Vercel
+
+Lets agents publish previews.
+
+1. Press **Sign in**, then **Open Vercel**, and approve there.
+2. Copy the address of the page you end up on, and paste it into **Address it ended on**.
+3. Press **Finish**.
+
+If you have a token, you can use **Paste a token** instead.
+
+### MagicPath
+
+Lets agents make designs.
+
+1. Press **Set up**, then **Sign in**, then **Open MagicPath**, and approve there.
+2. Copy the code it shows and paste it into **Code**.
+3. Press **Finish**.
+
+### Google Drive and OneDrive
+
+Lets agents read and write your files there. You can add several accounts.
+
+1. Press **Add account** and give it a short name, such as `work`. Use lowercase letters, digits, - or _. Agents use this name.
+2. Press **Continue**, then **Open Google** or **Open Microsoft**, and approve there.
+3. **The last page won't load. That's expected.** Copy its whole address from the browser and paste it into **Address it ended on**.
+4. Press **Finish**. Do this within about 5 minutes, or start again.
+
+To take an account away, press **Manage**, then **Remove**.
+
+## Apps you use
+
+Gmail, Google Calendar, Notion, Slack, Figma, Telegram and Google's Sheets, Docs, Slides and Meet connect through a separate service called Composio. You need an account there.
+
+1. Press **Add key** and paste your Composio API key.
+2. Press **Connect** on an app and sign in. If you've already connected it elsewhere, press **Turn on here**.
+3. Press **Actions** to choose what agents may do with it.
+
+Under **Actions** you can tick only what you want to allow, press **Stop using here** for one account, or switch off **Use in this Space**. If XO can't limit the actions for an app yet, it says so, and agents can use all of them.
+
+Removing the Composio key disconnects all of these apps.
+
+## Disconnect a service
+
+Press **Sign out** or **Remove** on its row. Agents lose access here. Your files and messages in the service stay.
+
+When a connection stops working, the [Inbox](/docs/xo-cowork/inbox) tells you, with a **Reconnect** button.
+
+## Secrets
+
+A secret is a key or password your agents and tools need, such as an API key. Open **Settings › Secrets**.
+
+1. Press **Add secret**.
+2. Enter its name in capitals, such as `WEATHER_API_KEY`.
+3. Paste the value and press **Save secret**.
+
+The value is kept on this machine and is never shown again. **Agents can read it**, so save only what you're happy for them to use. **Replace** changes it, and **Remove** deletes it.
+
+**Expected, not set** lists keys that something here needs but doesn't have yet. Press **Add value** to fill one in.
+
+If a new secret doesn't seem to work, [restart the server](/docs/xo-cowork/maintenance#restart-the-server) so everything picks it up.
+
+Use this page for keys rather than a message or an attached file.

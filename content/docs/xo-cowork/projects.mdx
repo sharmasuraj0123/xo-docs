@@ -1,0 +1,102 @@
+---
+title: Projects
+description: Create a project, change its settings, share it with another Space, apply new changes and remove it.
+icon: Folder
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+A project is a folder on the machine your Space runs on, with a coordinator, threads and memory of its own.
+
+## Create a project
+
+Press **+ New** beside **Projects** in the sidebar.
+
+- **Start empty** makes a new folder.
+- **From GitHub** copies in a repository. Enter `owner/repo` or a Git address. Private repositories work once GitHub is connected; the window has a link to do it.
+
+Give it a name, and optionally a sentence or two on what it is for. Press **Create project** or **Clone project**.
+
+Large repositories take a while. You can close the window and carry on: XO tells you when the project is ready. **Stop** cancels the copy and keeps nothing.
+
+## The project page
+
+The middle of the page is your chat with the project's coordinator. At the top:
+
+- **The icon**: press it to choose another icon and colour. **Automatic** picks one from the project's name.
+- **Threads**: how many there are, how many are working and how many need you. It opens the list in [the panel](/docs/xo-cowork/panel).
+- **Deploy**: puts the project on the web, if it contains code. See [Launchpad](/docs/xo-cowork/launchpad).
+- **Project settings**: the gear.
+- **The panel button**: shows or hides the panel.
+
+If you've been away, a **Since…** line sums up what happened. Press its **×** once you've read it.
+
+## Project settings
+
+Press the gear.
+
+| Page | What you set there |
+|---|---|
+| **Coordinator** | The runtime, model and thinking its coordinator uses, and who reads new messages first. |
+| **New threads** | Which runtimes its threads may use, which one they usually use, what happens at a usage limit, and how the coordinator should choose, in your words. |
+| **Usage** | What its threads used over 7, 30 or 90 days. |
+| **Skills** | The skills its agents can load. |
+| **Sharing** | Other Spaces that work on it, and changes waiting to be applied. |
+| **Project** | Its folder, repository and ID, and removing it. |
+
+On **Coordinator** and **New threads**, each change saves as you make it. **Auto** and **The Space's** mean "use what's set for the whole Space". See [Runtimes and models](/docs/xo-cowork/runtimes).
+
+### Add a skill
+
+A skill is a set of instructions an agent can load for a certain kind of job.
+
+1. Open **Project settings › Skills** and press **Add skill**.
+2. Choose from the **XO catalog**. Or switch to **GitHub**, enter a repository, press **Preview** and tick the skills you want.
+3. Choose whether it's for this project or for all projects on this machine.
+4. Press **Install**.
+
+Only install skills from people you trust. For skills from GitHub, the preview warns you when one contains scripts agents may run.
+
+## Share a project with another Space
+
+Someone with their own Space can work on the same project.
+
+**What you both need**
+
+- An XO account sign-in. **Settings › Workspace** shows it, with your Space ID.
+- A project with a repository online. If it's private, the other person also needs access to it there, for example as a collaborator on GitHub.
+
+They get what has been pushed to the repository, with its history. Your chats, threads and unpushed work stay with you.
+
+**To share yours**
+
+1. Ask them for their Space ID. It is in their **Settings › Workspace**, with a **Copy ID** button.
+2. Open **Project settings › Sharing**, paste it under **Share with another Space** and press **Share**.
+
+**To receive one**
+
+A project shared with you is normally added to your Space by itself, and your [Inbox](/docs/xo-cowork/inbox) tells you. If the Inbox shows **Add to this Space** instead, press it and finish in the window that opens.
+
+**To stop sharing**
+
+Press **Revoke** beside the Space. It keeps the copy it already has and hears nothing new from XO. Access to the repository is separate: to end that too, remove the person on GitHub.
+
+## Apply new changes
+
+When someone pushes changes to the project's repository, they wait under **Waiting to apply** in **Project settings › Sharing**, and in the Inbox. Nothing of yours changes until you press **Apply**. You see them for any project with its own repository on GitHub, shared or not.
+
+**Apply** only moves your copy forward. If you've changed the same project in the meantime, XO refuses rather than mix the two. Ask the project's coordinator to sort it out: "Bring in the new changes from GitHub and keep ours."
+
+## Remove a project
+
+<Callout type="warn">
+**This can't be undone.** Removing a project deletes its folder from this machine, with its threads, memory and files. **Work that was never committed or never pushed is deleted too**, including work in its threads.
+</Callout>
+
+It also stops what's running there and turns off the project's automations. Its repository online and any copies in other Spaces stay.
+
+1. Check that anything you want to keep is saved somewhere else. Not sure? Ask the project's coordinator: "Is anything here not saved to GitHub?"
+2. Open **Project settings › Project**.
+3. Type the project's ID to confirm, then press **Remove project**.
+
+XO refuses, and says why, when something has to be dealt with first. For example, there's another repository inside its folder, or other people are still listed on the project. There's no page for that list, so ask the project's coordinator to take them off it.

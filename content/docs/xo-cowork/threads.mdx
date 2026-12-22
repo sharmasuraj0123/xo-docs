@@ -1,0 +1,108 @@
+---
+title: Threads
+description: Follow a piece of work, talk to its agent, merge the result, and stop, resolve or delete it.
+icon: Workflow
+---
+
+A thread is one piece of work done by one agent. It has its own conversation, and usually its own copy of the project's files (a [worktree](/docs/xo-cowork/permissions#worktrees)), so several can run at once.
+
+## Start a thread
+
+Ask a coordinator for the work. It starts the thread and gives it a title. If you want to be sure it doesn't just answer you, say so: "Start a thread to…".
+
+You can also begin from a GitHub issue or pull request in [the panel](/docs/xo-cowork/panel#github).
+
+## Open a thread
+
+- Press its card in the conversation.
+- Pick it from **Threads** in the panel. It opens there, beside the project's chat. **Open in main chat** gives it the full page.
+- Press **⌘K** and type part of its title.
+
+**Back** or **Esc** returns you to where you came from.
+
+## What the page shows
+
+The title is at the top. Beside or below it:
+
+- **State**:
+
+| State | Meaning |
+|---|---|
+| Working | Its agent is at work. |
+| Needs you | It asked you something and waits. |
+| Waiting | It hasn't started, or waits for something other than you. |
+| Paused | It is on hold until you choose, or until a time. |
+| Done | It finished and reported back. |
+| Stopped | It was stopped, or ran into a failure. |
+| Resolved | You marked it as closed. |
+| Continued | The work moved on to another thread. |
+
+- **Runtime**: what it runs on, if you have more than one or there's a problem with it. Press it to open its settings.
+- **Checklist**: the agent's own plan, with how many steps are done. Press it to see every step.
+- **Sub-agents**: helpers the agent started, when there are any.
+
+## Talk to its agent
+
+Write in the thread. Your reply goes straight to its agent, not through the coordinator. You can do this while it works, after it finishes, or after you've resolved it. Replying to a resolved thread reopens it.
+
+Don't tag a project with **@** here: that sends the message to a coordinator instead. If a card is waiting for permission, press its button before you write. See [Decisions](/docs/xo-cowork/decisions#writing-instead-of-answering).
+
+## Get the work into your project
+
+A thread usually works in its own copy of the files. Your project doesn't change until that work is merged.
+
+1. Open the thread and look at **Changes** in [the panel](/docs/xo-cowork/panel#changes).
+2. Ask for anything you want different, in the thread.
+3. When you're happy with it, tell the project's coordinator: "Merge this thread's work", with the thread's title.
+
+If you use GitHub and want the result there too, ask it to push as well.
+
+## Stop it and start it again
+
+Press **Stop** in the empty message box, or choose **Stop** in the **⋯** menu. It stops at once, and what it did is kept.
+
+To set it going again, write what to do next. "Carry on" is enough.
+
+## Resolve it
+
+Press **Resolve** when nothing more is owed. It closes any questions still open there and moves the thread out of your way. Nothing is deleted. **Reopen** brings it back.
+
+## The ⋯ menu
+
+| Choice | What it does |
+|---|---|
+| Previous thread, Next thread | Moves through the project's threads. |
+| Open in main chat, Open beside its project's chat | Switches between the full page and the panel. |
+| Open a shell in its worktree | Opens a terminal in this thread's copy of the files. |
+| Copy branch name | Copies the name of its Git branch. |
+| Rename | Changes the title. Enter saves, Esc cancels. |
+| Add a label | Adds a short tag of your own. Later you can change or remove it here. |
+| Continue on another runtime… | Hands the work to a different runtime. Shown when another one is ready to use. |
+| Stop | Stops the agent. Shown while it is busy. |
+| Delete thread… | Deletes it. |
+
+## Continue on another runtime
+
+Use this when a runtime hits its limit, or when you'd like another one to try.
+
+1. Choose **Continue on another runtime…**. A window opens with another runtime already picked. Change it if you like.
+2. Choose a model, or leave it, then press **Continue on…**
+
+XO stops the first thread, saves its work, and starts a new, linked thread that carries on from a summary and the current files. Permissions you gave earlier don't carry over.
+
+The first thread then says **Continued**. If you want its own agent to pick up again, write in it.
+
+## Sub-agents
+
+An agent can start helpers for parts of a job. The strip under the title shows how many are working. Press it to see each one: what it is doing, its steps and its result.
+
+- **Stop** beside one stops just that helper.
+- **Stop all**, shown when two or more are working, stops every helper. The thread's own agent keeps going.
+
+You have 3 seconds to press **Undo** after stopping a helper.
+
+## Delete a thread
+
+Choose **Delete thread…** in the **⋯** menu. Its messages go, and so do its copy of the files and what it added to **Artifacts**. Its Git branch is kept, with the work that was committed.
+
+If the thread holds work that isn't saved anywhere else, XO tells you what would be lost, and the button says **Delete anyway**. After deleting, you have 10 seconds to press **Undo**.

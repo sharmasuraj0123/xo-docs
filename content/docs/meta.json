@@ -2,6 +2,8 @@
   "title": "XO Documentation",
   "pages": [
     "index",
+    "---User guide---",
+    "xo-cowork",
     "---XO Space Engine---",
     "space",
     "---Deployment---",

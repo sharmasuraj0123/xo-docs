@@ -1,0 +1,56 @@
+---
+title: Agents
+description: Save a role with its own instructions, so threads and automations can use it again.
+icon: UserCog
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+Every thread is run by an agent. On this page, **an agent is a role you save** so you can use it again: a release checker, an editor, a researcher. It has its own instructions, and optionally its own runtime and model. Threads and [automations](/docs/xo-cowork/automations) can then run as that agent.
+
+You don't need any to begin with. Threads work without them.
+
+## Create one
+
+Open **Automations**, switch to **Agents**, and press **Create agent**.
+
+| Field | What to write |
+|---|---|
+| **Name** | A short name, such as "Release checker". |
+| **What it's for** | One sentence. Coordinators read it to decide when to use this agent. |
+| **Instructions** | What it does, step by step, and what it should report. |
+| **Runs on**, **Model**, **Thinking** | Leave on **Default** unless you need something particular. |
+| **May** | What it's meant to do. It starts at **Only read the project**, so choose more if it should change files or run commands. |
+| **Kept for** | One project, or **Every project**. You choose this only when you create it. |
+
+Here's an example of instructions:
+
+> Read every page in the docs folder. List broken links, spelling mistakes and steps that no longer match the app. Don't change any files. Finish with a short list, most important first.
+
+**To test it first**, press **Try what's here once**. If you aren't in a project, choose one under **Try in**. The try opens as a thread, and it can only read.
+
+Press **Save** when you're happy with it.
+
+<Callout type="warn">
+**Don't rely on May as a lock.** Only a try is held to reading. In real work, the thread's own [permissions](/docs/xo-cowork/permissions) decide what the agent can do without asking. If there's something it must never do, write that in the instructions too.
+</Callout>
+
+If a project has an agent with the same name as one for every project, the project's own is used there.
+
+## Use one
+
+- Ask for it: "Have the release checker look at this."
+- Choose it when you create an automation.
+- A coordinator can also pick one when its description fits the work.
+
+## Change or delete one
+
+Open it and press **Edit**. **Edit as file** opens the text file behind it.
+
+**Delete…** tells you which automations use it. Those stop running until you choose another agent for them.
+
+**Can't run** means there's a mistake in its file. Open the agent to see which line.
+
+## Bring in agents from Claude Code
+
+If you already have Claude Code agents on this machine, **Bring in your Claude Code agents** at the top of the list shows them. Each comes in as a copy. Settings XO can't use are left out, and it tells you which.

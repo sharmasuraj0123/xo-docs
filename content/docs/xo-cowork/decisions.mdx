@@ -1,0 +1,87 @@
+---
+title: Decisions
+description: Read and answer the cards agents send when they need permission, an answer or a choice.
+icon: ClipboardCheck
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+Agents get on with routine work themselves. They come to you when they need permission, an answer or a choice. Each of these is a **decision card**.
+
+## Where they show up
+
+- Above the message box, in the chat or thread that asked.
+- In the **Inbox**: the first is **Your next move**, and the others are under **Then**.
+- As a number on the Inbox and on the project in the sidebar.
+
+Small questions can wait quietly while the agent works on something else, so you're not interrupted for each one.
+
+## Read a card
+
+At the top:
+
+- **How much attention it takes**: **Glance**, **Decide** or **Think**.
+- **Destructive**: it could delete or overwrite something. Read these closely.
+- **Stopped**: the work hit a problem and can't go on without you.
+- Where it comes from: the project and thread.
+
+Below that is what the agent wants to do and why, with the command, change or files involved. Press **Details** for more, or open the thread to see the whole story.
+
+## Answer it
+
+The buttons fit the question:
+
+| The card is about… | Buttons |
+|---|---|
+| Permission to do something | **Allow once** or **Deny** |
+| Something destructive | Hold the button for just over a second to allow it, so it can't happen by accident |
+| Work or a plan to approve | **Approve** or **Send back** |
+| A question | Pick an answer, then **Send answer**. The agent's suggestion is marked. |
+| Something only you can do | **Done** or **Can't** |
+| A new project or automation | **Allow** or **Send back** |
+| Work that stopped | **Try again** or **Tell it what to try** |
+| A runtime at its limit | **Continue until the next reset** or **Wait** |
+| A notice from XO | **Seen** |
+
+When you say no, you can add a note on what to do instead. **Reply in words** lets you answer a question your own way.
+
+After most answers you have 3 seconds to press **Undo**. Your answer goes out after that, so keep the page open for those few seconds.
+
+**Later**, on destructive and Think cards, puts one aside for now. The Inbox shows how many you put aside: press **bring back** there when you're ready.
+
+### Allow it from now on
+
+If you keep getting the same question, press **Make it a rule** on the card before you allow it. Choose whether the rule covers exactly this command or any that starts the same way. The card shows the rule word for word. You can also allow it for this thread only.
+
+Destructive steps never offer this. You can take a rule back at any time: see [Rules](/docs/xo-cowork/permissions#rules).
+
+### When it asks for a password or key
+
+Some cards ask for a secret. What you enter there goes to the agent only, and XO hides it in the conversation. Never type a secret in an ordinary message.
+
+## Writing instead of answering
+
+<Callout type="warn">
+**Sending a message in a chat or thread closes the questions and permission requests open there.** Typing never approves anything. Only the card's button does.
+</Callout>
+
+XO tells the agent that you wrote instead, and the agent reads your message as your reply. A command that was waiting for your permission is not run. If the agent still needs it, it asks again.
+
+This is handy when none of the buttons fit: just say what you want.
+
+- It works only for the place you write in. Writing in a project's chat doesn't close cards in its threads.
+- Some cards stay open when you write: a new project, an automation, a usage limit, and notices and suggestions from XO. Those need their button.
+
+## Go through several at once
+
+The **Needs you** panel shows your decisions one after another. To open it, press **Decide** or **Details** on the Inbox's next move, or any item under **Then**.
+
+**Skip** any you aren't ready for. When two or more are routine, **Allow all routine** clears them together, after asking you to confirm. It includes only safe steps that can be undone, never destructive ones.
+
+You can answer from the keyboard too: **A** allows, **D** sends back, **J** skips ahead. All the keys are in [Keyboard shortcuts](/docs/xo-cowork/shortcuts#on-a-decision).
+
+## If you don't answer
+
+Most questions wait for as long as the agent does. If the agent has moved on or stopped, its question expires after 7 days. Proposals for a new project or an automation don't expire.
+
+A card can also disappear because the agent no longer needs it, or because the work was stopped.

@@ -1,0 +1,49 @@
+---
+title: Automations
+description: Have an agent do a task on a schedule, and see what each run found.
+icon: RotateCcw
+---
+
+An automation is a task an agent does on a schedule: a check each morning, a weekly summary, a reminder on the first of the month. Each run opens its own thread in the project.
+
+## Create one
+
+**In your own words.** Ask any coordinator, for example:
+
+> Every weekday at 8:30, check for broken links on the site and tell me only if you find any.
+
+It proposes the automation on a card. **Nothing is scheduled until you press the button on that card.** Writing "yes" doesn't do it.
+
+**On the page.** Open **Automations** and press **Create automation**.
+
+1. Choose how often: **Once**, **Every day**, **Every weekday**, **Every week on…**, **Every month on…** or **Every few hours…**
+2. Set the time, using a 24-hour clock. It's in your browser's time zone.
+3. Choose who does it: one of your [agents](/docs/xo-cowork/agents), or a runtime with a model.
+4. **Check the project.** The first one in the list is already chosen, and you can't change it later.
+5. Write what it should do each time, and when it should tell you. The agent sees only these instructions, so include everything it needs.
+6. Press **Create**.
+
+Some Spaces also show **Tell me** and **If a run fails**, to set when you hear about a run.
+
+## See what's planned and what happened
+
+- **Upcoming**: the next seven days, then later ones.
+- **Found something**: automations whose latest run found something or failed.
+- **Off**: those that don't run, and why.
+
+Press an automation to see its schedule, its instructions and its past runs. Press a run to read its report, then **Open the run** for its thread.
+
+If a run is still going when the next one is due, that next one is skipped.
+
+## Change, pause or run one now
+
+Open an automation, or use its **•••** menu:
+
+- **Run now** runs it once, straight away.
+- **Pause** or **Turn on**.
+- **Edit** changes anything except the project.
+- **Duplicate** makes a copy to change. Use this to move one to another project.
+- **Past runs** shows what it did before.
+- **Delete** asks you to confirm, then stops it for good. Past runs stay in Threads. You have 10 seconds to press **Undo**.
+
+A project's own automations are also in [the panel](/docs/xo-cowork/panel), under **+**.

@@ -1,0 +1,106 @@
+---
+title: Runtimes and models
+description: Sign in to Claude Code, Codex and others, choose models, and set limits on paid usage.
+icon: Cpu
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+A runtime is the program an agent runs on. XO works with **Claude Code**, **Codex**, **Antigravity**, **Grok Build** and **OpenCode**. You use your own account with each.
+
+Open **Settings › Runtimes**, or **More › Runtimes** in the sidebar.
+
+## Install and sign in
+
+Each runtime has a card.
+
+1. Press **Install**, if it isn't on this machine. If there's no such button, the card says how to install it.
+2. Press **Sign in** and open the page it gives you.
+   - **Claude Code** and **Antigravity**: approve there, then paste the code you get back into XO.
+   - **Codex**, **Grok Build** and **OpenCode**: enter the code XO shows you on that page.
+3. Keep the XO tab open until the card says **Usable**. Closing or reloading it stops the sign-in.
+
+If a card tells you to sign in from a terminal instead, open a [shell](/docs/xo-cowork/shells) and follow what it says.
+
+The label on the card shows how it's doing:
+
+| Label | Meaning |
+|---|---|
+| Usable | Ready for work. |
+| Near limit | Close to your plan's limit. |
+| At limit until… | Used up for now. It opens again at the time shown. |
+| Paused | XO stopped using it, usually so you aren't charged. The card says why. |
+| Not signed in, Not installed | Finish the setup first. |
+
+Bars show how much of each limit is used and when it resets. The account name is hidden until you press the eye. The **···** menu has **Update**, **Sign in again**, **Sign out** and **Uninstall…**.
+
+For Claude Code and Codex, **Remote control** lets you open their session from their own app.
+
+## Choose a model for a conversation
+
+Press the chip beside Send, or **⌘.**.
+
+- **Model**: which one answers. In a chat, **Auto** lets XO pick each time. In a thread, **Default model** leaves it to the runtime.
+- **Thinking**: how long it thinks first. Longer is slower and suits hard problems.
+- **Runtime**: which program it runs on. Shown when you have two or more ready to use.
+- **Permissions**, in projects and threads: how much agents may do without asking. See [Permissions](/docs/xo-cowork/permissions).
+- **Routing**, in the Workspace: see [below](#who-reads-a-new-message-first).
+
+A new model or thinking time applies from the next turn. Press **Done** or click outside to keep it, or **Esc** to leave it as it was.
+
+<Callout type="warn">
+**Permissions change as soon as you press one**, and so does the runtime of a chat. Esc doesn't take them back.
+</Callout>
+
+If you only see **Auto** and **Deep**, your [Shape](/docs/xo-cowork/appearance#shape) shows the simple version, and your choice applies at once. **More options** opens the full list.
+
+Changing the runtime of a thread moves the work to a new thread. See [Continue on another runtime](/docs/xo-cowork/threads#continue-on-another-runtime).
+
+## Where new work runs
+
+Under **Defaults** in **Settings › Runtimes**, once you have two or more runtimes:
+
+- **Usual runtime**: where work runs when the coordinator doesn't choose.
+- **Runtimes XO may use**: untick one and no work goes there.
+- **Start elsewhere at a limit**: when one runtime is full, a new thread may start on another. Off to begin with. **When it's on, work can go to another provider without asking you.**
+- **How coordinators choose**: write it in your own words, such as "Refactors and tests on Codex, UI work on Claude Code."
+
+A project can have its own answers in **Project settings › New threads**.
+
+## Limits and paid usage
+
+When your plan runs out, some accounts can carry on at extra cost. Under **Paid usage** you decide whether XO lets that happen:
+
+| Choice | What happens |
+|---|---|
+| **Never** | Work stops before anything is paid for, and also when XO can't tell. This is the setting you start with. |
+| **Ask me** | Work stops and asks. If you allow it, it goes on until that limit resets. |
+| **Always allow** | Work goes on without asking. |
+
+Set it for all accounts, or for one.
+
+When a runtime reaches its limit, its threads wait. A card may offer to move them to another runtime, or to wait until the limit opens.
+
+## Models on your own machine
+
+OpenCode can use models from LM Studio, Ollama or llama.cpp.
+
+1. Start the model server on the machine your Space runs on.
+2. On OpenCode's card, press **Set up** beside **Local models**.
+3. Press **Connect** on the server XO found. Or enter its address, press **Check server**, choose a model and press **Connect**.
+
+XO tests the models and adds those that work to the model list.
+
+## Who reads a new message first
+
+**Settings › Routing** decides who handles what you write to the Workspace or a project. Most people never need to change it.
+
+- **The coordinator**: it reads the message and decides. This needs no setup.
+- **A decision model**: a small, fast model sorts messages, and the coordinator steps in when the model isn't sure. You connect one with its key.
+- **Off**: chats refuse new messages. Replies in threads still work.
+
+A project can have its own setting in **Project settings › Coordinator**.
+
+## What XO collects
+
+XO reads each runtime's own records on this machine to fill in [Usage](/docs/xo-cowork/usage). Under **Activity collection** you can choose every runtime or only the one new chats use, or switch it off. The change takes effect after the server restarts.

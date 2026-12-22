@@ -14,6 +14,8 @@ Press the model chip in a project's chat or a thread, then **Permissions**.
 - **Dangerously Skip**: agents don't stop to ask. They can delete files, run any command and use anything the machine can reach. Use it only where nothing important could be lost.
 - **Use project setting**: in a thread, follow the project.
 
+![The Permissions choice under the model chip: Auto, or Dangerously Skip](/images/xo-cowork/permissions.png)
+
 In a project's chat, the choice applies to its threads. The Workspace has no such setting. **Your choice takes effect as soon as you press it.**
 
 **What to expect on Auto.** Agents can edit files and run commands without asking. Each runtime has its own check for what's risky enough to ask about, so some ask less than others. If there's something an agent must not do, say so in your request.
@@ -27,6 +29,8 @@ When a runtime does ask, a rule can answer for you. It lets agents do one partic
 - **Your rules**: what each allows, where it applies and how many questions it has answered.
 - **XO's defaults**: safe, routine things that are allowed from the start, such as reading inside the project.
 
+![The Rules page in Settings](/images/xo-cowork/rules.png)
+
 **Revoke** ends a rule, after asking you to confirm. The next time a runtime asks about it, the question comes to you. **A default you revoke can't be brought back.**
 
 ## Worktrees
@@ -38,6 +42,8 @@ XO removes a worktree by itself only when nothing would be lost. To clear one so
 - **Nothing would be lost**: press **Remove**.
 - **Has work not kept anywhere else**: removing it **deletes that work for good**. XO lists what would go and makes you hold the button.
 - **Its agent is still using it**: wait, or stop the thread first.
+
+![The Worktrees page in Settings, with a row for each thread's copy of the files](/images/xo-cowork/worktrees.png)
 
 The list can also show copies an agent made with its own tools. XO never removes those by itself.
 

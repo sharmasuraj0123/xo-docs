@@ -1,0 +1,398 @@
+{
+  "source_repository": "xo-coworker",
+  "source_revision": "a3e0f3bc1206c4433998f43280bf17073cb03218",
+  "images": [
+    {
+      "name": "agent-new.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 96817,
+      "sha256": "d14c493bcaac9c4f06fb557687ef856f9894ff49fc1ddbe9a800d8a406a62ad8"
+    },
+    {
+      "name": "agents.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 68276,
+      "sha256": "92b847d26f8a8a9e6f3966823ff81efeb2f596d2dc8472eb6eb6b232ef85be3b"
+    },
+    {
+      "name": "appearance.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 103811,
+      "sha256": "01824f1b2a605fed07925efc336da910bc15f654380e1f1f87f22b3be02da3b0"
+    },
+    {
+      "name": "artifact-open.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 162609,
+      "sha256": "529cce17148a4d4ae37ce494585b84d5cba14f591100d3effcabc6528bccb34c"
+    },
+    {
+      "name": "artifacts.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 153520,
+      "sha256": "a17382b335cb2dfde5d7bb5854dc4c99b26add006039a38889b07fc04b3e78c0"
+    },
+    {
+      "name": "automation-new.png",
+      "width": 480,
+      "height": 372,
+      "bytes": 19828,
+      "sha256": "1d31c707bdf6b9abed0b112ca550b06cbae99afc0398bd1f48fbb73a8a62d71f"
+    },
+    {
+      "name": "automation-runs.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 126523,
+      "sha256": "b16b4745eecb8cb58f8331664b53681040e47f29584841cdac0be1530d52fd98"
+    },
+    {
+      "name": "automations.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 80702,
+      "sha256": "985ed767db9c9572fb4d41dec860b00c57f69390c965dc2d365d6b417bd71113"
+    },
+    {
+      "name": "connectors.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 117607,
+      "sha256": "38669be5981c0296189ba5f50db610d702b19b385997ca872c94065a3ae35c6a"
+    },
+    {
+      "name": "decision-hold.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 114432,
+      "sha256": "edeb7753cfc5aded0d33910164fed40a7b2906fe2bc2838284d20b41cc335314"
+    },
+    {
+      "name": "decision-permission.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 104879,
+      "sha256": "26dafef0feb7e09ccd8bea39262a01bf03a9e76b332a9a9ebf9db7d45d053526"
+    },
+    {
+      "name": "decision-question.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 97037,
+      "sha256": "863dab9e372c92b96d6039b2d8944419a5e588099241093e11e15a994bf8f9f1"
+    },
+    {
+      "name": "decision-rule.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 112121,
+      "sha256": "eee0633784df21d97b34fc1db4cf185a153352a981000bbb5fa452cb53b45765"
+    },
+    {
+      "name": "deploy-building.png",
+      "width": 1024,
+      "height": 640,
+      "bytes": 38254,
+      "sha256": "263ae55bea3300cf1f8d35d2dcd6d7dddbcca27125bdfe2974589dc81be4e61e"
+    },
+    {
+      "name": "deploy-failed.png",
+      "width": 1024,
+      "height": 640,
+      "bytes": 49297,
+      "sha256": "9c5a16932f77aa143b7d0202d5bc21759cf30fd5fb4ebcb8f9336f72fa66e754"
+    },
+    {
+      "name": "deploy-live.png",
+      "width": 1024,
+      "height": 640,
+      "bytes": 40946,
+      "sha256": "6fc28a8fc4bb01430d94d2066267ad35a1bc82f29e19a6d87043d4ffee6f461e"
+    },
+    {
+      "name": "deploy.png",
+      "width": 1024,
+      "height": 640,
+      "bytes": 41809,
+      "sha256": "0635d072fd32f5097d45d8b96b61b54e07ef623e0e418ab467b1e68647b6370e"
+    },
+    {
+      "name": "file-open.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 145797,
+      "sha256": "542d1d6a4d7e56d8f451b0edfb30a49ebedb5288cc68cf45549ec90f2f31e57f"
+    },
+    {
+      "name": "inbox-everything-else.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 138122,
+      "sha256": "da053a30fc0440bb555b6910d95ebf8f8938dcd4cc2ad0031ed95caa3e09bfa5"
+    },
+    {
+      "name": "inbox.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 130288,
+      "sha256": "fb7446038be1358c772841590bc2f013ac4871dcd26eb4cdbe68882cdb5d3310"
+    },
+    {
+      "name": "keyboard.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 106456,
+      "sha256": "7b9c663eacf204f24bbd0c3dc18bfb4bd38e12cbb56b1bd2e4ba477d3e7d4168"
+    },
+    {
+      "name": "launchpad.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 63934,
+      "sha256": "4956c5195a143dd4b1ec80dff2e53040d7bcaaba0253c6abe4c3571dc3fc6691"
+    },
+    {
+      "name": "light-mode.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 99078,
+      "sha256": "9c37b48af43bb3149b617e486e819452d53375322bbe86f8937ad7e2299d6932"
+    },
+    {
+      "name": "mention-project.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 63484,
+      "sha256": "685c00cb2ceed7934668b9aedf1904292e12bf83e4b374789319e1cc58a6ebe5"
+    },
+    {
+      "name": "message-not-sent.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 101145,
+      "sha256": "d653e3de0847c68668d6af8bf2d5c8ffb1618cb455788b0742583ce83d662636"
+    },
+    {
+      "name": "model-picker.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 111533,
+      "sha256": "f129ebdd4d6ae019e7fd4e63ee6731fb1cff0f1b6bfa55614ddc4dfaa013af99"
+    },
+    {
+      "name": "needs-you.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 156780,
+      "sha256": "181b5ae818c3c25e56cfa0b1b1a7e8228e150313283150bf024cb6bfa1a36f5c"
+    },
+    {
+      "name": "new-project.png",
+      "width": 480,
+      "height": 424,
+      "bytes": 21222,
+      "sha256": "90989d0953aaa83ba8ec0f9f8b69aff1d92a73c231a03b4282ec4ce4a1eb28c4"
+    },
+    {
+      "name": "panel-artifacts.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 145627,
+      "sha256": "c42adbedc179245e2ebcbdb98204635eec097433e253e70f2d2a434517321b03"
+    },
+    {
+      "name": "panel-changes.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 155471,
+      "sha256": "8d29f29e187e665e588ed14c74b7735b5578eaed6d783aae4c441c767737450e"
+    },
+    {
+      "name": "panel-files.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 117125,
+      "sha256": "e6f90e4be390c79d8a4d5c06e1690680d1a6d210b0372846938a1ffb53aebb72"
+    },
+    {
+      "name": "panel-github.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 112650,
+      "sha256": "cf4379fa7b73ed71fc068c65ebc13c920572cb12385bc93c4b81ec19f29f51f5"
+    },
+    {
+      "name": "panel-map.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 123126,
+      "sha256": "144d41b74284bcd39cf556e1d3a088e0a8df564151aedf584b34e7b5c4de6b71"
+    },
+    {
+      "name": "panel-threads.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 113824,
+      "sha256": "abc95421c97ec7eaba971e8836ad5b8298dd0a0cdf44a16025377c0f46c00574"
+    },
+    {
+      "name": "permissions.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 105452,
+      "sha256": "0530d56dfff1a11b23897234d6b70b6cc0e90b4cc4c5847a10d51227bc126af1"
+    },
+    {
+      "name": "phone-chat.png",
+      "width": 780,
+      "height": 1688,
+      "bytes": 103915,
+      "sha256": "5ed4514fd2e8101d46603de921f3b77434b398f6738c307e6f6cd402eb2dd336"
+    },
+    {
+      "name": "phone-decision.png",
+      "width": 780,
+      "height": 1688,
+      "bytes": 77298,
+      "sha256": "07d5fec4b014a30865c5e86fb20a1a63eac0c061060fa34045b949f9ea391ee1"
+    },
+    {
+      "name": "phone-menu.png",
+      "width": 780,
+      "height": 1688,
+      "bytes": 72817,
+      "sha256": "101d39f6a7d5703558e9f0cc7fc2b6b74a6375ffab9c14d45b69094908f3051a"
+    },
+    {
+      "name": "project-chat.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 98439,
+      "sha256": "62295eb77f2b9f2285f682b4620bac2ed9ed60a295f42462557d963d68a86126"
+    },
+    {
+      "name": "project-settings.png",
+      "width": 1024,
+      "height": 640,
+      "bytes": 47932,
+      "sha256": "3de02a82e2af6eb8cbd9fd4a9e019e28494bdf8a949cef3f0324e8f37e5939a7"
+    },
+    {
+      "name": "project-sharing.png",
+      "width": 1024,
+      "height": 640,
+      "bytes": 47961,
+      "sha256": "81d15eb8b3d6d1a799236dfdfb2ead15fa3436374252e83434f0abcd368967ed"
+    },
+    {
+      "name": "project-skills.png",
+      "width": 1024,
+      "height": 640,
+      "bytes": 30281,
+      "sha256": "2eda9a1684ab334553b053e9b00447ca0425c4aaab74b12c5844ccfe89b23f26"
+    },
+    {
+      "name": "routing.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 87713,
+      "sha256": "1d3c3529713751b491ee6c85508799e385c4f90a707c73fe38989b26ce251659"
+    },
+    {
+      "name": "rules.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 94701,
+      "sha256": "ce213110f8671469cceccd71814ff7db1077a37121ea829f642a0c67d814c195"
+    },
+    {
+      "name": "runtimes.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 107089,
+      "sha256": "663fc5d56cdd7b13c02f6cf1d559641f6c6e15bb9eb51ecb70629f4b290d5b96"
+    },
+    {
+      "name": "secrets.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 72707,
+      "sha256": "8e75ba6e483d29fe4c9203abe232e94aa6063aa8ed46e7c6c5c46c7c889862e7"
+    },
+    {
+      "name": "shape.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 92460,
+      "sha256": "0e301a9427bdb75cd83635d918ce9cd6e25854863884f429da60bcef2046598a"
+    },
+    {
+      "name": "shells.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 102125,
+      "sha256": "b0a7510d07d1347071cfa82cc964bc4f9ae758a6beb45b2d62b95344cf209271"
+    },
+    {
+      "name": "shortcuts.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 109898,
+      "sha256": "ec41576c5d387a1adeef98fdbf5a28100ac7a6a1a47ec773f00e39c0c287eb42"
+    },
+    {
+      "name": "sub-agent.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 118928,
+      "sha256": "7146b45d160aa68cbd41f75d01c1c58b27843b1f5713b0a951aff19b0cc24f86"
+    },
+    {
+      "name": "thread.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 97738,
+      "sha256": "4a6f70504888235432b9913243a9739e663b911184a34227aa6e4c32f644c9eb"
+    },
+    {
+      "name": "updates.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 86366,
+      "sha256": "7ff908af7cb4bc868575c23148e8041ee528c80e2eecf9d95b57e1867152afa6"
+    },
+    {
+      "name": "usage.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 96882,
+      "sha256": "504bda1689094eb4ad48415898c3c10b2046f3f31d4ad8e1711e2021a1cc054b"
+    },
+    {
+      "name": "workspace-settings.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 97792,
+      "sha256": "aed376096b86b719cdce743e6600ac3b1608f567368be3e03e668271ef72fae3"
+    },
+    {
+      "name": "workspace.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 51600,
+      "sha256": "80869ea306b32a91c95a6d2d84938303689d518d1d082b71ef4615c6c6f4963e"
+    },
+    {
+      "name": "worktrees.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 79454,
+      "sha256": "f25655da75cb67626de6ff1ad6570f3b5a5eaba669069c3c4938d3c177695977"
+    }
+  ]
+}

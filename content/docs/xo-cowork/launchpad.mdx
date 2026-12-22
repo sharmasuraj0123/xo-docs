@@ -45,9 +45,13 @@ If you're not sure, ask the project's coordinator: "Is everything committed on m
 | **Disk** | Only if the app stores files. Under **Change**, press **Add a disk** (1 to 20 GB). You can add one only now. It can grow later but not shrink. |
 | **Environment** | Values the app needs, such as keys, when the project lists any. They go straight to Launchpad, and XO doesn't keep them. |
 
+![The Deploy window before a first deploy, with the app's name, port and other details](/images/xo-cowork/deploy.png)
+
 3. Press **Deploy** with the app's name on it. Nothing goes out before that. You have 3 seconds to press **Undo**.
 
 It then pushes your code, builds it, releases it and goes live. You can close the window: it carries on, and XO tells you when it's live. XO may add a small file to the project, a Dockerfile, that says how to build it.
+
+![The Deploy window while a deploy runs: the code is pushed and GitHub Actions is building it](/images/xo-cowork/deploy-building.png)
 
 **Stop** ends the deploy, with a few seconds to change your mind. What was already pushed or created stays.
 
@@ -57,9 +61,13 @@ Press **Deploy** again to see its address, open it, read its logs, change its se
 
 If your last version is running, it stays up until the new one is ready.
 
+![The Deploy window for an app that is live, with its address and details](/images/xo-cowork/deploy-live.png)
+
 ## See all your apps
 
 **Launchpad**, under **More** in the sidebar, lists your projects: those that are live, those ready to deploy, and those to **Prepare** first. **Prepare** opens the Deploy window, where you press **Set up**.
+
+![The Launchpad page: one live app, and three projects that need preparing first](/images/xo-cowork/launchpad.png)
 
 If an app is already on Launchpad but XO doesn't know it, choose **Link an app already on Launchpad** in the Deploy window. If that app is built from a different branch than the one in your project folder, XO stops and tells you.
 
@@ -68,5 +76,7 @@ If an app is already on Launchpad but XO doesn't know it, choose **Link an app a
 ## When it fails
 
 The window says which step failed and shows the output. **Ask an agent** hands the problem to a thread. **Try again** repeats the deploy.
+
+![The Deploy window after a failed build, with the last lines of output, Try again and Ask an agent](/images/xo-cowork/deploy-failed.png)
 
 For domains, rollback and everything else on the Launchpad side, see the [Launchpad docs](/docs/launchpad).

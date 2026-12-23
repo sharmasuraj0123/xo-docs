@@ -2270,17 +2270,10 @@ const routes = {
     ],
   },
 };
-for (const name of [
-  "claude_code",
-  "codex",
-  "antigravity",
-  "grok_build",
-  "opencode",
-])
-  routes[`GET /api/chat/runtimes/${name}/model-servers`] = {
-    servers: [],
-    found: [],
-  };
+routes["GET /api/chat/runtimes/opencode/model-servers"] = {
+  servers: [],
+  found: [],
+};
 for (const [project] of PROJECTS) {
   const chat = chatOf(project),
     paths = Object.keys(files[project]);

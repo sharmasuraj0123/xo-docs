@@ -2,6 +2,7 @@
 // the made-up projects in seed.mjs. See README.md.
 //   node capture.mjs <xo-coworker checkout> [--out dir] [--part 1/4] [--only name,name] [--dump]
 //   node capture.mjs --report [--out dir]   writes capture-report.json for the pictures already taken
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -56,6 +57,21 @@ if (argv.includes("--report")) {
 }
 
 const source = path.resolve(argv[0]);
+const git = (...args) =>
+  execFileSync("git", ["-C", source, ...args], { encoding: "utf8" }).trim();
+const revision = git("rev-parse", "HEAD");
+if (revision !== SOURCE_REVISION) {
+  console.error(
+    `${source} is at ${revision}, but the pictures follow ${SOURCE_REVISION}. Check that commit out, or change SOURCE_REVISION and take every picture again.`,
+  );
+  process.exit(1);
+}
+if (git("status", "--porcelain")) {
+  console.error(
+    `${source} has changed files. The pictures must show the app as it was released.`,
+  );
+  process.exit(1);
+}
 const { startSpace } = await import(
   pathToFileURL(path.join(source, "e2e/lib/space.mjs"))
 );
@@ -144,7 +160,15 @@ for (const shot of SHOTS.filter((s, i) =>
         return route.fulfill({ response, json });
       },
     );
-    // two answers the fake Space's fixed routes can't give: one that depends on the query, and a stream
+    // three answers the fake Space's fixed routes can't give: a refusal, one that depends on the query, and a stream
+    await page.route(
+      /\/api\/chat\/runtimes\/(?!opencode\/)[^/]+\/model-servers$/,
+      (route) =>
+        route.fulfill({
+          status: 404,
+          json: { detail: { code: "no_model_servers", message: "" } },
+        }),
+    ); // only OpenCode uses local models
     await page.route(/\/api\/personas\?/, (route) => {
       const json =
         PERSONAS[new URL(route.request().url()).searchParams.get("project")];

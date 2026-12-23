@@ -23,7 +23,8 @@ have. The failed page is saved as `/tmp/failed-<name>.png`.
 ## Take them again
 
 You need Node.js 20 or later, Playwright with Chromium, and a separate xo-coworker
-checkout at the commit above. From this repository:
+checkout at the commit above. The script refuses another commit, or a checkout with
+changed files. From this repository:
 
 ```sh
 node scripts/cowork-ui-preview/capture.mjs ../xo-coworker
@@ -43,6 +44,6 @@ them all again and look at every one: a changed screen can pass without an error
 ## What they don't show
 
 The answers are prepared, so the pictures prove how the app looks, not that a deploy,
-a sign-in or a sent message works. Three answers are made in `capture.mjs` rather than
-in the seed: which agents belong to a project, the deploy's progress, and that a
-Markdown file is Markdown.
+a sign-in or a sent message works. Four answers are made in `capture.mjs` rather than
+in the seed: which agents belong to a project, the deploy's progress, that a Markdown
+file is Markdown, and that only OpenCode uses local models.

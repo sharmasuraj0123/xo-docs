@@ -314,8 +314,8 @@
       "name": "runtimes.png",
       "width": 1440,
       "height": 1000,
-      "bytes": 107089,
-      "sha256": "663fc5d56cdd7b13c02f6cf1d559641f6c6e15bb9eb51ecb70629f4b290d5b96"
+      "bytes": 100161,
+      "sha256": "8c70c1e06157054a7854ce881c3dd1cecb9cdaf6eb264c309dc767ef11021180"
     },
     {
       "name": "secrets.png",

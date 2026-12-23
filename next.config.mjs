@@ -62,6 +62,29 @@ const config = {
         destination: "/research/:path*",
         permanent: true,
       },
+      // The XO Cowork setup pages were replaced by the XO Cowork user guide
+      ...["/docs/agents/xo-cowork", "/agents/xo-cowork"].flatMap((base) => [
+        {
+          source: `${base}.mdx`,
+          destination: "/docs/xo-cowork.mdx",
+          permanent: true,
+        },
+        {
+          source: `${base}/setup`,
+          destination: "/docs/xo-cowork/getting-started",
+          permanent: true,
+        },
+        {
+          source: `${base}/setup.mdx`,
+          destination: "/docs/xo-cowork/getting-started.mdx",
+          permanent: true,
+        },
+        {
+          source: `${base}/:path*`,
+          destination: "/docs/xo-cowork",
+          permanent: true,
+        },
+      ]),
       {
         source: "/agents/:path*",
         destination: "/docs/agents/:path*",

@@ -52,3 +52,6 @@ output directory, outside the published website.
 See [space-ui-preview](space-ui-preview/README.md) for the independent fixture
 server and capture script. They serve an unchanged xo-space checkout using
 fictional data; they do not authenticate to providers or run real agent tasks.
+
+See [cowork-ui-preview](cowork-ui-preview/README.md) for the XO Cowork guide's
+screenshots. Its script serves an unchanged xo-coworker checkout with made-up data.
